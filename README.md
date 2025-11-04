@@ -2,15 +2,9 @@
 Repository ini adalah wadah pengembangan projek Web Apps berjudul "Skill Radar" yang membantu siswa dalam mengukur skil-skill mereka
 
 
-### 📊 Flowchart Alur Sistem Skill Radar
-
-Ini adalah alur sistem yang menggambarkan interaksi antara pengguna, aplikasi, dan database.
-
-```mermaid
 flowchart TD
     %% Definisikan 3 Lajur Utama
-    subgraph Sisi Pengguna (User)
-        direction LR
+    subgraph "Sisi Pengguna (User)"
         U_START(Mulai) --> U_OPEN[Buka Web App]
         U_OPEN --> U_LOGIN_PAGE[/Input Kredensial di Halaman Login/]
         U_LOGIN_PAGE --> U_AUTH_DEC{Login Berhasil?}
@@ -34,24 +28,23 @@ flowchart TD
         U_LOGOUT --> U_END(Selesai)
     end
 
-    subgraph Sisi Aplikasi (Sistem - FE/BE)
-        direction TD
+    subgraph "Sisi Aplikasi (Sistem - FE/BE)"
         %% Alur Login
-        A_LOGIN_FE[FE: Tampilkan Halaman Login]
-        A_LOGIN_FE --> A_SEND_AUTH[FE: Kirim data ke API Auth (Node.js)]
-        A_SEND_AUTH --> A_AUTH_BE[BE: Validasi Kredensial]
+        A_LOGIN_FE["FE: Tampilkan Halaman Login"]
+        A_LOGIN_FE --> A_SEND_AUTH["FE: Kirim data ke API Auth (Node.js)"]
+        A_SEND_AUTH --> A_AUTH_BE["BE: Validasi Kredensial"]
         
         %% Alur Dashboard
-        A_AUTH_BE --> A_DASH_REQ[FE: Request Data Dashboard]
-        A_DASH_REQ --> A_GET_DATA_BE[BE: RESTful API ambil data skor & progres]
-        A_GET_DATA_BE --> A_RENDER[FE: Render Grafik Radar & UI Progress]
+        A_AUTH_BE --> A_DASH_REQ["FE: Request Data Dashboard"]
+        A_DASH_REQ --> A_GET_DATA_BE["BE: RESTful API ambil data skor & progres"]
+        A_GET_DATA_BE --> A_RENDER["FE: Render Grafik Radar & UI Progress"]
         
         %% Alur Fitur
         A_RENDER --> A_FEAT_API{Merespons Pilihan Fitur}
-        A_FEAT_API -- 1. Riwayat --> A_API_HIST[BE: API ambil data history score]
-        A_FEAT_API -- 2. Rekomendasi --> A_API_REC[BE: Sistem Rekomendasi proses data kelemahan]
-        A_FEAT_API -- 3. Feedback --> A_API_FDBK[BE: Sistem generate feedback otomatis]
-        A_FEAT_API -- 4. Export --> A_API_EXPORT[FE: JavaScript konversi canvas/SVG ke PNG]
+        A_FEAT_API -- 1. Riwayat --> A_API_HIST["BE: API ambil data history score"]
+        A_FEAT_API -- 2. Rekomendasi --> A_API_REC["BE: Sistem Rekomendasi proses data kelemahan"]
+        A_FEAT_API -- 3. Feedback --> A_API_FDBK["BE: Sistem generate feedback otomatis"]
+        A_FEAT_API -- 4. Export --> A_API_EXPORT["FE: JavaScript konversi canvas/SVG ke PNG"]
         
         %% Kumpulan node setelah API
         A_API_HIST --> A_POST_API
@@ -61,12 +54,11 @@ flowchart TD
         A_FEAT_API -- Selesai --> A_POST_API[ ]
 
         %% Alur Logout
-        A_POST_API --> A_LOGOUT[BE: Hapus Sesi/Token]
+        A_POST_API --> A_LOGOUT["BE: Hapus Sesi/Token"]
         A_LOGOUT --> A_END_APP( )
     end
 
-    subgraph Sisi Database (PostgreSQL)
-        direction TD
+    subgraph "Sisi Database (PostgreSQL)"
         DB_START[(Database Aktif)]
         
         %% Alur Auth
@@ -74,14 +66,14 @@ flowchart TD
         DB_AUTH -- Hasil Auth --> DB_START
         
         %% Alur Data Dashboard
-        DB_START -- Query Data --> DB_GET_SCORES[Ambil Dataset: Nilai, Hasil Tes, Progress]
+        DB_START -- Query Data --> DB_GET_SCORES["Ambil Dataset: Nilai, Hasil Tes, Progress"]
         DB_GET_SCORES -- Kirim Data --> DB_START
         
         %% Alur Fitur
         DB_START -- Query Riwayat --> DB_GET_HIST[Ambil Riwayat Skor]
         DB_GET_HIST -- Kirim Data --> DB_START
 
-        DB_START -- Query Rekomendasi --> DB_GET_REC[Ambil Link Materi/Modul/Video]
+        DB_START -- Query Rekomendasi --> DB_GET_REC["Ambil Link Materi/Modul/Video"]
         DB_GET_REC -- Kirim Data --> DB_START
         
         DB_START --- DB_END( )
@@ -122,4 +114,3 @@ flowchart TD
 
     %% Logout
     U_LOGOUT -- Klik --> A_LOGOUT
-```
