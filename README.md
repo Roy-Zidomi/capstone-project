@@ -1,7 +1,11 @@
 # capstone-A25-CS172
 Repository ini adalah wadah pengembangan projek Web Apps berjudul "Skill Radar" yang membantu siswa dalam mengukur skil-skill mereka
 
+### 📊 Flowchart Alur Sistem Skill Radar
 
+Ini adalah alur sistem yang menggambarkan interaksi antara pengguna, aplikasi, dan database.
+
+```mermaid
 flowchart TD
     %% Definisikan 3 Lajur Utama
     subgraph "Sisi Pengguna (User)"
