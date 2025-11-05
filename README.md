@@ -1,5 +1,5 @@
 # capstone-A25-CS172
-Repository ini adalah wadah pengembangan projek Web Apps berjudul "Skill Radar" yang membantu siswa dalam mengukur skil-skill mereka
+Repository ini adalah wadah pengembangan projek Web Apps berjudul "SkillRad" yang membantu siswa dalam mengukur skill-skill mereka
 
 ### 📊 Flowchart Alur Sistem Skill Radar
 
