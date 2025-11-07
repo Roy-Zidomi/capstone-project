@@ -5,6 +5,6 @@ Repository ini adalah wadah pengembangan projek Web Apps berjudul "SkillRad" yan
 
 Ini adalah bagian alur sistem yang menggambarkan interaksi antara pengguna, aplikasi, dan database.
 
-![Deskripsi Alternatif Flowchart](src/images/flowchart-capstone-asah.png)
+![Deskripsi Alternatif Flowchart](src/images/flowchart.jpg)
 
 
