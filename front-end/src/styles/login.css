@@ -1,0 +1,312 @@
+:root {
+  --cream-bg: #f5eac8;
+  --card-bg: #faf9f0;
+  --card-border: #d9d9d9;
+  --primary-blue: #1f5cc4;
+  --text-subtle: #6b7a91;
+  --placeholder: #d5d5d5;
+  --white: #ffffff;
+  --label-color: #8b95a5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: linear-gradient(135deg, #f5eac8 0%, #e8d4a0 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== CARD ===== */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12), 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Logo */
+.logo {
+  width: 90px;
+  margin-bottom: 16px;
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Title */
+.card h1 {
+  color: var(--primary-blue);
+  font-size: 36px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Subtitle */
+.subtitle {
+  color: var(--text-subtle);
+  font-size: 14px;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+/* Floating Label Input */
+.form-group {
+  position: relative;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 16px 14px 8px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--card-border);
+  font-size: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: var(--white);
+  font-family: inherit;
+}
+
+.form-group label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--label-color);
+  font-size: 15px;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: transparent;
+  padding: 0 4px;
+}
+
+/* Floating label active state */
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+  top: 0;
+  font-size: 12px;
+  color: var(--primary-blue);
+  font-weight: 500;
+  background-color: var(--card-bg);
+}
+
+/* Hover effect */
+.form-group input:hover {
+  border-color: var(--primary-blue);
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(31, 92, 196, 0.15);
+}
+
+/* Focus effect */
+.form-group input:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 4px rgba(31, 92, 196, 0.1);
+  outline: none;
+  transform: scale(1.02);
+}
+
+/* Password Eye Icon - Modern SVG */
+.password-group {
+  position: relative;
+}
+
+.toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+  width: 24px;
+  height: 24px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  color: var(--text-subtle);
+  opacity: 0;
+}
+
+.toggle-icon.visible {
+  display: flex;
+  opacity: 1;
+}
+
+.toggle-icon:hover {
+  color: var(--primary-blue);
+  transform: translateY(-50%) scale(1.2);
+}
+
+.toggle-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Button */
+button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-blue) 0%, #1548a0 100%);
+  color: var(--white);
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+  box-shadow: 0 4px 12px rgba(31, 92, 196, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(31, 92, 196, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Footer link */
+.footer-text {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text-subtle);
+}
+
+.footer-text a {
+  color: var(--primary-blue);
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.footer-text a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-blue);
+  transition: width 0.3s ease;
+}
+
+.footer-text a:hover {
+  color: #1548a0;
+}
+
+.footer-text a:hover::after {
+  width: 100%;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .card {
+    padding: 40px 32px;
+    border-radius: 20px;
+  }
+
+  .card h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 32px 24px;
+    border-radius: 16px;
+  }
+
+  .card h1 {
+    font-size: 28px;
+  }
+
+  .logo {
+    width: 75px;
+  }
+
+  button {
+    font-size: 15px;
+    padding: 14px;
+  }
+}

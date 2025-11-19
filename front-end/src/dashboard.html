@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+</head>
+<body>
+  <h1>halo Dashboard</h1>
+
+  <p id="user-info"></p>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+      window.location.href = "login.html";
+    }
+
+    document.getElementById("user-info").innerText =
+      `Welcome, ${user.full_name} (${user.email})`;
+  </script>
+</body>
+</html>
