@@ -15,7 +15,7 @@ async function hashAllUsers() {
     const users = await pool.query("SELECT id, full_name FROM users");
 
     for (const u of users.rows) {
-      const plainPassword = `${u.full_name.split(" ")[0]}12345`; 
+      const plainPassword = `${u.full_name.split(" ")[0].toLowerCase()}12345`;
       const hash = await bcrypt.hash(plainPassword, 10);
 
       await pool.query(
