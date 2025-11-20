@@ -18,9 +18,10 @@
               <span class="brand-name">SkillRad</span>
             </div>
 
-            <h1 class="welcome-title">Halo,<br>Selamat Datang!</h1>
+            <h1 class="welcome-title">Halo,<br />Selamat Datang!</h1>
             <p class="welcome-text">
-              Yuk, asah kemampuanmu dan temukan arah belajar yang sesuai dengan tujuanmu bersama <span class="brand">SkillRad</span>.
+              Yuk, asah kemampuanmu dan temukan arah belajar yang sesuai dengan
+              tujuanmu bersama <span class="brand">SkillRad</span>.
             </p>
           </div>
 
@@ -32,35 +33,54 @@
         <!-- RIGHT SIDE -->
         <div class="right-box">
           <h1 class="form-title">Masuk</h1>
-          <p class="form-subtitle">Silahkan masuk untuk melihat progres belajar Anda</p>
+          <p class="form-subtitle">
+            Silahkan masuk untuk melihat progres belajar Anda
+          </p>
 
           <form id="Form">
             <div class="form-group">
               <input type="name" id="name" placeholder=" " required />
               <label for="email">Name</label>
-          </div>
+            </div>
 
-          <div class="form-group">
-            <input type="email" id="email" placeholder=" " required />
-            <label for="email">Email</label>
-          </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder=" " required />
+              <label for="email">Email</label>
+            </div>
 
-          <div class="form-group password-group">
-            <input
-              type="password"
-              id="password"
-              placeholder=" "
-              required
-              autocomplete="current-password"
-            />
-            <label for="password">Password</label>
-            <span id="togglePassword" class="toggle-icon">
-              <svg id="eyeIcon" viewBox="0 0 24 24">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </span>
-          </div>
+            <div class="form-group password-group">
+              <input
+                type="password"
+                id="password"
+                placeholder=" "
+                required
+                autocomplete="current-password"
+              />
+              <label for="password">Password</label>
+              <span id="togglePassword" class="toggle-icon">
+                <svg id="eyeIcon" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
+            <div class="form-group password-group">
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder=" "
+                required
+                autocomplete="new-password"
+              />
+              <label for="confirmPassword">Confirm Password</label>
+
+              <span id="toggleConfirmPassword" class="toggle-icon">
+                <svg id="eyeIconConfirm" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
 
             <button type="submit" id="loginBtn">Masuk</button>
           </form>
@@ -72,7 +92,7 @@
       </div>
     </div>
     <script>
-      // passwordnya
+      // PASSWORD & CONFIRM PASSWORD TOGGLE
       function setupPasswordToggle(toggleId, inputId, iconId) {
         const toggle = document.getElementById(toggleId);
         const input = document.getElementById(inputId);
@@ -93,21 +113,24 @@
         });
       }
 
+      // Hubungkan ID toggle + input + icon
       setupPasswordToggle("togglePassword1", "password", "eyeIcon1");
       setupPasswordToggle("togglePassword2", "confirmPassword", "eyeIcon2");
 
-      // regist form
+      // REGISTER FORM HANDLER
       const registerForm = document.getElementById("registerForm");
       const registerBtn = document.getElementById("registerBtn");
 
       registerForm.addEventListener("submit", async function (e) {
         e.preventDefault();
 
-        const name = document.getElementById("name").value;
-        const email = document.getElementById("email").value;
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
 
+        // VALIDASI PASSWORD 
         if (password !== confirmPassword) {
           alert("Password dan konfirmasi password tidak cocok!");
           return;
@@ -117,11 +140,14 @@
         registerBtn.disabled = true;
 
         try {
-          const response = await fetch("http://localhost:3000/api/auth/register", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, email, password }),
-          });
+          const response = await fetch(
+            "http://localhost:3000/api/auth/register",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, email, password }),
+            }
+          );
 
           const data = await response.json();
 
@@ -129,7 +155,6 @@
             alert("Registrasi gagal: " + (data.error || data.message));
           } else {
             alert("Registrasi berhasil! Silakan login.");
-
             window.location.href = "login.html";
           }
         } catch (err) {
@@ -137,11 +162,12 @@
           console.error(err);
         }
 
+        // Reset button state
         registerBtn.textContent = "Daftar";
         registerBtn.disabled = false;
       });
 
-      // input
+      // INPUT FOCUS ANIMATION
       const inputs = document.querySelectorAll("input");
       inputs.forEach((input) => {
         input.addEventListener("focus", function () {
