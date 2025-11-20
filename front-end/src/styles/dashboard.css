@@ -38,12 +38,16 @@ body {
 }
 
 .header-brand {
-    font-weight: 100;
-    font-size: 1.2rem;
+    font-weight: 10;
+    font-size: 0.5rem;
     color: var(--primary-blue);
     display: flex;
     text-align: center;
-
+    height: 80px;
+    /* Atau sesuaikan ukuran yang pas */
+    width: auto;
+    /* Agar aspek rasio tetap terjaga */
+    margin-right: 10px;
 }
 
 .search-input {
