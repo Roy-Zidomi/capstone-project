@@ -4,17 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login - SkillRad</title>
-    <link rel="stylesheet" href="styles/login.css" />
+    <link rel="stylesheet" href="styles/styles.css" />
   </head>
   <body>
-    <div class="container">
-      <div class="card">
-        <img src="img/logo.png" alt="Logo" class="logo" />
+    <div class="page-wrapper">
+      <div class="big-card">
+        <!-- LEFT SIDE -->
+        <div class="left-box">
+          <div>
+            <div class="logo-text">
+              <img src="img/logo.png" alt="Logo" class="logo" />
+              <span class="brand-name">SkillRad</span>
+            </div>
 
-        <h1>Masuk</h1>
-        <p class="subtitle">Masuk untuk melanjutkan progress belajar Anda.</p>
+            <h1 class="welcome-title">Halo,<br>Selamat Datang!</h1>
+            <p class="welcome-text">
+              Yuk, asah kemampuanmu dan temukan arah belajar yang sesuai dengan tujuanmu bersama <span class="brand">SkillRad</span>.
+            </p>
+          </div>
 
-        <form id="loginForm">
+          <div class="footer-left">
+            © 2025 Skillrad — Learn. Improve. Achieve.
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right-box">
+          <h1 class="form-title">Masuk</h1>
+          <p class="form-subtitle">Silahkan masuk untuk melihat progres belajar Anda</p>
+
+           <form id="loginForm">
           <div class="form-group">
             <input type="email" id="email" placeholder=" " required />
             <label for="email">Email</label>
@@ -37,19 +56,18 @@
             </span>
           </div>
 
-          <button type="submit" id="loginBtn">Masuk</button>
-        </form>
+            <button type="submit" id="loginBtn">Masuk</button>
+          </form>
 
-        <p class="footer-text">
-          Belum punya akun? <a href="register.html">Daftar sekarang</a>
-        </p>
+          <p class="footer-text">
+            Belum memiliki akun? <a href="register.html">Daftar</a> sekarang
+          </p>
+        </div>
       </div>
     </div>
 
     <script>
-      // ==========================
       // Toggle Password Visibility
-      // ==========================
       const togglePassword = document.getElementById("togglePassword");
       const passwordInput = document.getElementById("password");
       const eyeIcon = document.getElementById("eyeIcon");
@@ -78,9 +96,7 @@
         }
       });
 
-      // =====================
       // FORM LOGIN BACKEND
-      // =====================
       const loginForm = document.getElementById("loginForm");
       const loginBtn = document.getElementById("loginBtn");
 
@@ -103,7 +119,7 @@
           const data = await response.json();
 
           if (!response.ok) {
-            alert("Login gagal: " + data.message);
+            alert("Login gagal: " + (data.error || data.message));
           } else {
             alert("Login berhasil!");
 
@@ -120,20 +136,6 @@
 
         loginBtn.textContent = "Masuk";
         loginBtn.disabled = false;
-      });
-
-      // ==========================
-      // Input smooth interaction
-      // ==========================
-      const inputs = document.querySelectorAll("input");
-      inputs.forEach((input) => {
-        input.addEventListener("focus", function () {
-          this.parentElement.style.transform = "scale(1.02)";
-        });
-
-        input.addEventListener("blur", function () {
-          this.parentElement.style.transform = "scale(1)";
-        });
       });
     </script>
   </body>
