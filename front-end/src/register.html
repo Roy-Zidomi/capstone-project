@@ -4,76 +4,94 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register - SkillRad</title>
-    <link rel="stylesheet" href="styles/login.css" />
+    <link rel="stylesheet" href="styles/styles.css" />
   </head>
 
   <body>
-    <div class="container">
-      <div class="card">
-        <img src="img/logo.png" alt="Logo" class="logo" />
+    <div class="page-wrapper">
+      <div class="big-card">
+        <!-- LEFT SIDE -->
+        <div class="left-box">
+          <div>
+            <div class="logo-text">
+              <img src="img/logo.png" alt="Logo" class="logo" />
+            </div>
 
-        <h1>Daftar</h1>
-        <p class="subtitle">Buat akun untuk mulai belajar.</p>
-
-        <form id="registerForm">
-          <div class="form-group">
-            <input type="text" id="name" placeholder=" " required />
-            <label for="name">Nama Lengkap</label>
+            <h1 class="welcome-title">Halo,<br />Selamat Datang!</h1>
+            <p class="welcome-text">
+              Yuk, asah kemampuanmu dan temukan arah belajar yang sesuai dengan
+              tujuanmu bersama <span class="brand">SkillRad</span>.
+            </p>
           </div>
 
-          <div class="form-group">
-            <input type="email" id="email" placeholder=" " required />
-            <label for="email">Email</label>
+          <div class="footer-left">
+            © 2025 Skillrad — Learn. Improve. Achieve.
           </div>
+        </div>
 
-          <div class="form-group password-group">
-            <input
-              type="password"
-              id="password"
-              placeholder=" "
-              required
-              autocomplete="new-password"
-            />
-            <label for="password">Password</label>
+        <!-- RIGHT SIDE -->
+        <div class="right-box">
+          <h1 class="form-title">Masuk</h1>
+          <p class="form-subtitle">
+            Silahkan masuk untuk melihat progres belajar Anda
+          </p>
 
-            <span id="togglePassword1" class="toggle-icon">
-              <svg id="eyeIcon1" viewBox="0 0 24 24">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </span>
-          </div>
+          <form id="Form">
+            <div class="form-group">
+              <input type="name" id="name" placeholder=" " required />
+              <label for="email">Name</label>
+            </div>
 
-          <div class="form-group password-group">
-            <input
-              type="password"
-              id="confirmPassword"
-              placeholder=" "
-              required
-              autocomplete="new-password"
-            />
-            <label for="confirmPassword">Konfirmasi Password</label>
+            <div class="form-group">
+              <input type="email" id="email" placeholder=" " required />
+              <label for="email">Email</label>
+            </div>
 
-            <span id="togglePassword2" class="toggle-icon">
-              <svg id="eyeIcon2" viewBox="0 0 24 24">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </span>
-          </div>
+            <div class="form-group password-group">
+              <input
+                type="password"
+                id="password"
+                placeholder=" "
+                required
+                autocomplete="current-password"
+              />
+              <label for="password">Password</label>
+              <span id="togglePassword" class="toggle-icon">
+                <svg id="eyeIcon" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
+            <div class="form-group password-group">
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder=" "
+                required
+                autocomplete="new-password"
+              />
+              <label for="confirmPassword">Confirm Password</label>
 
-          <button type="submit" id="registerBtn">Daftar</button>
-        </form>
+              <span id="toggleConfirmPassword" class="toggle-icon">
+                <svg id="eyeIconConfirm" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
 
-        <p class="footer-text">
-          Sudah punya akun?
-          <a href="login.html">Masuk sekarang</a>
-        </p>
+            <button type="submit" id="loginBtn">Masuk</button>
+          </form>
+
+          <p class="footer-text">
+            Sudah memiliki akun? <a href="login.html">Masuk</a> sekarang
+          </p>
+        </div>
       </div>
     </div>
-
     <script>
-      // passwordnya
+      // PASSWORD & CONFIRM PASSWORD TOGGLE
       function setupPasswordToggle(toggleId, inputId, iconId) {
         const toggle = document.getElementById(toggleId);
         const input = document.getElementById(inputId);
@@ -94,21 +112,24 @@
         });
       }
 
+      // Hubungkan ID toggle + input + icon
       setupPasswordToggle("togglePassword1", "password", "eyeIcon1");
       setupPasswordToggle("togglePassword2", "confirmPassword", "eyeIcon2");
 
-      // regist form
+      // REGISTER FORM HANDLER
       const registerForm = document.getElementById("registerForm");
       const registerBtn = document.getElementById("registerBtn");
 
       registerForm.addEventListener("submit", async function (e) {
         e.preventDefault();
 
-        const name = document.getElementById("name").value;
-        const email = document.getElementById("email").value;
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
-        const confirmPassword = document.getElementById("confirmPassword").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
 
+        // VALIDASI PASSWORD 
         if (password !== confirmPassword) {
           alert("Password dan konfirmasi password tidak cocok!");
           return;
@@ -118,11 +139,14 @@
         registerBtn.disabled = true;
 
         try {
-          const response = await fetch("http://localhost:3000/api/auth/register", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, email, password }),
-          });
+          const response = await fetch(
+            "http://localhost:3000/api/auth/register",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, email, password }),
+            }
+          );
 
           const data = await response.json();
 
@@ -130,7 +154,6 @@
             alert("Registrasi gagal: " + (data.error || data.message));
           } else {
             alert("Registrasi berhasil! Silakan login.");
-
             window.location.href = "login.html";
           }
         } catch (err) {
@@ -138,11 +161,12 @@
           console.error(err);
         }
 
+        // Reset button state
         registerBtn.textContent = "Daftar";
         registerBtn.disabled = false;
       });
 
-      // input
+      // INPUT FOCUS ANIMATION
       const inputs = document.querySelectorAll("input");
       inputs.forEach((input) => {
         input.addEventListener("focus", function () {
