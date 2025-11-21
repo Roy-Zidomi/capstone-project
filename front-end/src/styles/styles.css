@@ -86,12 +86,6 @@
     object-fit: contain;
   }
 
-  .brand-name {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--primary-blue);
-  }
-
   .welcome-title {
     color: var(--primary-blue);
     font-size: 42px;
