@@ -1,10 +1,13 @@
+import dotenv from "dotenv"; 
+dotenv.config();
+
 import express from "express";
 import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import app from "./src/app.js";
 
-// Fix __dirname (karena pakai ES Modules)
+// Memperbaiki __dirname (karena pakai ES Modules)
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -24,7 +27,9 @@ server.use("/", express.static(path.join(__dirname, "../front-end/src")));
 //routh api
 server.use("/api", app);
 
-//jalankan server
-server.listen(3000, () => {
-  console.log("Server running at http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+// Menjalankan server
+server.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });

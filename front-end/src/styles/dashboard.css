@@ -1,8 +1,8 @@
 :root {
-    --bg-color: #FFF8E7;
+    --bg-color: #F5EAC8;
     --card-bg: #FFFFFF;
     --text-main: #333333;
-    --text-muted: #afafaf;
+    --text-muted: #AFAFAF;
     --primary-blue: #4A90E2;
     --accent-red: #FF6B6B;
     --accent-green: #6BCB77;
@@ -44,9 +44,7 @@ body {
     display: flex;
     text-align: center;
     height: 80px;
-    /* Atau sesuaikan ukuran yang pas */
     width: auto;
-    /* Agar aspek rasio tetap terjaga */
     margin-right: 10px;
 }
 
@@ -62,7 +60,6 @@ body {
 .dashboard-grid {
     display: grid;
     grid-template-columns: 240px 1fr 260px;
-    /* Nav - Main - Aside */
     gap: 24px;
     max-width: 1440px;
     margin: calc(var(--header-height) + 24px) auto 40px;
@@ -255,7 +252,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 160px;
+    min-height: 320px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease 0s, box-shadow 0.3s ease 0s;
 }

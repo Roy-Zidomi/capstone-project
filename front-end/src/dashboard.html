@@ -55,6 +55,11 @@
             <span class="nav-icon" aria-hidden="true">🎓</span> Academic Program
           </a>
         </li>
+        <li>
+          <a href="/front-end/src/login.html" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">🚪</span> Logout
+          </a>
+        </li>
       </ul>
 
       <section class="nav-list">
@@ -70,7 +75,8 @@
         <article class="program-article-2">
           <h4>IDCamp 2026
             <a href="https://idcamp.ioh.co.id/" target="_blank"
-              style="text-decoration: none; color: orange;"><br />Lihat Detail</a>
+              style="text-decoration: none; color: orange;"><br />Lihat Detail
+            </a>
           </h4>
         </article>
       </section>
@@ -219,8 +225,10 @@
             <span>Finish</span>
           </div>
         </div>
+        <br />
+        <a href="#" target="_blank" style="font-size: x-small;">Pelajari cara mengatur ritme belajar</a>
       </section>
-      <br />
+      
       <blockquote class="sidebar-quote">
         <span style="font-style: italic;">"Asah kemampuanmu dan temukan arah belajar yang sesuai dengan tujuanmu bersama
           SkillRad."</span>
@@ -232,15 +240,15 @@
   </div>
 
   <script>
-    /*  
-      const user = JSON.parse(localStorage.getItem("user"));
-      if (!user) {
-        window.location.href = "login.html";
-      }
-  
-      document.getElementById("user-info").innerText =
-        `Welcome, ${user.full_name} (${user.email})`;
-    */
+
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+      window.location.href = "login.html";
+    }
+
+    document.getElementById("user-info").innerText =
+      `Welcome, ${user.full_name} (${user.email})`;
+
 
     // Data dan Konfigurasi Chart.js dengan Animasi Muncul
     document.addEventListener("DOMContentLoaded", function () {
@@ -256,7 +264,7 @@
       const skillChart = new Chart(ctx, {
         type: 'radar',
         data: {
-          labels: ['Skill 1', 'Skill 2', 'Skill 3', 'Skill 4', 'Skill 5', 'Skill 6'],
+          labels: ['HTML', 'UI/UX', 'Database', 'Version Control', 'Programming', 'Backend'],
           datasets: [{
             label: 'Curah Skill',
             data: startData,

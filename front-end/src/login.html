@@ -1,51 +1,48 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login - SkillRad</title>
-    <link rel="stylesheet" href="styles/styles.css" />
-  </head>
-  <body>
-    <div class="page-wrapper">
-      <div class="big-card">
-        <!-- LEFT SIDE -->
-        <div class="left-box">
-          <div>
-            <div class="logo-text">
-              <img src="img/logo.png" alt="Logo" class="logo" />
-            </div>
 
-            <h1 class="welcome-title">Halo,<br>Selamat Datang!</h1>
-            <p class="welcome-text">
-              Yuk, asah kemampuanmu dan temukan arah belajar yang sesuai dengan tujuanmu bersama <span class="brand">SkillRad</span>.
-            </p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - SkillRad</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <div class="big-card">
+      <!-- LEFT SIDE -->
+      <div class="left-box">
+        <div>
+          <div class="logo-text">
+            <img src="img/logo.png" alt="Logo" class="logo" />
           </div>
 
-          <div class="footer-left">
-            © 2025 Skillrad — Learn. Improve. Achieve.
-          </div>
+          <h1 class="welcome-title">Halo,<br>Selamat Datang!</h1>
+          <p class="welcome-text">
+            Yuk, asah kemampuanmu dan temukan arah belajar yang sesuai dengan tujuanmu bersama <span
+              class="brand">SkillRad</span>.
+          </p>
         </div>
 
-        <!-- RIGHT SIDE -->
-        <div class="right-box">
-          <h1 class="form-title">Masuk</h1>
-          <p class="form-subtitle">Silahkan masuk untuk melihat progres belajar Anda</p>
+        <div class="footer-left">
+          © 2025 Skillrad — Learn. Improve. Achieve.
+        </div>
+      </div>
 
-           <form id="loginForm">
+      <!-- RIGHT SIDE -->
+      <div class="right-box">
+        <h1 class="form-title">Masuk</h1>
+        <p class="form-subtitle">Silahkan masuk untuk melihat progres belajar Anda</p>
+
+        <form id="loginForm">
           <div class="form-group">
             <input type="email" id="email" placeholder=" " required />
             <label for="email">Email</label>
           </div>
 
           <div class="form-group password-group">
-            <input
-              type="password"
-              id="password"
-              placeholder=" "
-              required
-              autocomplete="current-password"
-            />
+            <input type="password" id="password" placeholder=" " required autocomplete="current-password" />
             <label for="password">Password</label>
             <span id="togglePassword" class="toggle-icon">
               <svg id="eyeIcon" viewBox="0 0 24 24">
@@ -55,87 +52,98 @@
             </span>
           </div>
 
-            <button type="submit" id="loginBtn">Masuk</button>
-          </form>
+          <button type="submit" id="loginBtn">Masuk</button>
+        </form>
 
-          <p class="footer-text">
-            Belum memiliki akun? <a href="register.html">Daftar</a> sekarang
-          </p>
-        </div>
+        <p class="footer-text">
+          Belum memiliki akun? <a href="register.html">Daftar</a> sekarang
+        </p>
       </div>
     </div>
+  </div>
 
-    <script>
-      // Toggle Password Visibility
-      const togglePassword = document.getElementById("togglePassword");
-      const passwordInput = document.getElementById("password");
-      const eyeIcon = document.getElementById("eyeIcon");
+  <script>
+    // Visibilitas Password
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
 
-      // Show/hide icon based on input
-      passwordInput.addEventListener("input", function () {
-        if (this.value.length > 0) {
-          togglePassword.classList.add("visible");
+    // Tampilkan/sembunyikan ikon berdasarkan input
+    passwordInput.addEventListener("input", function () {
+      if (this.value.length > 0) {
+        togglePassword.classList.add("visible");
+      } else {
+        togglePassword.classList.remove("visible");
+      }
+    });
+
+    // Alihkan visibilitas password
+    togglePassword.addEventListener("click", function () {
+      const type = passwordInput.type === "password" ? "text" : "password";
+      passwordInput.type = type;
+
+      // Ubah ikon
+      if (type === "text") {
+        eyeIcon.innerHTML =
+          '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+      } else {
+        eyeIcon.innerHTML =
+          '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+      }
+    });
+
+    // FORM LOGIN BACKEND
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+
+    loginForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      // Ubah tombol biar user tahu sedang loading
+      loginBtn.textContent = "Memproses...";
+      loginBtn.disabled = true;
+
+      try {
+        // Menyesuaikan URL ini dengan backend
+        const response = await fetch("http://localhost:3000/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          // Jika password salah / user tidak ditemukan
+          alert("Login gagal: " + (data.error || "Terjadi kesalahan"));
         } else {
-          togglePassword.classList.remove("visible");
+          // JIKA SUKSES
+
+          // Menyimpan Token (Kunci masuk)
+          localStorage.setItem("token", data.token);
+
+          // Menyimpan Data User (Agar dashboard bisa menyapa nama user)
+          // Mengubah objek user menjadi string biar bisa masuk localStorage
+          localStorage.setItem("user", JSON.stringify(data.user));
+
+          alert("Login berhasil! Selamat datang, " + data.user.name);
+
+          // Pindah ke Dashboard
+          window.location.href = "dashboard.html";
         }
-      });
+      } catch (err) {
+        alert("Gagal terhubung ke Server Backend (Pastikan server nyala!)");
+        console.error(err);
+      }
 
-      // Toggle password visibility
-      togglePassword.addEventListener("click", function () {
-        const type = passwordInput.type === "password" ? "text" : "password";
-        passwordInput.type = type;
+      // Mengembalikan tombol seperti semula
+      loginBtn.textContent = "Masuk";
+      loginBtn.disabled = false;
+    });
+  </script>
+</body>
 
-        // Change icon
-        if (type === "text") {
-          eyeIcon.innerHTML =
-            '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
-        } else {
-          eyeIcon.innerHTML =
-            '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
-        }
-      });
-
-      // FORM LOGIN BACKEND
-      const loginForm = document.getElementById("loginForm");
-      const loginBtn = document.getElementById("loginBtn");
-
-      loginForm.addEventListener("submit", async function (e) {
-        e.preventDefault();
-
-        const email = document.getElementById("email").value;
-        const password = document.getElementById("password").value;
-
-        loginBtn.textContent = "Memproses...";
-        loginBtn.disabled = true;
-
-        try {
-          const response = await fetch("http://localhost:3000/api/auth/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password }),
-          });
-
-          const data = await response.json();
-
-          if (!response.ok) {
-            alert("Login gagal: " + (data.error || data.message));
-          } else {
-            alert("Login berhasil!");
-
-            // Simpan token JWT
-            localStorage.setItem("token", data.token);
-
-            // Redirect ke dashboard
-            window.location.href = "dashboard.html";
-          }
-        } catch (err) {
-          alert("Terjadi kesalahan koneksi!");
-          console.error(err);
-        }
-
-        loginBtn.textContent = "Masuk";
-        loginBtn.disabled = false;
-      });
-    </script>
-  </body>
 </html>
