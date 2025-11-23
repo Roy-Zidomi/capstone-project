@@ -34,7 +34,7 @@ body {
   padding: 5px;
 }
 
-/* ===== BIG CARD ===== */
+/* ===== SPLIT LAYOUT ===== */
 .big-card {
   display: flex;
   width: 100%;
@@ -70,22 +70,34 @@ body {
   padding: 50px 60px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;   
+  gap: 40px;                     
   position: relative;
-  border-radius: 35px 0 0 35px;
+  border-radius: 35px;
+  margin-right: 15px;
 }
+
 
 .logo-text {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 50px;
+  gap: 0;
+  margin-left: 0;
+  margin-bottom: 40px;
 }
 
 .logo {
   width: 80px;
   height: 80px;
   object-fit: contain;
+}
+.logo-brand {
+  font-size: 24px;             
+  font-weight: 700;           
+  color: #1f5cc4;              
+  letter-spacing: 0.5px;       
+  margin-top: 5px;             
+  font-family: "Poppins", sans-serif;
 }
 
 .welcome-title {
@@ -123,28 +135,12 @@ body {
   flex-direction: column;
   justify-content: center;
   position: relative;
-  border-radius: 0 35px 35px 0;
+  border-radius: 35px;
+  margin-left: 15px;
 }
 
 .right-box::before {
-  content: "";
-  position: absolute;
-  left: -50px;
-  top: 0;
-  width: 100px;
-  height: 100%;
-  background: var(--white);
-  clip-path: path(
-    "M 50 0 
-     Q 20 80, 50 160
-     Q 80 240, 50 320
-     Q 20 400, 50 480
-     Q 80 560, 50 640
-     L 100 640 
-     L 100 0 
-     Z"
-  );
-  z-index: 1;
+  display: none;
 }
 
 .form-title {
@@ -160,7 +156,6 @@ body {
   margin-bottom: 32px;
 }
 
-/* Floating Label Input */
 .form-group {
   position: relative;
   margin-bottom: 24px;
@@ -191,7 +186,6 @@ body {
   padding: 0 4px;
 }
 
-/* Floating label active state */
 .form-group input:focus + label,
 .form-group input:not(:placeholder-shown) + label {
   top: 0;
@@ -338,6 +332,7 @@ button:disabled {
     min-height: auto;
     justify-content: flex-start;
     border-radius: 0 0 40px 40px;
+    margin-right: 0;
   }
 
   .logo-text {
@@ -345,8 +340,8 @@ button:disabled {
   }
 
   .logo {
-    width: 65px;
-    height: 65px;
+    width: 80px;
+    height: 80px;
   }
 
   .welcome-title {
@@ -368,6 +363,7 @@ button:disabled {
     padding: 40px 40px 50px;
     border-radius: 40px 40px 0 0;
     margin-top: -40px;
+    margin-left: 0;
     z-index: 2;
     align-items: center;
   }
@@ -388,7 +384,6 @@ button:disabled {
     text-align: center;
   }
 
-  /* Container form dengan max-width */
   .right-box form {
     width: 100%;
     max-width: 400px;
@@ -466,6 +461,7 @@ button:disabled {
     text-align: left;
     justify-content: flex-start;
     border-radius: 0 0 35px 35px;
+    margin-right: 0;
   }
 
   .logo-text {
@@ -474,8 +470,8 @@ button:disabled {
   }
 
   .logo {
-    width: 55px;
-    height: 55px;
+    width: 70px;
+    height: 70px;
   }
 
   .welcome-title {
@@ -499,6 +495,7 @@ button:disabled {
     padding: 35px 25px 40px;
     border-radius: 35px 35px 0 0;
     margin-top: -35px;
+    margin-left: 0;
     z-index: 2;
     align-items: center;
   }
@@ -519,7 +516,6 @@ button:disabled {
     text-align: center;
   }
 
-  /* Container form dengan max-width */
   .right-box form {
     width: 100%;
     max-width: 350px;
@@ -580,7 +576,6 @@ button:disabled {
     font-size: 12px;
     margin-top: 18px;
   }
-
   .right-box::after {
     content: "© 2025 Skillrad — Learn. Improve. Achieve.";
     display: block;
@@ -592,7 +587,7 @@ button:disabled {
   }
 }
 
-/* MOBILE KECIL(360px) */
+/* MOBILE(hingga 360px) */
 @media (max-width: 360px) {
   .page-wrapper {
     padding: 8px;
@@ -607,8 +602,8 @@ button:disabled {
   }
 
   .logo {
-    width: 50px;
-    height: 50px;
+    width: 60px;
+    height: 60px;
   }
 
   .welcome-title {
