@@ -26,12 +26,13 @@ body {
 .profile-img {
   width: 40px;
   height: 40px;
+  border: 1px solid var(--text-main);
   border-radius: 50%;
   object-fit: cover;
   margin-left: 10px;
 }
 
-.app-header {
+header {
   height: var(--header-height);
   background-color: var(--card-bg);
   display: flex;
@@ -48,14 +49,18 @@ body {
 
 .header-brand {
   font-weight: 10;
-  font-size: 0.5rem;
   color: var(--primary-blue);
   display: flex;
-  text-align: center;
+  text-align: start;
   height: 50px;
-  width: auto;
-  margin-right: 10px;
-  margin-left: 100px;
+  width: 68px;
+}
+
+.brand-name {
+  text-align: start;
+  font-size: 1rem;
+  margin-bottom: 0;
+  color: var(--primary-blue);
 }
 
 .search-input {
@@ -70,10 +75,10 @@ body {
 .dashboard-grid {
   display: grid;
   grid-template-columns: 240px 1fr 260px;
-  gap: 24px;
+  gap: 12px;
   max-width: 1440px;
-  margin: calc(var(--header-height) + 24px) auto 40px;
-  padding: 0 24px;
+  margin: calc(var(--header-height) + 18px) auto 40px;
+  padding: 0 18px;
   opacity: 0;
   animation: fadeInUp 0.8s ease forwards;
 }
@@ -134,14 +139,14 @@ body {
   transition: 0.3s;
 }
 
-.nav-link-header > a {
+.nav-link-header>a {
   transition: 0.3s;
   text-decoration: none;
   color: #333;
   font-weight: bold;
 }
 
-.nav-link-header > a:hover {
+.nav-link-header>a:hover {
   color: var(--primary-blue);
 }
 
@@ -176,18 +181,18 @@ body {
 .main-content {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 20px;
 }
 
 .chart-section {
   background: var(--card-bg);
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 30px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   transition: transform 0.3s ease 0s, box-shadow 0.3s ease 0s;
 }
 
-.main-content > .chart-section:hover {
+.main-content>.chart-section:hover {
   transform: translateY(-10px);
   box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
   transition-delay: 0s !important;
@@ -230,7 +235,7 @@ body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
-.learning-path > option {
+.learning-path>option {
   border-radius: 24px;
 }
 
@@ -415,11 +420,11 @@ body {
   border-radius: 50%;
 }
 
-input:checked + .slider {
+input:checked+.slider {
   background-color: var(--text-main);
 }
 
-input:checked + .slider:before {
+input:checked+.slider:before {
   transform: translateX(14px);
 }
 

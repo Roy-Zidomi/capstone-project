@@ -11,28 +11,24 @@
 </head>
 
 <body>
-  <header class="app-header">
-    <div style="display:flex; gap:20px; align-items:center;">
+  <header>
+    <div class="app-header-1" style="display:flex; align-items:center;">
+      <div class="header-brand">
+        <img src="../img/logo.png" alt="SkillRad Logo" class="logo">
+      </div>
+      <p class="brand-name">
+        <b>SkillRad</b>
+      </p>
+    </div>
+    <div class="app-header-2" style="display:flex; align-items:center;">
+      <div style="display:flex; gap:20px; align-items:center;">
+        <form role="search">
+          <input type="search" class="search-input" placeholder="Cari kelas..." aria-label="Cari kelas">
+        </form>
+      </div>
       <div class="header-profile">
         <img src="../img/blank-profile.webp" alt="header-profile" class="profile-img" id="user-info">
       </div>
-      <div class="header-exp">
-        <img src="../img/xp.png" alt="header-exp" class="exp-logo">
-      </div>
-      <nav class="nav-link-header">
-        <a href="https://www.dicoding.com/academies/80" target="_blank">Course</a>
-      </nav>
-    </div>
-    <div class="header-brand">
-      <img src="../img/logo.png" alt="SkillRad Logo" class="logo">
-    </div>
-    <div style="display:flex; gap:20px; align-items:center;">
-      <form role="search">
-        <input type="search" class="search-input" placeholder="Cari kelas..." aria-label="Cari kelas">
-      </form>
-      <nav class="nav-link-header">
-        <a href="#" target="_blank">Tutorials</a>
-      </nav>
     </div>
   </header>
 
@@ -55,31 +51,24 @@
             <span class="nav-icon" aria-hidden="true">🎓</span> Academic Program
           </a>
         </li>
-        <li>
-          <a href="./index.html" class="nav-link">
-            <span class="nav-icon" aria-hidden="true">🚪</span> Logout
-          </a>
-        </li>
-      </ul>
-
-      <section class="nav-list">
+        <br />
         <h3 style="font-size:0.9rem; margin-bottom:10px;">Program Aktif</h3>
         <article class="program-article-1">
           <h4>CodingCamp 2026
             <a href="https://www.dbs.com/spark/index/id_id/site/codingcamp/index.html"
-              style="text-decoration: none; color: red;" target="_blank">
+              style="text-decoration: none; color: red;" target="_blank"><br />
               Lihat Detail
             </a>
           </h4>
         </article>
         <article class="program-article-2">
           <h4>IDCamp 2026
-            <a href="https://idcamp.ioh.co.id/" target="_blank"
-              style="text-decoration: none; color: orange;"><br />Lihat Detail
+            <a href="https://idcamp.ioh.co.id/" target="_blank" style="text-decoration: none; color: orange;"><br />
+              Lihat Detail
             </a>
           </h4>
         </article>
-      </section>
+      </ul>
     </nav>
 
     <main class="main-content">
@@ -129,7 +118,7 @@
           </li>
           <li>
             <article class="stat-card bg-red reveal reveal-delay-2">
-              <h3 style="margin:0 0 5px 0; font-size:1rem;">Challenge</h3><br />
+              <h3 style="margin:0 0 5px 0; font-size:1rem;">Submission</h3><br />
               <div style="font-size:2rem; opacity:0.5;" aria-hidden="true">◇◯□</div><br />
               <div>
                 <p style="font-size:0.8rem; opacity:0.8;">Buat Screen Sederhana dengan Kotlin.</p>
@@ -139,7 +128,7 @@
           <li>
             <article class="stat-card bg-green reveal reveal-delay-3">
               <h3 style="margin:0 0 5px 0; font-size:1rem;">Assesment</h3><br />
-              <div style="font-size:2rem; opacity:0.5;" aria-hidden="true">∠</div><br />
+              <div style="font-size:2rem; opacity:0.5;" aria-hidden="true">/_</div><br />
               <div>
                 <p style="font-size:0.8rem; opacity:0.8;">Memulai Pemrograman dengan Kotlin.</p>
               </div>
@@ -228,7 +217,7 @@
         <br />
         <a href="#" target="_blank" style="font-size: x-small;">Pelajari cara mengatur ritme belajar</a>
       </section>
-      
+
       <blockquote class="sidebar-quote">
         <span style="font-style: italic;">"Asah kemampuanmu dan temukan arah belajar yang sesuai dengan tujuanmu bersama
           SkillRad."</span>
@@ -239,7 +228,7 @@
     </aside>
   </div>
 
- <script type="module" src="../modules/dashboard/dashboard-view.js"></script>
+  <script type="module" src="../modules/dashboard/dashboard-view.js"></script>
 
 </body>
 
