@@ -14,7 +14,7 @@ function getUserFromStorage() {
 
 async function fetchUserDashboard() {
   const token = getToken();
-  console.log ("🔑 Mengambil token dari storage:", token);
+  console.log("🔑 Mengambil token dari storage:", token);
   if (!token) {
     throw new Error("Token tidak ditemukan, silakan login kembali.");
   }
@@ -121,7 +121,7 @@ function buildRadarChart(radarValues) {
   setTimeout(() => {
     console.log("🔄 Update chart dengan nilai:", radarValues);
     chart.data.datasets[0].data = radarValues;
-    chart.update('active');
+    chart.update();
   }, 500);
 
   window.downloadChart = function downloadChart() {
@@ -229,6 +229,21 @@ function setupScheduleNotification() {
     });
 
   updateInfo();
+
+  const toggles = scheduleList.querySelectorAll('input[type="checkbox"]');
+
+  toggles.forEach(t => t.checked = false);
+  updateInfo(); 
+
+  toggles.forEach((toggle, index) => {
+    
+    if (index < 6) {
+      setTimeout(() => {
+        toggle.checked = true;
+        updateInfo();
+      }, 1000 + (index * 200));
+    }
+  });
 }
 
 function updateRecommendation(progressRow) {
@@ -346,14 +361,14 @@ function mapProgressToRadar(progressRow) {
   const completed = Number(progressRow.completed_tutorials) || 0;
   const completionPercent =
     total > 0 ? Math.round((completed / total) * 100) : 0;
-  
+
   // exam_score dari dataset (0-100 atau NULL)
   const examScore = progressRow.exam_score != null ? Number(progressRow.exam_score) : 0;
-  
+
   // submission_rating dari dataset (1-5 atau NULL), convert ke 0-100
   const submissionRating = progressRow.submission_rating != null ? Number(progressRow.submission_rating) : 0;
   const submissionScore = submissionRating > 0 ? Math.round((submissionRating / 5) * 100) : 0;
-  
+
   // is_graduated: bonus jika sudah lulus
   const isGraduated = progressRow.is_graduated === true || progressRow.is_graduated === 'true';
   const graduationBonus = isGraduated ? 10 : 0;
@@ -369,25 +384,25 @@ function mapProgressToRadar(progressRow) {
   // Mapping skill berdasarkan nilai dataset yang sebenarnya:
   // HTML: berdasarkan completion percentage (frontend skill)
   const htmlSkill = Math.min(completionPercent + graduationBonus, 100);
-  
+
   // UI/UX: kombinasi completion dan submission (karena UI/UX dinilai dari submission)
   const uiuxSkill = Math.min(
     Math.round(completionPercent * 0.6 + submissionScore * 0.4) + graduationBonus,
     100
   );
-  
+
   // Database: berdasarkan exam_score (ujian biasanya menguji pemahaman database)
   const dbSkill = Math.min(examScore + graduationBonus, 100);
-  
+
   // Version Control: berdasarkan completion (karena biasanya dipelajari di course)
   const vcsSkill = Math.min(completionPercent + graduationBonus, 100);
-  
+
   // Programming: kombinasi completion dan exam (skill programming diuji di ujian)
   const progSkill = Math.min(
     Math.round(completionPercent * 0.4 + examScore * 0.6) + graduationBonus,
     100
   );
-  
+
   // Backend: kombinasi submission dan exam (backend skill dinilai dari submission & ujian)
   const backendSkill = Math.min(
     Math.round(submissionScore * 0.5 + examScore * 0.5) + graduationBonus,
@@ -421,7 +436,7 @@ export async function initDashboard() {
   try {
     const dashboardData = await fetchUserDashboard();
     console.log("📊 Dashboard Data dari Backend:", dashboardData);
-    
+
     const { user, progress } = dashboardData;
 
     if (user) {
