@@ -6,7 +6,9 @@ export default function auth(req, res, next) {
   if (!token) return res.status(401).json({ error: "Token missing" });
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    // Samakan SECRET dengan yang dipakai saat login (punya default "RAHASIA")
+    const secret = process.env.JWT_SECRET || "RAHASIA";
+    const decoded = jwt.verify(token, secret);
     req.user = decoded;
     next();
   } catch (err) {

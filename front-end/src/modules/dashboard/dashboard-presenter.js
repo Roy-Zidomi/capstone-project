@@ -1,0 +1,465 @@
+// Dashboard Presenter
+// Seluruh logic dashboard (integrasi backend + manipulasi UI) dikerjakan di file ini
+
+const API_BASE_URL = "http://localhost:3000/api";
+
+function getToken() {
+  return localStorage.getItem("token");
+}
+
+function getUserFromStorage() {
+  const raw = localStorage.getItem("user");
+  return raw ? JSON.parse(raw) : null;
+}
+
+async function fetchUserDashboard() {
+  const token = getToken();
+  console.log ("🔑 Mengambil token dari storage:", token);
+  if (!token) {
+    throw new Error("Token tidak ditemukan, silakan login kembali.");
+  }
+
+  const res = await fetch(`${API_BASE_URL}/user/dashboard`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || "Gagal mengambil data dashboard");
+  }
+
+  return res.json();
+}
+
+function updateUserHeader(user) {
+  const el = document.getElementById("user-info");
+  if (!el) return;
+
+  const displayName = user?.name || user?.full_name || "Student";
+  const email = user?.email || "-";
+  el.setAttribute("alt", displayName);
+  el.setAttribute("title", `${displayName} (${email})`);
+}
+
+function buildRadarChart(radarValues) {
+  const canvas = document.getElementById("skillChart");
+  if (!canvas || !window.Chart) {
+    console.error("❌ Canvas atau Chart.js tidak ditemukan!");
+    return null;
+  }
+
+  const ctx = canvas.getContext("2d");
+  const startData = new Array(6).fill(0);
+
+  console.log("📊 Membuat Radar Chart dengan nilai:", radarValues);
+
+  const chart = new Chart(ctx, {
+    type: "radar",
+    data: {
+      labels: [
+        "HTML",
+        "UI/UX",
+        "Database",
+        "Version Control",
+        "Programming",
+        "Backend",
+      ],
+      datasets: [
+        {
+          label: "Curah Skill",
+          data: startData,
+          fill: true,
+          backgroundColor: "rgba(74, 144, 226, 0.2)",
+          borderColor: "rgba(74, 144, 226, 1)",
+          borderWidth: 2,
+          pointBackgroundColor: "rgba(74, 144, 226, 1)",
+          pointBorderColor: "#fff",
+          pointHoverBackgroundColor: "#fff",
+          pointHoverBorderColor: "rgba(74, 144, 226, 1)",
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          beginAtZero: true,
+          angleLines: { display: true, color: "#afafaf" },
+          grid: { color: "#afafaf" },
+          ticks: { display: false, stepSize: 20 },
+          suggestedMin: 0,
+          suggestedMax: 100,
+        },
+      },
+      plugins: {
+        legend: { display: false },
+        customCanvasBackgroundColor: { color: "white" },
+      },
+      animation: {
+        duration: 1500,
+        easing: "easeOutQuart",
+      },
+    },
+    plugins: [
+      {
+        id: "customCanvasBackgroundColor",
+        beforeDraw: (chartInstance, args, options) => {
+          const { ctx: c } = chartInstance;
+          c.save();
+          c.globalCompositeOperation = "destination-over";
+          c.fillStyle = options.color || "#ffffff";
+          c.fillRect(0, 0, chartInstance.width, chartInstance.height);
+          c.restore();
+        },
+      },
+    ],
+  });
+
+  setTimeout(() => {
+    console.log("🔄 Update chart dengan nilai:", radarValues);
+    chart.data.datasets[0].data = radarValues;
+    chart.update('active');
+  }, 500);
+
+  window.downloadChart = function downloadChart() {
+    const link = document.createElement("a");
+    link.download = "statistik-skill.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+
+  return chart;
+}
+
+function setupScrollReveal() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          observer.unobserve(entry.target);
+          setTimeout(() => {
+            entry.target.classList.remove(
+              "reveal-delay-1",
+              "reveal-delay-2",
+              "reveal-delay-3"
+            );
+            entry.target.style.transitionDelay = "0s";
+          }, 1000);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+}
+
+function updateProgressBar(progressRow) {
+  const bar = document.querySelector(".progress-fill");
+  const container = document.querySelector(".progress-container");
+  if (!bar || !container || !progressRow) return;
+
+  const total = progressRow.active_tutorials || 0;
+  const completed = progressRow.completed_tutorials || 0;
+
+  let percent = 0;
+  if (total > 0) {
+    percent = Math.round((completed / total) * 100);
+    if (percent > 100) percent = 100;
+  }
+
+  container.setAttribute("aria-valuemin", "0");
+  container.setAttribute("aria-valuemax", "100");
+  container.setAttribute("aria-valuenow", String(percent));
+
+  setTimeout(() => {
+    bar.style.width = `${percent}%`;
+  }, 500);
+}
+
+function setupScheduleNotification() {
+  const scheduleList = document.querySelector(".schedule-list");
+  if (!scheduleList) return;
+
+  let infoEl = document.querySelector(".schedule-info");
+  if (!infoEl) {
+    infoEl = document.createElement("div");
+    infoEl.className = "schedule-info";
+    infoEl.style.marginTop = "12px";
+    infoEl.style.fontSize = "0.8rem";
+    infoEl.style.color = "#555";
+    scheduleList.parentElement.appendChild(infoEl);
+  }
+
+  const updateInfo = () => {
+    const activeDays = [];
+    scheduleList
+      .querySelectorAll(".schedule-item")
+      .forEach((item) => {
+        const label = item.querySelector("span");
+        const checkbox = item.querySelector('input[type="checkbox"]');
+        if (checkbox && checkbox.checked && label) {
+          activeDays.push(label.textContent.trim());
+        }
+      });
+
+    if (activeDays.length === 0) {
+      infoEl.textContent =
+        "Tidak ada hari belajar yang diaktifkan. Aktifkan switch untuk menerima notifikasi pengingat belajar.";
+    } else {
+      infoEl.textContent = `Notifikasi belajar aktif untuk: ${activeDays.join(
+        ", "
+      )}. Web akan mengingatkanmu di hari-hari tersebut.`;
+    }
+  };
+
+  scheduleList
+    .querySelectorAll('input[type="checkbox"]')
+    .forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) {
+          alert("Jadwal belajar hari ini diaktifkan. Jangan lupa belajar ya!");
+        }
+        updateInfo();
+      });
+    });
+
+  updateInfo();
+}
+
+function updateRecommendation(progressRow) {
+  const section = document.querySelector(".section-rekomendasi");
+  if (!section || !progressRow) return;
+
+  const examScore = progressRow.exam_score ?? 0;
+  const submissionRating = progressRow.submission_rating ?? 0;
+
+  const targetGood = examScore >= 80 && submissionRating >= 4;
+
+  const title = section.querySelector("h3");
+  const list = section.querySelector("ul");
+
+  if (!title || !list) return;
+
+  if (targetGood) {
+    title.textContent = "Status Belajar";
+    list.innerHTML =
+      '<li>Selamat! Semua target belajar kamu sudah tercapai 🎉</li>' +
+      "<li>Tidak ada rekomendasi tambahan, kamu bisa mempertahankan ritme belajar saat ini.</li>";
+  } else {
+    title.textContent = "Rekomendasi Belajar";
+    const courseName = progressRow.course_name || "Kelas Rekomendasi Dicoding";
+    const courseLink =
+      "https://www.dicoding.com/learningpaths/7#start-learning";
+
+    list.innerHTML =
+      `<li>Fokus menyelesaikan kelas: <b>${courseName}</b></li>` +
+      "<li>Tingkatkan kualitas submission dan latihan kuis.</li>" +
+      `<li><a href="${courseLink}" target="_blank" style="color:#4A90E2;">Lihat course rekomendasi di Dicoding</a></li>`;
+  }
+}
+
+function updateHistoryCards(progressRow) {
+  if (!progressRow) return;
+
+  const cards = document.querySelectorAll(".cards-list .stat-card");
+  if (cards.length < 3) return;
+
+  const examScore = progressRow.exam_score ?? 0;
+  const submissionRating = progressRow.submission_rating ?? 0;
+  const total = progressRow.active_tutorials || 0;
+  const completed = progressRow.completed_tutorials || 0;
+  const completionPercent =
+    total > 0 ? Math.round((completed / total) * 100) : 0;
+
+  const theoryCard = cards[0];
+  const submissionCard = cards[1];
+  const assessmentCard = cards[2];
+
+  theoryCard.querySelector("h3").textContent = "Teori";
+  theoryCard.querySelector("p").textContent =
+    total > 0
+      ? `Kamu telah menyelesaikan sekitar ${completionPercent}% materi teori dari total ${total} tutorial.`
+      : "Data teori belum tersedia untuk akun ini.";
+
+  submissionCard.querySelector("h3").textContent = "Submission";
+  if (submissionRating) {
+    submissionCard.querySelector(
+      "p"
+    ).textContent = `Rata-rata nilai submission kamu adalah ${submissionRating}/5. Pertahankan dan terus perbaiki kualitas kode.`;
+  } else {
+    submissionCard.querySelector(
+      "p"
+    ).textContent = "Belum ada data penilaian submission yang tercatat.";
+  }
+
+  assessmentCard.querySelector("h3").textContent = "Assessment";
+  if (examScore) {
+    assessmentCard.querySelector(
+      "p"
+    ).textContent = `Skor ujian akhir kamu adalah ${examScore}.`;
+  } else {
+    assessmentCard.querySelector(
+      "p"
+    ).textContent = "Belum ada data ujian akhir yang tercatat.";
+  }
+}
+
+function updateFeedback(progressRow) {
+  const article = document.querySelector(".feedback-article");
+  if (!article) return;
+
+  const p = article.querySelector("p");
+  if (!p || !progressRow) return;
+
+  const examScore = progressRow.exam_score ?? 0;
+  const submissionRating = progressRow.submission_rating ?? 0;
+  const total = progressRow.active_tutorials || 0;
+  const completed = progressRow.completed_tutorials || 0;
+  const completionPercent =
+    total > 0 ? Math.round((completed / total) * 100) : 0;
+
+  if (examScore >= 80 && submissionRating >= 4 && completionPercent >= 80) {
+    p.textContent =
+      "Keren! Kamu berhasil mencapai hampir semua target belajar. Pertahankan ritme dan mulai eksplor materi lanjutan.";
+  } else if (examScore >= 60 || submissionRating >= 3) {
+    p.textContent =
+      "Progresmu sudah cukup baik, tapi masih ada ruang untuk perbaikan. Fokus menyelesaikan materi yang tersisa dan perbaiki submission-mu.";
+  } else {
+    p.textContent =
+      "Belajarmu baru mulai. Cobalah menyelesaikan lebih banyak modul teori dan latihan kecil setiap hari. Konsistensi adalah kunci.";
+  }
+}
+
+function mapProgressToRadar(progressRow) {
+  if (!progressRow) {
+    console.warn("⚠️ mapProgressToRadar: progressRow is null/undefined");
+    return [0, 0, 0, 0, 0, 0];
+  }
+
+  // Ambil nilai langsung dari dataset SkillRadarDB.sql
+  const total = Number(progressRow.active_tutorials) || 0;
+  const completed = Number(progressRow.completed_tutorials) || 0;
+  const completionPercent =
+    total > 0 ? Math.round((completed / total) * 100) : 0;
+  
+  // exam_score dari dataset (0-100 atau NULL)
+  const examScore = progressRow.exam_score != null ? Number(progressRow.exam_score) : 0;
+  
+  // submission_rating dari dataset (1-5 atau NULL), convert ke 0-100
+  const submissionRating = progressRow.submission_rating != null ? Number(progressRow.submission_rating) : 0;
+  const submissionScore = submissionRating > 0 ? Math.round((submissionRating / 5) * 100) : 0;
+  
+  // is_graduated: bonus jika sudah lulus
+  const isGraduated = progressRow.is_graduated === true || progressRow.is_graduated === 'true';
+  const graduationBonus = isGraduated ? 10 : 0;
+
+  console.log("🔢 Mapping Progress to Radar:");
+  console.log("   - Total Tutorials:", total);
+  console.log("   - Completed:", completed);
+  console.log("   - Completion %:", completionPercent);
+  console.log("   - Exam Score:", examScore);
+  console.log("   - Submission Rating:", submissionRating, "→ Score:", submissionScore);
+  console.log("   - Is Graduated:", isGraduated, "→ Bonus:", graduationBonus);
+
+  // Mapping skill berdasarkan nilai dataset yang sebenarnya:
+  // HTML: berdasarkan completion percentage (frontend skill)
+  const htmlSkill = Math.min(completionPercent + graduationBonus, 100);
+  
+  // UI/UX: kombinasi completion dan submission (karena UI/UX dinilai dari submission)
+  const uiuxSkill = Math.min(
+    Math.round(completionPercent * 0.6 + submissionScore * 0.4) + graduationBonus,
+    100
+  );
+  
+  // Database: berdasarkan exam_score (ujian biasanya menguji pemahaman database)
+  const dbSkill = Math.min(examScore + graduationBonus, 100);
+  
+  // Version Control: berdasarkan completion (karena biasanya dipelajari di course)
+  const vcsSkill = Math.min(completionPercent + graduationBonus, 100);
+  
+  // Programming: kombinasi completion dan exam (skill programming diuji di ujian)
+  const progSkill = Math.min(
+    Math.round(completionPercent * 0.4 + examScore * 0.6) + graduationBonus,
+    100
+  );
+  
+  // Backend: kombinasi submission dan exam (backend skill dinilai dari submission & ujian)
+  const backendSkill = Math.min(
+    Math.round(submissionScore * 0.5 + examScore * 0.5) + graduationBonus,
+    100
+  );
+
+  return [
+    htmlSkill,
+    uiuxSkill,
+    dbSkill,
+    vcsSkill,
+    progSkill,
+    backendSkill,
+  ];
+}
+
+// Simpan chart instance global agar bisa di-update
+let globalChartInstance = null;
+
+export async function initDashboard() {
+  const storedUser = getUserFromStorage();
+  if (!storedUser) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  updateUserHeader(storedUser);
+  setupScrollReveal();
+  setupScheduleNotification();
+
+  try {
+    const dashboardData = await fetchUserDashboard();
+    console.log("📊 Dashboard Data dari Backend:", dashboardData);
+    
+    const { user, progress } = dashboardData;
+
+    if (user) {
+      updateUserHeader(user);
+    }
+
+    const progressRow = Array.isArray(progress) && progress.length > 0 ? progress[0] : null;
+    console.log("📈 Progress Row yang digunakan:", progressRow);
+
+    if (!progressRow) {
+      console.warn("⚠️ Tidak ada data progress ditemukan, menggunakan nilai default");
+      const defaultRadar = [0, 0, 0, 0, 0, 0];
+      globalChartInstance = buildRadarChart(defaultRadar);
+      return;
+    }
+
+    const radarValues = mapProgressToRadar(progressRow);
+    console.log("🎯 Radar Values yang dihitung:", radarValues);
+    console.log("   - Nilai akhir radar:", radarValues.join(", "));
+
+    // Hapus chart lama jika ada, lalu buat yang baru
+    if (globalChartInstance) {
+      globalChartInstance.destroy();
+    }
+    globalChartInstance = buildRadarChart(radarValues);
+
+    updateProgressBar(progressRow);
+    updateRecommendation(progressRow);
+    updateHistoryCards(progressRow);
+    updateFeedback(progressRow);
+  } catch (err) {
+    console.error("❌ Error saat memuat dashboard:", err);
+    alert(err.message || "Terjadi kesalahan saat memuat dashboard");
+    if (globalChartInstance) {
+      globalChartInstance.destroy();
+    }
+    const defaultRadar = [50, 50, 50, 50, 50, 50];
+    globalChartInstance = buildRadarChart(defaultRadar);
+  }
+}
+
