@@ -17,7 +17,7 @@
       max-width: 1440px;
       margin: calc(var(--header-height) + 18px) auto 40px;
       padding: 0 18px;
-      opacity: 1 !important; 
+      opacity: 1 !important;
       animation: none !important;
     }
 
@@ -45,6 +45,7 @@
         grid-template-columns: 1fr !important;
         grid-template-areas: "main" !important;
       }
+
       .sidebar-nav {
         display: none;
       }
@@ -75,52 +76,51 @@
   </header>
 
   <div class="dashboard-grid">
-    
+
     <nav class="sidebar-nav" aria-label="Menu Utama">
-        <ul class="nav-list">
-            <li>
-                <a href="dashboard.html" class="nav-link">
-                    <span class="nav-icon" aria-hidden="true">📊</span> Dashboard
-                </a>
-            </li>
-            <li>
-                <a href="rencana-belajar.html" class="nav-link">
-                    <span class="nav-icon" aria-hidden="true">📅</span> Rencana Belajar
-                </a>
-            </li>
-            <li>
-                <a href="aktivitas-belajar.html" class="nav-link active">
-                    <span class="nav-icon" aria-hidden="true">🧮</span> Aktivitas Belajar
-                </a>
-            </li>
-            <li>
-                <a href="progress.html" class="nav-link">
-                    <span class="nav-icon" aria-hidden="true">📈</span> Progress Belajar
-                </a>
-            </li>
-            <br />
-            <h3 style="font-size:0.9rem; margin-bottom:10px;">Program Aktif</h3>
-            <article class="program-article-1">
-                <h4>CodingCamp 2026
-                    <a href="https://www.dbs.com/spark/index/id_id/site/codingcamp/index.html"
-                        style="text-decoration: none; color: red;" target="_blank"><br />
-                        Lihat Detail
-                    </a>
-                </h4>
-            </article>
-            <article class="program-article-2">
-                <h4>IDCamp 2026
-                    <a href="https://idcamp.ioh.co.id/" target="_blank"
-                        style="text-decoration: none; color: orange;"><br />
-                        Lihat Detail
-                    </a>
-                </h4>
-            </article>
-        </ul>
+      <ul class="nav-list">
+        <li>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">📊</span> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="rencana-belajar.html" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">📅</span> Rencana Belajar
+          </a>
+        </li>
+        <li>
+          <a href="aktivitas-belajar.html" class="nav-link active">
+            <span class="nav-icon" aria-hidden="true">🧮</span> Aktivitas Belajar
+          </a>
+        </li>
+        <li>
+          <a href="progress.html" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">📈</span> Progress Belajar
+          </a>
+        </li>
+        <br />
+        <h3 style="font-size:0.9rem; margin-bottom:10px;">Program Aktif</h3>
+        <article class="program-article-1">
+          <h4>CodingCamp 2026
+            <a href="https://www.dbs.com/spark/index/id_id/site/codingcamp/index.html"
+              style="text-decoration: none; color: red;" target="_blank"><br />
+              Lihat Detail
+            </a>
+          </h4>
+        </article>
+        <article class="program-article-2">
+          <h4>IDCamp 2026
+            <a href="https://idcamp.ioh.co.id/" target="_blank" style="text-decoration: none; color: orange;"><br />
+              Lihat Detail
+            </a>
+          </h4>
+        </article>
+      </ul>
     </nav>
 
     <main class="main-content">
-      
+
       <section class="chart-section" aria-labelledby="activity-heading">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
           <h1 id="activity-heading" style="font-size:1.5rem; font-weight:700; margin: 0;">
@@ -163,8 +163,7 @@
         </div>
 
         <div id="activity-list" style="display: none;">
-          </div>
-
+        </div>
       </section>
 
       <section class="history-section" aria-labelledby="history-heading" style="margin-top: 30px;">
@@ -173,12 +172,15 @@
         </h2>
 
         <div id="history-content">
-          </div>
+        </div>
       </section>
-
+      <footer style="margin-top:40px; text-align:center;">
+        <div style="font-size:0.7rem; color: blue;">© 2025 SkillRad - Learn. Improve. Achieve.</div>
+      </footer>
     </main>
   </div>
 
   <script type="module" src="../modules/activity/activity-view.js"></script>
 </body>
+
 </html>
