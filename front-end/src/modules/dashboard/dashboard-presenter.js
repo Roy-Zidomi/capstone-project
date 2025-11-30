@@ -472,23 +472,20 @@ export async function initDashboard() {
     else if (pathLower.includes("back-end") || pathLower.includes("backend")) {
       targetValue = "back-end"; 
     }
-    else if (pathLower.includes("ai-engineer") || pathLower.includes("ai-engineer")) {
+    else if (pathLower.includes("machine") || pathLower.includes("machine")) {
       targetValue = "deep"; 
     }
-    else if (pathLower.includes("data-scientist") || pathLower.includes("data-scientist")) {
+    else if (pathLower.includes("data") || pathLower.includes("data")) {
       targetValue = "machine"; 
     }
-    else if (pathLower.includes("devops") || pathLower.includes("devops")) {
-      targetValue = "jaringan"; 
+    else if (pathLower.includes("machine") || pathLower.includes("machine")) {
+      targetValue = "gen"; 
     }
-    else if (pathLower.includes("gen-ai") || pathLower.includes("gen-ai")) {
-      targetValue = "machine"; 
+    else if (pathLower.includes("python") || pathLower.includes("python")) {
+      targetValue = "mlops"; 
     }
-    else if (pathLower.includes("mlops") || pathLower.includes("mlops")) {
-      targetValue = "python"; 
-    }
-    else if (pathLower.includes("multi-platform") || pathLower.includes("multi-paltform")) {
-      targetValue = "flutter"; 
+    else if (pathLower.includes("flutter") || pathLower.includes("flutter")) {
+      targetValue = "multi"; 
     }
     else if (pathLower.includes("react") || pathLower.includes("react")) {
       targetValue = "react"; 
