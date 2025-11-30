@@ -472,7 +472,7 @@ export async function initDashboard() {
     else if (pathLower.includes("back-end") || pathLower.includes("backend")) {
       targetValue = "back-end"; 
     }
-    else if (pathLower.includes("machine") || pathLower.includes("machine")) {
+    else if (pathLower.includes("machine") || pathLower.includes("ai")) {
       targetValue = "deep"; 
     }
     else if (pathLower.includes("data") || pathLower.includes("data")) {
