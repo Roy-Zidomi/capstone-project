@@ -233,10 +233,10 @@ function setupScheduleNotification() {
   const toggles = scheduleList.querySelectorAll('input[type="checkbox"]');
 
   toggles.forEach(t => t.checked = false);
-  updateInfo(); 
+  updateInfo();
 
   toggles.forEach((toggle, index) => {
-    
+
     if (index < 6) {
       setTimeout(() => {
         toggle.checked = true;
@@ -446,6 +446,76 @@ export async function initDashboard() {
     const progressRow = Array.isArray(progress) && progress.length > 0 ? progress[0] : null;
     console.log("📈 Progress Row yang digunakan:", progressRow);
 
+    const userPathFromDB = user?.learning_path || (progressRow ? progressRow.course_name : "") || "";
+
+    const dropdown = document.getElementById('roleDropdown');
+
+    const pathLower = userPathFromDB ? userPathFromDB.toLowerCase() : "";
+
+    console.log("🔍 Menganalisa Keyword pada:", pathLower);
+
+    let targetValue = "";
+
+    // LOGIKA DETEKSI KATA KUNCI
+    if (pathLower.includes("front-end") || pathLower.includes("front") || pathLower.includes("web")) {
+      targetValue = "front-end";
+    }
+    else if (pathLower.includes("android") || pathLower.includes("mobile")) {
+      targetValue = "android";
+    }
+    else if (pathLower.includes("ios") || pathLower.includes("iphone") || pathLower.includes("apple")) {
+      targetValue = "ios";
+    }
+    else if (pathLower.includes("devops") || pathLower.includes("jaringan") || pathLower.includes("cloud") || pathLower.includes("sysadmin")) {
+      targetValue = "devops";
+    }
+    else if (pathLower.includes("back-end") || pathLower.includes("backend")) {
+      targetValue = "back-end"; 
+    }
+    else if (pathLower.includes("ai-engineer") || pathLower.includes("ai-engineer")) {
+      targetValue = "deep"; 
+    }
+    else if (pathLower.includes("data-scientist") || pathLower.includes("data-scientist")) {
+      targetValue = "machine"; 
+    }
+    else if (pathLower.includes("devops") || pathLower.includes("devops")) {
+      targetValue = "jaringan"; 
+    }
+    else if (pathLower.includes("gen-ai") || pathLower.includes("gen-ai")) {
+      targetValue = "machine"; 
+    }
+    else if (pathLower.includes("mlops") || pathLower.includes("mlops")) {
+      targetValue = "python"; 
+    }
+    else if (pathLower.includes("multi-platform") || pathLower.includes("multi-paltform")) {
+      targetValue = "flutter"; 
+    }
+    else if (pathLower.includes("react") || pathLower.includes("react")) {
+      targetValue = "react"; 
+    }
+
+
+    if (targetValue) {
+      console.log("🎯 Keyword ditemukan! Target Value:", targetValue);
+
+      // Ambil semua value yang tersedia di dropdown HTML
+      const availableOptions = Array.from(dropdown.options).map(o => o.value);
+
+      // Cek apakah HTML punya opsi tersebut?
+      if (availableOptions.includes(targetValue)) {
+        dropdown.value = targetValue;
+        console.log("✅ SUKSES: Dropdown otomatis memilih", targetValue);
+
+        // Trigger change event agar chart ikut berubah (jika ada listener)
+        dropdown.dispatchEvent(new Event('change'));
+      } else {
+        console.error(`❌ GAGAL: Logika mendeteksi '${targetValue}', tapi di HTML tidak ada <option value="${targetValue}">.`);
+        console.log("📋 Opsi HTML yang tersedia:", availableOptions);
+      }
+    } else {
+      console.warn("⚠️ Tidak ada keyword yang cocok dengan learning path user.");
+    }
+
     if (!progressRow) {
       console.warn("⚠️ Tidak ada data progress ditemukan, menggunakan nilai default");
       const defaultRadar = [0, 0, 0, 0, 0, 0];
@@ -476,5 +546,21 @@ export async function initDashboard() {
     const defaultRadar = [50, 50, 50, 50, 50, 50];
     globalChartInstance = buildRadarChart(defaultRadar);
   }
+
+  const dropdown = document.getElementById('roleDropdown');
+
+  const otherPaths = {
+    "web": [90, 80, 70, 85, 90, 95],
+    "ios": [50, 85, 60, 70, 95, 60]
+  };
+
+  dropdown.addEventListener('change', function () {
+    const selected = this.value;
+    if (otherPaths[selected]) {
+      updateChartData(otherPaths[selected]);
+    } else {
+      fetchUserDashboard();
+    }
+  });
 }
 

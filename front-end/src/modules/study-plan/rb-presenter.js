@@ -156,4 +156,29 @@ document.addEventListener('DOMContentLoaded', async function() {
         console.error("Terjadi Kesalahan:", error);
         activeClassesContainer.innerHTML = `<p style="color:red; padding:20px;">Gagal memuat data. Pastikan server backend berjalan.</p>`;
     }
+
+    // Fungsi untuk mendeteksi scroll
+    function setupScrollAnimation() {
+        const reveals = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                // Jika elemen masuk ke layar (viewport)
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Hentikan observasi setelah muncul (biar tidak animasi ulang saat scroll naik)
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, {
+            threshold: 0.15 
+        });
+
+        reveals.forEach(element => {
+            observer.observe(element);
+        });
+    }
+
+    setupScrollAnimation();
+
 });

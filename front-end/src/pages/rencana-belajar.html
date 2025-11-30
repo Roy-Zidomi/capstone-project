@@ -5,40 +5,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rencana Belajar</title>
-    <link rel="stylesheet" href="../styles/rencana-belajar.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../styles/dashboard.css" />
 </head>
 
 <body>
 
-    <div class="container">
-        <div class="container">
-            <a href="dashboard.html" class="btn-back">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-                Kembali ke Dashboard
-            </a>
-            <h1>Rencana Belajar Saya</h1>
-
-            <!-- Bagian Kelas yang Sedang Aktif -->
-            <div class="section">
-                <h2>Kelas yang Sedang Aktif</h2>
-                <div id="active-classes-container" class="grid-container">
-                    <!-- Kartu kelas aktif akan dimuat di sini oleh JavaScript -->
-                </div>
+    <header>
+        <div class="app-header-1" style="display:flex; align-items:center;">
+            <div class="header-brand">
+                <img src="../img/logo.png" alt="SkillRad Logo" class="logo">
             </div>
-
-            <!-- Bagian Rekomendasi Kelas -->
-            <div class="section">
-                <h2>Rekomendasi Kelas Berikutnya</h2>
-                <div id="recommendation-container" class="grid-container">
-                    <!-- Kartu rekomendasi akan dimuat di sini oleh JavaScript -->
-                </div>
+            <p class="brand-name">
+                <b>SkillRad</b>
+            </p>
+        </div>
+        <div class="app-header-2" style="display:flex; align-items:center;">
+            <div style="display:flex; gap:20px; align-items:center;">
+                <form role="search">
+                    <input type="search" class="search-input" placeholder="Cari kelas..." aria-label="Cari kelas">
+                </form>
+            </div>
+            <div class="header-profile">
+                <img src="../img/blank-profile.webp" alt="header-profile" class="profile-img" id="user-info">
+            </div>
+        </div>
+    </header>
+    <br />
+    <div class="container">
+        <a href="dashboard.html" class="btn-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Kembali ke Dashboard
+        </a>
+        <h1>📅 Rencana Belajar Saya</h1>
+        <br />
+        <!-- Bagian Kelas yang Sedang Aktif -->
+        <div class="section">
+            <h2 class="active-classes">Kelas yang Sedang Aktif</h2><br />
+            <div id="active-classes-container" class="grid-container">
+                <!-- Kartu kelas aktif akan dimuat di sini oleh JavaScript -->
             </div>
         </div>
 
-        <script src="../modules/rencana-belajar/rb-presenter.js"></script>
+        <!-- Bagian Rekomendasi Kelas -->
+        <div class="section reveal">
+            <h2 class="recommendation-classes">Rekomendasi Kelas Berikutnya</h2><br />
+            <div id="recommendation-container" class="grid-container">
+                <!-- Kartu rekomendasi akan dimuat di sini oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../modules/study-plan/rb-presenter.js"></script>
 </body>
 
 </html>
