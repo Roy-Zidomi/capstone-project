@@ -1,3 +1,6 @@
+// Import notification utility
+import { showToast } from '../../utils/notification.js';
+
 // Visibilitas Password
 const togglePassword = document.getElementById("togglePassword");
 const passwordInput = document.getElementById("password");
@@ -53,7 +56,7 @@ loginForm.addEventListener("submit", async function (e) {
 
     if (!response.ok) {
       // Jika password salah / user tidak ditemukan
-      alert("Login gagal: " + (data.error || "Terjadi kesalahan"));
+      showToast("Login gagal: " + (data.error || "Terjadi kesalahan"), "error");
     } else {
       // JIKA SUKSES
 
@@ -64,13 +67,15 @@ loginForm.addEventListener("submit", async function (e) {
       // Mengubah objek user menjadi string biar bisa masuk localStorage
       localStorage.setItem("user", JSON.stringify(data.user));
 
-      alert("Login berhasil! Selamat datang, " + data.user.name);
+      showToast("Login berhasil! Selamat datang, " + data.user.name, "success");
 
-      // Pindah ke Dashboard
-      window.location.href = "dashboard.html";
+      // Pindah ke Dashboard setelah 1 detik (biar user sempat lihat notifikasi)
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 1000);
     }
   } catch (err) {
-    alert("Gagal terhubung ke Server Backend (Pastikan server nyala!)");
+    showToast("Gagal terhubung ke Server Backend (Pastikan server nyala!)", "error");
     console.error(err);
   }
 

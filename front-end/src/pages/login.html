@@ -1,75 +1,72 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login - SkillRad</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles/styles.css" />
-  </head>
 
-  <body>
-    <div class="page-wrapper">
-      <div class="big-card">
-        <!-- LEFT SIDE -->
-        <div class="left-box">
-          <div>
-            <div class="logo-text">
-              <img src="../img/logo.png" alt="Logo" class="logo" />
-              <span class="logo-brand">SkillRad</span>
-            </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - SkillRad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/styles.css" />
+  <link rel="stylesheet" href="../styles/notification.css" />
+</head>
 
-            <h1 class="welcome-title">Halo,<br />Selamat Datang!</h1>
-            <p class="welcome-text">
-              Yuk, asah kemampuanmu dan temukan arah belajar yang sesuai dengan
-              tujuanmu bersama <span class="brand">SkillRad</span>.
-            </p>
+<body>
+  <div class="page-wrapper">
+    <div class="big-card">
+      <!-- LEFT SIDE -->
+      <div class="left-box">
+        <div>
+          <div class="logo-text">
+            <img src="../img/logo.png" alt="Logo" class="logo" />
+            <span class="logo-brand">SkillRad</span>
           </div>
 
-          <div class="footer-left">
-            © 2025 Skillrad — Learn. Improve. Achieve.
-          </div>
+          <h1 class="welcome-title">Halo,<br />Selamat Datang!</h1>
+          <p class="welcome-text">
+            Yuk, asah kemampuanmu dan temukan arah belajar yang sesuai dengan
+            tujuanmu bersama <span class="brand">SkillRad</span>.
+          </p>
         </div>
 
-        <!-- RIGHT SIDE -->
-        <div class="right-box">
-          <h1 class="form-title">Masuk</h1>
-          <p class="form-subtitle">
-            Silahkan masuk untuk melihat progres belajar Anda
-          </p>
-
-          <form id="loginForm">
-            <div class="form-group">
-              <input type="email" id="email" placeholder=" " required />
-              <label for="email">Email</label>
-            </div>
-
-            <div class="form-group password-group">
-              <input
-                type="password"
-                id="password"
-                placeholder=" "
-                required
-                autocomplete="current-password"
-              />
-              <label for="password">Password</label>
-              <span id="togglePassword" class="toggle-icon">
-                <svg id="eyeIcon" viewBox="0 0 24 24">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </span>
-            </div>
-
-            <button type="submit" id="loginBtn">Masuk</button>
-          </form>
-
-          <p class="footer-text">
-            Belum memiliki akun? <a href="register.html">Daftar</a> sekarang
-          </p>
+        <div class="footer-left">
+          © 2025 Skillrad — Learn. Improve. Achieve.
         </div>
       </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="right-box">
+        <h1 class="form-title">Masuk</h1>
+        <p class="form-subtitle">
+          Silahkan masuk untuk melihat progres belajar Anda
+        </p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <input type="email" id="email" placeholder=" " required />
+            <label for="email">Email</label>
+          </div>
+
+          <div class="form-group password-group">
+            <input type="password" id="password" placeholder=" " required autocomplete="current-password" />
+            <label for="password">Password</label>
+            <span id="togglePassword" class="toggle-icon">
+              <svg id="eyeIcon" viewBox="0 0 24 24">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </span>
+          </div>
+
+          <button type="submit" id="loginBtn">Masuk</button>
+        </form>
+
+        <p class="footer-text">
+          Belum memiliki akun? <a href="register.html">Daftar</a> sekarang
+        </p>
+      </div>
     </div>
-    <script type="module" src="../modules/auth/login-view.js"></script>
-  </body>
+  </div>
+  <script type="module" src="../modules/auth/login-view.js"></script>
+</body>
+
 </html>

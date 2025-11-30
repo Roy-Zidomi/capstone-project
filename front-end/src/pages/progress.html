@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Belajar - SkillRad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <link rel="stylesheet" href="../styles/profile-dropdown.css">
+    <style>
+        :root {
+            --cream-bg: #f5eac8;
+            --card-bg: #faf9f0;
+            --card-border: #d9d9d9;
+            --primary-blue: #1f5cc4;
+            --text-subtle: #6b7a91;
+            --placeholder: #d5d5d5;
+            --white: #faf9ee;
+            --label-color: #1f5cc4;
+            --blue-light: #4a7fd9;
+            --blue-dark: #1a4a9e;
+        }
+
+        /* Override dashboard-grid for full width layout */
+        .dashboard-grid {
+            grid-template-columns: 250px 1fr !important;
+            grid-template-areas: "sidebar main" !important;
+        }
+
+        .sidebar-nav {
+            grid-area: sidebar;
+        }
+
+        .main-content {
+            grid-area: main;
+            max-width: 100%;
+        }
+
+        .progress-page {
+            padding: 25px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .stat-box:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 4px 16px rgba(31, 92, 196, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .stat-box h3 {
+            font-size: 0.85rem;
+            margin: 0 0 8px 0;
+            color: var(--text-subtle);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-box .value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--primary-blue);
+        }
+
+        .stat-box.green .value {
+            color: #2ecc71;
+        }
+
+        .stat-box.orange .value {
+            color: #e67e22;
+        }
+
+        .stat-box.blue .value {
+            color: var(--blue-light);
+        }
+
+        .progress-table-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .progress-table-container h2 {
+            margin: 0 0 20px 0;
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .progress-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .progress-table th {
+            background: var(--white);
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary-blue);
+            border-bottom: 2px solid var(--card-border);
+            font-size: 0.85rem;
+        }
+
+        .progress-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-subtle);
+            font-size: 0.9rem;
+        }
+
+        .progress-table tr:hover {
+            background: var(--white);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge.in-progress {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .progress-bar-container {
+            background: var(--placeholder);
+            border-radius: 8px;
+            height: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary-blue);
+            border-radius: 8px;
+            transition: width 0.5s ease;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-subtle);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+            color: var(--text-subtle);
+        }
+
+        .empty-state h3 {
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-subtle);
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+
+            0%,
+            20% {
+                content: '.';
+            }
+
+            40% {
+                content: '..';
+            }
+
+            60%,
+            --card-bg: #faf9f0;
+            --card-border: #d9d9d9;
+            --primary-blue: #1f5cc4;
+            --text-subtle: #6b7a91;
+            --placeholder: #d5d5d5;
+            --white: #faf9ee;
+            --label-color: #1f5cc4;
+            --blue-light: #4a7fd9;
+            --blue-dark: #1a4a9e;
+        }
+
+        /* Override dashboard-grid for full width layout */
+        .dashboard-grid {
+            grid-template-columns: 250px 1fr !important;
+            grid-template-areas: "sidebar main" !important;
+        }
+
+        .sidebar-nav {
+            grid-area: sidebar;
+        }
+
+        .main-content {
+            grid-area: main;
+            max-width: 100%;
+        }
+
+        .progress-page {
+            padding: 25px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .stat-box:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 4px 16px rgba(31, 92, 196, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .stat-box h3 {
+            font-size: 0.85rem;
+            margin: 0 0 8px 0;
+            color: var(--text-subtle);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-box .value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--primary-blue);
+        }
+
+        .stat-box.green .value {
+            color: #2ecc71;
+        }
+
+        .stat-box.orange .value {
+            color: #e67e22;
+        }
+
+        .stat-box.blue .value {
+            color: var(--blue-light);
+        }
+
+        .progress-table-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .progress-table-container h2 {
+            margin: 0 0 20px 0;
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .progress-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .progress-table th {
+            background: var(--white);
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary-blue);
+            border-bottom: 2px solid var(--card-border);
+            font-size: 0.85rem;
+        }
+
+        .progress-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-subtle);
+            font-size: 0.9rem;
+        }
+
+        .progress-table tr:hover {
+            background: var(--white);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge.in-progress {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .progress-bar-container {
+            background: var(--placeholder);
+            border-radius: 8px;
+            height: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary-blue);
+            border-radius: 8px;
+            transition: width 0.5s ease;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-subtle);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+            color: var(--text-subtle);
+        }
+
+        .empty-state h3 {
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-subtle);
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+
+            0%,
+            20% {
+                content: '.';
+            }
+
+            40% {
+                content: '..';
+            }
+
+            60%,
+            100% {
+                content: '...';
+            }
+        }
+
+        /* ===================================
+           RESPONSIVE DESIGN
+           =================================== */
+
+        /* Tablet (768px - 1024px) */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 220px 1fr !important;
+            }
+
+            .progress-page {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .stat-box {
+                padding: 16px;
+            }
+
+            .stat-box .value {
+                font-size: 1.8rem;
+            }
+
+            .progress-table-container {
+                padding: 20px;
+                overflow-x: auto;
+            }
+
+            .progress-table {
+                min-width: 700px;
+            }
+
+            .progress-table th,
+            .progress-table td {
+                padding: 10px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Mobile (max 767px) */
+        @media (max-width: 767px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr !important;
+                grid-template-areas: "main" !important;
+            }
+
+            .sidebar-nav {
+                display: none;
+            }
+
+            .progress-page {
+                padding: 15px;
+            }
+
+            .progress-page h1 {
+                font-size: 1.3rem !important;
+                margin-bottom: 20px !important;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-bottom: 25px;
+            }
+
+            .stat-box {
+                padding: 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .stat-box h3 {
+                font-size: 0.75rem;
+                margin: 0;
+            }
+
+            .stat-box .value {
+                font-size: 1.5rem;
+            }
+
+            .progress-table-container {
+                padding: 15px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .progress-table-container h2 {
+                font-size: 1.1rem;
+                margin-bottom: 15px;
+            }
+
+            .progress-table {
+                min-width: 600px;
+                font-size: 0.75rem;
+            }
+
+            .progress-table th,
+            .progress-table td {
+                padding: 8px;
+                font-size: 0.75rem;
+            }
+
+            .badge {
+                padding: 3px 8px;
+                font-size: 0.7rem;
+            }
+
+            .empty-state {
+                padding: 30px 15px;
+            }
+
+            .empty-state svg {
+                width: 60px;
+                height: 60px;
+            }
+
+            .empty-state h3 {
+                font-size: 1rem;
+            }
+
+            .empty-state p {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Small Mobile (max 480px) */
+        @media (max-width: 480px) {
+            .progress-page {
+                padding: 10px;
+            }
+
+            .progress-page h1 {
+                font-size: 1.1rem !important;
+            }
+
+            .stat-box {
+                padding: 12px;
+            }
+
+            .stat-box .value {
+                font-size: 1.3rem;
+            }
+
+            .progress-table-container {
+                padding: 12px;
+            }
+
+            .progress-table {
+                min-width: 500px;
+            }
+        }
+
+        /* Large Desktop (min 1440px) */
+        @media (min-width: 1440px) {
+            .progress-page {
+                padding: 30px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="app-header-1" style="display:flex; align-items:center;">
+            <div class="header-brand">
+                <img src="../img/logo.png" alt="SkillRad Logo" class="logo">
+            </div>
+            <p class="brand-name">
+                <b>SkillRad</b>
+            </p>
+        </div>
+        <div class="app-header-2" style="display:flex; align-items:center;">
+            <div style="display:flex; gap:20px; align-items:center;">
+                <form role="search">
+                    <input type="search" class="search-input" placeholder="Cari kelas..." aria-label="Cari kelas">
+                </form>
+            </div>
+            <div class="header-profile">
+                <img src="../img/blank-profile.webp" alt="header-profile" class="profile-img" id="user-info">
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-grid">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar-nav" aria-label="Menu Utama">
+            <ul class="nav-list">
+                <li>
+                    <a href="dashboard.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">📚</span> Tutorial List
+                    </a>
+                </li>
+                <li>
+                    <a href="#" target="_blank" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">📅</span> Rencana Belajar
+                    </a>
+                </li>
+                <li>
+                    <a href="#" target="_blank" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">🧮</span> Aktivitas Belajar
+                    </a>
+                </li>
+                <li>
+                    <a href="progress.html" class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">📈</span> Progress Belajar
+                    </a>
+                </li>
+                <br />
+                <h3 style="font-size:0.9rem; margin-bottom:10px;">Program Aktif</h3>
+                <article class="program-article-1">
+                    <h4>CodingCamp 2026
+                        <a href="https://www.dbs.com/spark/index/id_id/site/codingcamp/index.html"
+                            style="text-decoration: none; color: red;" target="_blank"><br />
+                            Lihat Detail
+                        </a>
+                    </h4>
+                </article>
+                <article class="program-article-2">
+                    <h4>IDCamp 2026
+                        <a href="https://idcamp.ioh.co.id/" target="_blank"
+                            style="text-decoration: none; color: orange;"><br />
+                            Lihat Detail
+                        </a>
+                    </h4>
+                </article>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="progress-page">
+                <h1 style="margin: 0 0 30px 0; color: #333;">📈 Progress Belajar Saya</h1>
+
+                <!-- Statistics -->
+                <div id="stats-container" class="stats-grid">
+                    <div class="stat-box">
+                        <h3>Total Kelas</h3>
+                        <p class="value" id="stat-total">0</p>
+                    </div>
+                    <div class="stat-box green">
+                        <h3>Kelas Selesai</h3>
+                        <p class="value" id="stat-completed">0</p>
+                    </div>
+                    <div class="stat-box orange">
+                        <h3>Sedang Berjalan</h3>
+                        <p class="value" id="stat-inprogress">0</p>
+                    </div>
+                    <div class="stat-box blue">
+                        <h3>Rata-rata Nilai</h3>
+                        <p class="value" id="stat-avgscore">0</p>
+                    </div>
+                </div>
+
+                <!-- Progress Table -->
+                <div class="progress-table-container">
+                    <h2>Daftar Progress Kelas</h2>
+
+                    <div id="loading" class="loading" style="display: none;">
+                        Memuat data
+                    </div>
+
+                    <div id="empty-state" class="empty-state" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
+                                fill="currentColor" />
+                            <path d="M13 7h-2v6h2V7zm0 8h-2v2h2v-2z" fill="currentColor" />
+                        </svg>
+                        <h3>Belum ada data progress</h3>
+                        <p>Mulai belajar dan progress kamu akan muncul di sini</p>
+                    </div>
+
+                    <table id="progress-table" class="progress-table" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Nama Kelas</th>
+                                <th>Progress</th>
+                                <th>Status</th>
+                                <th>Nilai Ujian</th>
+                                <th>Rating Submission</th>
+                                <th>Sertifikat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="progress-tbody">
+                            <!-- Data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../modules/progress/progress-view.js"></script>
+    <script type="module" src="../modules/profile/profile-dropdown.js"></script>
+
+</body>
+
+</html>

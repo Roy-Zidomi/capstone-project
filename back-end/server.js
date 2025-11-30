@@ -1,4 +1,4 @@
-import dotenv from "dotenv"; 
+import dotenv from "dotenv";
 dotenv.config();
 
 import express from "express";
@@ -7,7 +7,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import app from "./src/app.js";
 
-// Memperbaiki __dirname (karena pakai ES Modules)
+//(pakai ES Modules)
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -15,7 +15,7 @@ const server = express();
 
 // CORS agar login.html bisa fetch ke backend
 server.use(cors({
-  origin: "*", 
+  origin: "*",
   methods: ["GET", "POST", "PUT", "DELETE"],
 }));
 
