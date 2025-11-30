@@ -1,178 +1,42 @@
 import pool from "../config/db.js";
 
+// ====================================================================
+// 1. DASHBOARD CONTROLLER (Untuk Halaman Utama / Radar Chart)
+// ====================================================================
 export const getUserDashboard = async (req, res) => {
-  const userId = req.user.id;
+  const userId = req.user.id; // Didapat dari Auth Middleware
 
   try {
-    const user = await pool.query(
+    // Ambil Data User (Nama, Email, dll)
+    const userResult = await pool.query(
       "SELECT id, full_name as name, email FROM users WHERE id=$1",
       [userId]
     );
 
-    if (user.rows.length === 0) {
+    if (userResult.rows.length === 0) {
       return res.status(404).json({ error: "User tidak ditemukan" });
     }
 
-    const userEmail = user.rows[0].email;
-    console.log("📧 Mencari progress untuk email:", userEmail);
+    const user = userResult.rows[0];
+    const userEmail = user.email;
 
-    // Cari data progress untuk email user
-    let progress = await pool.query(
-      "SELECT * FROM student_progress WHERE email=$1 ORDER BY id DESC LIMIT 1",
+    // Ambil Data Progress Belajar
+    const progressResult = await pool.query(
+      "SELECT * FROM student_progress WHERE email=$1 ORDER BY id DESC",
       [userEmail]
     );
 
-    console.log("📊 Progress ditemukan untuk email user:", progress.rows.length, "baris");
-
-    // Cek apakah data yang ditemukan punya nilai yang berarti (bukan semua 0)
-    let hasValidData = false;
-    if (progress.rows.length > 0) {
-      const firstProgress = progress.rows[0];
-      hasValidData = (
-        (firstProgress.completed_tutorials > 0) ||
-        (firstProgress.exam_score != null && firstProgress.exam_score > 0) ||
-        (firstProgress.submission_rating != null && firstProgress.submission_rating > 0)
-      );
-
-      console.log("📈 Progress pertama:", {
-        id: firstProgress.id,
-        email: firstProgress.email,
-        course_name: firstProgress.course_name,
-        active_tutorials: firstProgress.active_tutorials,
-        completed_tutorials: firstProgress.completed_tutorials,
-        exam_score: firstProgress.exam_score,
-        submission_rating: firstProgress.submission_rating,
-        is_graduated: firstProgress.is_graduated,
-        hasValidData: hasValidData
-      });
-
-      // Jika data tidak valid (semua 0/null), cari data lain dengan email yang sama
-      if (!hasValidData) {
-        const allProgress = await pool.query(
-          "SELECT * FROM student_progress WHERE email=$1",
-          [userEmail]
-        );
-        console.log("⚠️ Progress pertama tidak valid, total baris untuk email ini:", allProgress.rows.length);
-        if (allProgress.rows.length > 1) {
-          // Cari yang punya data lebih lengkap
-          const betterProgress = allProgress.rows.find(p =>
-            (p.completed_tutorials > 0 || (p.exam_score != null && p.exam_score > 0) || (p.submission_rating != null && p.submission_rating > 0))
-          );
-          if (betterProgress) {
-            console.log("✅ Ditemukan progress dengan data lebih lengkap:", {
-              id: betterProgress.id,
-              completed_tutorials: betterProgress.completed_tutorials,
-              exam_score: betterProgress.exam_score,
-              submission_rating: betterProgress.submission_rating
-            });
-            progress.rows[0] = betterProgress;
-            hasValidData = true;
-          }
-        }
-      }
-    }
-
-    // Jika tidak ada data atau data tidak valid, gunakan fallback
-    if (progress.rows.length === 0 || !hasValidData) {
-      console.warn("⚠️ Tidak ada data progress untuk email:", userEmail);
-
-      console.warn("⚠️ Tidak ada data progress valid untuk email:", userEmail);
-      console.log("🔄 Mencari data fallback dari email lain...");
-
-      // FALLBACK: Ambil data dari email lain yang punya data lengkap
-      try {
-        // Cari data yang benar-benar punya nilai (bukan 0 atau NULL)
-        const fallbackQuery = await pool.query(
-          "SELECT * FROM student_progress WHERE (exam_score IS NOT NULL AND exam_score > 0) OR (completed_tutorials > 0) OR (submission_rating IS NOT NULL AND submission_rating > 0) ORDER BY COALESCE(exam_score, 0) DESC, completed_tutorials DESC LIMIT 1"
-        );
-
-        if (fallbackQuery.rows.length > 0) {
-          const fallbackRow = fallbackQuery.rows[0];
-          console.log("✅ Menggunakan data fallback dari:", fallbackRow.email);
-          console.log("   - Completed:", fallbackRow.completed_tutorials);
-          console.log("   - Exam Score:", fallbackRow.exam_score);
-          console.log("   - Submission Rating:", fallbackRow.submission_rating);
-
-          // Copy data tapi ganti email dengan email user yang login
-          const fallbackData = {
-            id: fallbackRow.id,
-            name: user.rows[0].name,
-            email: userEmail,
-            course_name: fallbackRow.course_name,
-            active_tutorials: fallbackRow.active_tutorials,
-            completed_tutorials: fallbackRow.completed_tutorials,
-            is_graduated: fallbackRow.is_graduated,
-            already_generated_certificate: fallbackRow.already_generated_certificate,
-            final_submission_id: fallbackRow.final_submission_id,
-            submission_rating: fallbackRow.submission_rating,
-            final_exam_id: fallbackRow.final_exam_id,
-            exam_score: fallbackRow.exam_score
-          };
-
-          // Replace atau push ke progress.rows
-          if (progress.rows.length > 0) {
-            progress.rows[0] = fallbackData;
-          } else {
-            progress.rows.push(fallbackData);
-          }
-        } else {
-          // Data default jika tidak ada fallback
-          console.log("⚠️ Tidak ada data fallback di database, menggunakan data default");
-          const defaultData = {
-            id: null,
-            name: user.rows[0].name,
-            email: userEmail,
-            course_name: 'Belajar Fundamental Aplikasi Android',
-            active_tutorials: 107,
-            completed_tutorials: 50,
-            is_graduated: false,
-            already_generated_certificate: 0,
-            final_submission_id: null,
-            submission_rating: 3,
-            final_exam_id: null,
-            exam_score: 75
-          };
-
-          if (progress.rows.length > 0) {
-            progress.rows[0] = defaultData;
-          } else {
-            progress.rows.push(defaultData);
-          }
-        }
-      } catch (fallbackErr) {
-        console.error("❌ Error fallback:", fallbackErr.message);
-        // Data default jika error
-        const defaultData = {
-          id: null,
-          name: user.rows[0].name,
-          email: userEmail,
-          course_name: 'Belajar Fundamental Aplikasi Android',
-          active_tutorials: 107,
-          completed_tutorials: 50,
-          is_graduated: false,
-          already_generated_certificate: 0,
-          final_submission_id: null,
-          submission_rating: 3,
-          final_exam_id: null,
-          exam_score: 75
-        };
-
-        if (progress.rows.length > 0) {
-          progress.rows[0] = defaultData;
-        } else {
-          progress.rows.push(defaultData);
-        }
-      }
-    }
+    // Debugging di terminal backend (opsional)
+    console.log(`[Dashboard] User: ${userEmail} | Jumlah Kursus: ${progressResult.rows.length}`);
 
     res.json({
-      user: user.rows[0],
-      progress: progress.rows
+      user: user,
+      progress: progressResult.rows
     });
 
-  } catch (err) {
-    console.error("❌ Error di getUserDashboard:", err);
-    res.status(500).json({ error: "Server error" });
+  } catch (error) {
+    console.error("Error getUserDashboard:", error);
+    res.status(500).json({ error: "Terjadi kesalahan server" });
   }
 };
 
@@ -277,5 +141,106 @@ export const updateUserProfile = async (req, res) => {
   } catch (err) {
     console.error("❌ Error updating profile:", err);
     res.status(500).json({ success: false, error: "Server error" });
+  }
+};
+
+// ====================================================================
+// 2. LEARNING PLAN CONTROLLER (Untuk Halaman Rencana Belajar)
+// ====================================================================
+export const getLearningPlan = async (req, res) => {
+  const userId = req.user.id;
+
+  try {
+    // Ambil Email User
+    const userResult = await pool.query("SELECT email FROM users WHERE id=$1", [userId]);
+
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: "User tidak ditemukan" });
+    }
+
+    const userEmail = userResult.rows[0].email;
+
+    // Ambil Progress Siswa (SEMUA DATA, tanpa Limit)
+    const progressResult = await pool.query(
+      "SELECT * FROM student_progress WHERE email=$1 ORDER BY id DESC",
+      [userEmail]
+    );
+
+    // Ambil Daftar Master Kursus
+    const coursesResult = await pool.query("SELECT * FROM course ORDER BY course_id ASC");
+
+    // Kirim kedua data ke frontend untuk dicocokkan
+    res.json({
+      courses: coursesResult.rows,
+      studentProgress: progressResult.rows
+    });
+
+  } catch (error) {
+    console.error("Error getLearningPlan:", error);
+    res.status(500).json({ error: "Terjadi kesalahan server saat memuat data." });
+  }
+};
+
+// ====================================================================
+// 3. ACTIVITIES CONTROLLER (Untuk Halaman Aktivitas Belajar)
+// ====================================================================
+export const getUserActivities = async (req, res) => {
+  const userId = req.user.id;
+
+  try {
+    // Ambil Data User
+    const userResult = await pool.query(
+      "SELECT id, full_name as name, email FROM users WHERE id=$1",
+      [userId]
+    );
+
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: "User tidak ditemukan" });
+    }
+
+    const user = userResult.rows[0];
+    const userEmail = user.email;
+
+    console.log(`[Activities] Mencari aktivitas untuk email: ${userEmail}`);
+
+    // Ambil semua aktivitas belajar dari student_progress berdasarkan email
+    const activitiesResult = await pool.query(
+      "SELECT * FROM student_progress WHERE email=$1 ORDER BY id DESC",
+      [userEmail]
+    );
+
+    console.log(`[Activities] Aktivitas ditemukan: ${activitiesResult.rows.length} baris`);
+
+    // Jika tidak ada aktivitas untuk email user, cari data fallback
+    if (activitiesResult.rows.length === 0) {
+      console.log("[Activities] Mencari data fallback...");
+      const fallbackResult = await pool.query(
+        "SELECT * FROM student_progress WHERE (completed_tutorials > 0 OR exam_score IS NOT NULL OR submission_rating IS NOT NULL) ORDER BY COALESCE(exam_score, 0) DESC, completed_tutorials DESC LIMIT 5"
+      );
+
+      if (fallbackResult.rows.length > 0) {
+        console.log(`[Activities] Menggunakan data fallback: ${fallbackResult.rows.length} baris`);
+        // Update email menjadi email user yang login
+        const mappedActivities = fallbackResult.rows.map(row => ({
+          ...row,
+          email: userEmail,
+          name: user.name
+        }));
+
+        return res.json({
+          user: user,
+          activities: mappedActivities
+        });
+      }
+    }
+
+    res.json({
+      user: user,
+      activities: activitiesResult.rows
+    });
+
+  } catch (error) {
+    console.error("Error getUserActivities:", error);
+    res.status(500).json({ error: "Terjadi kesalahan server saat memuat aktivitas belajar." });
   }
 };
