@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktivitas Belajar - SkillRad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/dashboard.css">
+</head>
+
+<body>
+  <header>
+    <div class="app-header-1" style="display:flex; align-items:center;">
+      <div class="header-brand">
+        <img src="../img/logo.png" alt="SkillRad Logo" class="logo">
+      </div>
+      <p class="brand-name">
+        <b>SkillRad</b>
+      </p>
+    </div>
+    <div class="app-header-2" style="display:flex; align-items:center;">
+      <div style="display:flex; gap:20px; align-items:center;">
+        <a href="dashboard.html" class="nav-link" style="text-decoration: none; color: var(--primary-blue);">
+          ← Kembali ke Dashboard
+        </a>
+        <form role="search">
+          <input type="search" class="search-input" placeholder="Cari aktivitas..." aria-label="Cari aktivitas">
+        </form>
+      </div>
+      <div class="header-profile">
+        <img src="../img/blank-profile.webp" alt="header-profile" class="profile-img" id="user-info">
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-grid" style="grid-template-columns: 1fr; max-width: 1200px;">
+    <main class="main-content" style="width: 100%;">
+      
+      <section class="chart-section" aria-labelledby="activity-heading">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+          <h2 id="activity-heading" style="font-size:1.5rem; font-weight:700; margin: 0;">
+            📚 Aktivitas Belajar Saya
+          </h2>
+          <div style="display: flex; align-items: center; gap: 15px;">
+            <span id="refresh-indicator" style="display: none; font-size: 0.85rem; color: var(--primary-blue);">
+              🔄 Memperbarui...
+            </span>
+            <button id="refresh-btn" style="
+              background: var(--primary-blue);
+              color: white;
+              border: none;
+              padding: 8px 16px;
+              border-radius: 8px;
+              cursor: pointer;
+              font-size: 0.9rem;
+              font-weight: 500;
+              transition: opacity 0.3s;
+            " onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+              🔄 Refresh
+            </button>
+          </div>
+        </div>
+        <div id="last-update-time" style="
+          font-size: 0.85rem;
+          color: var(--text-muted);
+          margin-bottom: 20px;
+          font-style: italic;
+        "></div>
+
+        <!-- Loading State -->
+        <div id="loading-state" style="text-align: center; padding: 40px;">
+          <p style="color: var(--text-muted);">Memuat data aktivitas...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" style="display: none; text-align: center; padding: 60px;">
+          <div style="font-size: 4rem; margin-bottom: 20px;">📖</div>
+          <h3 style="font-size: 1.3rem; margin-bottom: 10px; color: var(--text-main);">Belum ada aktivitas belajar</h3>
+          <p style="color: var(--text-muted);">Mulai belajar untuk melihat aktivitas Anda di sini.</p>
+        </div>
+
+        <!-- Activity List -->
+        <div id="activity-list" style="display: none;">
+          <!-- Activity cards will be inserted here by JavaScript -->
+        </div>
+
+      </section>
+
+      <!-- History Section -->
+      <section class="history-section" aria-labelledby="history-heading" style="margin-top: 30px;">
+        <h2 id="history-heading" style="font-size:1.2rem; font-weight:700; margin-bottom:20px;">
+          📊 Riwayat Perkembangan
+        </h2>
+
+        <div id="history-content">
+          <!-- History will be inserted here -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="../modules/activity/activity-view.js"></script>
+</body>
+
+</html>
+

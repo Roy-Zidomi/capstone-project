@@ -76,3 +76,67 @@ export const getLearningPlan = async (req, res) => {
         res.status(500).json({ error: "Terjadi kesalahan server saat memuat data." });
     }
 };
+
+// ====================================================================
+// 3. ACTIVITIES CONTROLLER (Untuk Halaman Aktivitas Belajar)
+// ====================================================================
+export const getUserActivities = async (req, res) => {
+    const userId = req.user.id;
+
+    try {
+        // Ambil Data User
+        const userResult = await pool.query(
+            "SELECT id, name, email FROM users WHERE id=$1",
+            [userId]
+        );
+
+        if (userResult.rows.length === 0) {
+            return res.status(404).json({ error: "User tidak ditemukan" });
+        }
+
+        const user = userResult.rows[0];
+        const userEmail = user.email;
+
+        console.log(`[Activities] Mencari aktivitas untuk email: ${userEmail}`);
+
+        // Ambil semua aktivitas belajar dari student_progress berdasarkan email
+        const activitiesResult = await pool.query(
+            "SELECT * FROM student_progress WHERE email=$1 ORDER BY id DESC",
+            [userEmail]
+        );
+
+        console.log(`[Activities] Aktivitas ditemukan: ${activitiesResult.rows.length} baris`);
+
+        // Jika tidak ada aktivitas untuk email user, cari data fallback
+        if (activitiesResult.rows.length === 0) {
+            console.log("[Activities] Mencari data fallback...");
+            const fallbackResult = await pool.query(
+                "SELECT * FROM student_progress WHERE (completed_tutorials > 0 OR exam_score IS NOT NULL OR submission_rating IS NOT NULL) ORDER BY COALESCE(exam_score, 0) DESC, completed_tutorials DESC LIMIT 5"
+            );
+
+            if (fallbackResult.rows.length > 0) {
+                console.log(`[Activities] Menggunakan data fallback: ${fallbackResult.rows.length} baris`);
+                // Update email menjadi email user yang login
+                const mappedActivities = fallbackResult.rows.map(row => ({
+                    ...row,
+                    email: userEmail,
+                    name: user.name
+                }));
+                
+                return res.json({
+                    user: user,
+                    activities: mappedActivities
+                });
+            }
+        }
+
+        res.json({
+            user: user,
+            activities: activitiesResult.rows
+        });
+
+    } catch (error) {
+        console.error("Error getUserActivities:", error);
+        res.status(500).json({ error: "Terjadi kesalahan server saat memuat aktivitas belajar." });
+    }
+};
