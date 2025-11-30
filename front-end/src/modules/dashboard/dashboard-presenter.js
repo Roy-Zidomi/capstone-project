@@ -269,7 +269,7 @@ function updateRecommendation(progressRow) {
     title.textContent = "Rekomendasi Belajar";
     const courseName = progressRow.course_name || "Kelas Rekomendasi Dicoding";
     const courseLink =
-      "https://www.dicoding.com/learningpaths/7#start-learning";
+      "https://www.dicoding.com/academies/list";
 
     list.innerHTML =
       `<li>Fokus menyelesaikan kelas: <b>${courseName}</b></li>` +
