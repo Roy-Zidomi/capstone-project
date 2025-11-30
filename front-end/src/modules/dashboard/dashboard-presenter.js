@@ -470,25 +470,25 @@ export async function initDashboard() {
       targetValue = "devops";
     }
     else if (pathLower.includes("back-end") || pathLower.includes("backend")) {
-      targetValue = "back-end"; 
+      targetValue = "back-end";
     }
     else if (pathLower.includes("machine") || pathLower.includes("ai")) {
-      targetValue = "deep"; 
+      targetValue = "deep";
     }
     else if (pathLower.includes("data") || pathLower.includes("data")) {
-      targetValue = "machine"; 
+      targetValue = "machine";
     }
     else if (pathLower.includes("machine") || pathLower.includes("machine")) {
-      targetValue = "gen"; 
+      targetValue = "gen";
     }
     else if (pathLower.includes("python") || pathLower.includes("python")) {
-      targetValue = "mlops"; 
+      targetValue = "mlops";
     }
     else if (pathLower.includes("flutter") || pathLower.includes("flutter")) {
-      targetValue = "multi"; 
+      targetValue = "multi";
     }
     else if (pathLower.includes("react") || pathLower.includes("react")) {
-      targetValue = "react"; 
+      targetValue = "react";
     }
 
 
@@ -542,6 +542,14 @@ export async function initDashboard() {
     }
     const defaultRadar = [50, 50, 50, 50, 50, 50];
     globalChartInstance = buildRadarChart(defaultRadar);
+  }
+
+  // Tambahkan fungsi helper ini agar dropdown manual bisa jalan
+  function updateChartData(newValues) {
+    if (globalChartInstance) {
+      globalChartInstance.data.datasets[0].data = newValues;
+      globalChartInstance.update();
+    }
   }
 
   const dropdown = document.getElementById('roleDropdown');

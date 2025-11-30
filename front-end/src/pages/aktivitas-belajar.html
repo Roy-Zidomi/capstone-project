@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8">
@@ -7,6 +7,49 @@
   <title>Aktivitas Belajar - SkillRad</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/dashboard.css">
+  <style>
+    /* CSS Override untuk menyamakan layout dengan progress.html */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr !important;
+      grid-template-areas: "sidebar main" !important;
+      gap: 24px;
+      max-width: 1440px;
+      margin: calc(var(--header-height) + 18px) auto 40px;
+      padding: 0 18px;
+      opacity: 1 !important; 
+      animation: none !important;
+    }
+
+    .sidebar-nav {
+      grid-area: sidebar;
+      opacity: 1;
+    }
+
+    .main-content {
+      grid-area: main;
+      max-width: 100%;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    /* Responsive untuk Tablet & Mobile */
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: 220px 1fr !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr !important;
+        grid-template-areas: "main" !important;
+      }
+      .sidebar-nav {
+        display: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -21,9 +64,6 @@
     </div>
     <div class="app-header-2" style="display:flex; align-items:center;">
       <div style="display:flex; gap:20px; align-items:center;">
-        <a href="dashboard.html" class="nav-link" style="text-decoration: none; color: var(--primary-blue);">
-          ← Kembali ke Dashboard
-        </a>
         <form role="search">
           <input type="search" class="search-input" placeholder="Cari aktivitas..." aria-label="Cari aktivitas">
         </form>
@@ -34,17 +74,61 @@
     </div>
   </header>
 
-  <div class="dashboard-grid" style="grid-template-columns: 1fr; max-width: 1200px;">
-    <main class="main-content" style="width: 100%;">
+  <div class="dashboard-grid">
+    
+    <nav class="sidebar-nav" aria-label="Menu Utama">
+        <ul class="nav-list">
+            <li>
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-icon" aria-hidden="true">📊</span> Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="rencana-belajar.html" class="nav-link">
+                    <span class="nav-icon" aria-hidden="true">📅</span> Rencana Belajar
+                </a>
+            </li>
+            <li>
+                <a href="aktivitas-belajar.html" class="nav-link active">
+                    <span class="nav-icon" aria-hidden="true">🧮</span> Aktivitas Belajar
+                </a>
+            </li>
+            <li>
+                <a href="progress.html" class="nav-link">
+                    <span class="nav-icon" aria-hidden="true">📈</span> Progress Belajar
+                </a>
+            </li>
+            <br />
+            <h3 style="font-size:0.9rem; margin-bottom:10px;">Program Aktif</h3>
+            <article class="program-article-1">
+                <h4>CodingCamp 2026
+                    <a href="https://www.dbs.com/spark/index/id_id/site/codingcamp/index.html"
+                        style="text-decoration: none; color: red;" target="_blank"><br />
+                        Lihat Detail
+                    </a>
+                </h4>
+            </article>
+            <article class="program-article-2">
+                <h4>IDCamp 2026
+                    <a href="https://idcamp.ioh.co.id/" target="_blank"
+                        style="text-decoration: none; color: orange;"><br />
+                        Lihat Detail
+                    </a>
+                </h4>
+            </article>
+        </ul>
+    </nav>
+
+    <main class="main-content">
       
       <section class="chart-section" aria-labelledby="activity-heading">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-          <h2 id="activity-heading" style="font-size:1.5rem; font-weight:700; margin: 0;">
-            📚 Aktivitas Belajar Saya
-          </h2>
+          <h1 id="activity-heading" style="font-size:1.5rem; font-weight:700; margin: 0;">
+            🧮 Aktivitas Belajar Saya
+          </h1>
           <div style="display: flex; align-items: center; gap: 15px;">
             <span id="refresh-indicator" style="display: none; font-size: 0.85rem; color: var(--primary-blue);">
-              🔄 Memperbarui...
+              Memperbarui...
             </span>
             <button id="refresh-btn" style="
               background: var(--primary-blue);
@@ -57,7 +141,7 @@
               font-weight: 500;
               transition: opacity 0.3s;
             " onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
-              🔄 Refresh
+              Refresh
             </button>
           </div>
         </div>
@@ -68,34 +152,28 @@
           font-style: italic;
         "></div>
 
-        <!-- Loading State -->
         <div id="loading-state" style="text-align: center; padding: 40px;">
           <p style="color: var(--text-muted);">Memuat data aktivitas...</p>
         </div>
 
-        <!-- Empty State -->
         <div id="empty-state" style="display: none; text-align: center; padding: 60px;">
-          <div style="font-size: 4rem; margin-bottom: 20px;">📖</div>
+          <div style="font-size: 4rem; margin-bottom: 20px;">📭</div>
           <h3 style="font-size: 1.3rem; margin-bottom: 10px; color: var(--text-main);">Belum ada aktivitas belajar</h3>
           <p style="color: var(--text-muted);">Mulai belajar untuk melihat aktivitas Anda di sini.</p>
         </div>
 
-        <!-- Activity List -->
         <div id="activity-list" style="display: none;">
-          <!-- Activity cards will be inserted here by JavaScript -->
-        </div>
+          </div>
 
       </section>
 
-      <!-- History Section -->
       <section class="history-section" aria-labelledby="history-heading" style="margin-top: 30px;">
         <h2 id="history-heading" style="font-size:1.2rem; font-weight:700; margin-bottom:20px;">
-          📊 Riwayat Perkembangan
+          Riwayat Perkembangan
         </h2>
 
         <div id="history-content">
-          <!-- History will be inserted here -->
-        </div>
+          </div>
       </section>
 
     </main>
@@ -103,6 +181,4 @@
 
   <script type="module" src="../modules/activity/activity-view.js"></script>
 </body>
-
 </html>
-

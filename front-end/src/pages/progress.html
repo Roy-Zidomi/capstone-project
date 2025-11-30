@@ -27,15 +27,20 @@
         .dashboard-grid {
             grid-template-columns: 250px 1fr !important;
             grid-template-areas: "sidebar main" !important;
+            opacity: 1 !important;
+            animation: none !important;
         }
 
         .sidebar-nav {
             grid-area: sidebar;
+            opacity: 1;
         }
 
         .main-content {
             grid-area: main;
             max-width: 100%;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
         }
 
         .progress-page {
@@ -206,16 +211,17 @@
                 content: '..';
             }
 
-            60%,
-            --card-bg: #faf9f0;
-            --card-border: #d9d9d9;
-            --primary-blue: #1f5cc4;
-            --text-subtle: #6b7a91;
-            --placeholder: #d5d5d5;
-            --white: #faf9ee;
-            --label-color: #1f5cc4;
-            --blue-light: #4a7fd9;
-            --blue-dark: #1a4a9e;
+            60% {
+                --card-bg: #faf9f0;
+                --card-border: #d9d9d9;
+                --primary-blue: #1f5cc4;
+                --text-subtle: #6b7a91;
+                --placeholder: #d5d5d5;
+                --white: #faf9ee;
+                --label-color: #1f5cc4;
+                --blue-light: #4a7fd9;
+                --blue-dark: #1a4a9e;
+            }
         }
 
         /* Override dashboard-grid for full width layout */
@@ -606,12 +612,7 @@
             <ul class="nav-list">
                 <li>
                     <a href="dashboard.html" class="nav-link">
-                        <span class="nav-icon" aria-hidden="true">🏠</span> Dashboard
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="nav-link">
-                        <span class="nav-icon" aria-hidden="true">📚</span> Tutorial List
+                        <span class="nav-icon" aria-hidden="true">📊</span> Dashboard
                     </a>
                 </li>
                 <li>
