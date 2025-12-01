@@ -476,7 +476,7 @@ export async function initDashboard() {
       targetValue = "deep";
     }
     else if (pathLower.includes("data") || pathLower.includes("machine") || pathLower.includes("python")) {
-      targetValue = "machine";
+      targetValue = "data";
     }
     else if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("deep")) {
       targetValue = "gen";
