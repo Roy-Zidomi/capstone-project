@@ -457,29 +457,32 @@ export async function initDashboard() {
     let targetValue = "";
 
     // LOGIKA DETEKSI KATA KUNCI
-    if (pathLower.includes("front-end") || pathLower.includes("front") || pathLower.includes("web") || pathLower.includes("javascript")) {
-      targetValue = "front-end";
+    if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("python") || pathLower.includes("deep")) {
+      targetValue = "deep";
     }
     else if (pathLower.includes("android") || pathLower.includes("mobile") || pathLower.includes("solid") || pathLower.includes("kotlin")) {
       targetValue = "android";
     }
-    else if (pathLower.includes("ios") || pathLower.includes("iphone") || pathLower.includes("apple") || pathLower.includes("solid") || pathLower.includes("swift")) {
-      targetValue = "ios";
-    }
-    else if (pathLower.includes("devops") || pathLower.includes("jaringan") || pathLower.includes("cloud") || pathLower.includes("sysadmin") || pathLower.includes("ci") || pathLower.includes("micro")) {
-      targetValue = "devops";
-    }
     else if (pathLower.includes("back-end") || pathLower.includes("javascript") || pathLower.includes("python") || pathLower.includes("cloud") || pathLower.includes("aws")) {
       targetValue = "back-end";
-    }
-    else if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("python") || pathLower.includes("deep")) {
-      targetValue = "deep";
     }
     else if (pathLower.includes("data") || pathLower.includes("machine") || pathLower.includes("python")) {
       targetValue = "data";
     }
+    else if (pathLower.includes("devops") || pathLower.includes("jaringan") || pathLower.includes("arsitektur") || pathLower.includes("sysadmin") || pathLower.includes("ci") || pathLower.includes("micro")) {
+      targetValue = "devops";
+    }
+    else if (pathLower.includes("front-end") || pathLower.includes("front") || pathLower.includes("web") || pathLower.includes("javascript")) {
+      targetValue = "front-end";
+    }
     else if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("deep")) {
       targetValue = "gen";
+    }
+    else if (pathLower.includes("google") || pathLower.includes("javascript")) {
+      targetValue = "google";
+    }
+    else if (pathLower.includes("ios") || pathLower.includes("iphone") || pathLower.includes("apple") || pathLower.includes("solid") || pathLower.includes("swift")) {
+      targetValue = "ios";
     }
     else if (pathLower.includes("python") || pathLower.includes("ai") || pathLower.includes("deep") || pathLower.includes("machine")) {
       targetValue = "mlops";
@@ -490,9 +493,7 @@ export async function initDashboard() {
     else if (pathLower.includes("react") || pathLower.includes("javascript") || pathLower.includes("web")) {
       targetValue = "react";
     }
-    else if (pathLower.includes("google") || pathLower.includes("javascript")) {
-      targetValue = "google";
-    }
+    
 
 
     if (targetValue) {
