@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../styles/profile-dropdown.css">
     <link rel="stylesheet" href="../styles/search.css">
     <link rel="stylesheet" href="../styles/notification.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
         .dashboard-grid {
             display: grid;
@@ -158,7 +159,12 @@
         </main>
     </div>
 
-    <script src="../modules/study-plan/rb-presenter.js"></script>
+    <button id="backToTopBtn" title="Kembali ke atas">
+        <i class="ph ph-arrow-up"></i>
+    </button>
+
+   <script type="module" src="../modules/auth/auth.js"></script>
+    <script type="module" src="../modules/study-plan/rb-presenter.js"></script>
     <script type="module" src="../modules/profile/profile-dropdown.js"></script>
     <script type="module" src="../modules/search/search.js"></script>
 </body>
