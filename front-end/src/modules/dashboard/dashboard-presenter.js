@@ -474,7 +474,7 @@ export async function initDashboard() {
     else if (pathLower.includes("android") || pathLower.includes("mobile") || pathLower.includes("solid") || pathLower.includes("kotlin")) {
       targetValue = "android";
     }
-    else if (pathLower.includes("back-end") || pathLower.includes("javascript") || pathLower.includes("python") || pathLower.includes("cloud") || pathLower.includes("aws")) {
+    else if (pathLower.includes("back-end") || pathLower.includes("javascript") || pathLower.includes("python") || pathLower.includes("aws")) {
       targetValue = "back-end";
     }
     else if (pathLower.includes("data") || pathLower.includes("machine") || pathLower.includes("python")) {
@@ -489,7 +489,7 @@ export async function initDashboard() {
     else if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("deep")) {
       targetValue = "gen";
     }
-    else if (pathLower.includes("google") || pathLower.includes("javascript")) {
+    else if (pathLower.includes("google") || pathLower.includes("javascript") || pathLower.includes("cloud")) {
       targetValue = "google";
     }
     else if (pathLower.includes("ios") || pathLower.includes("iphone") || pathLower.includes("apple") || pathLower.includes("solid") || pathLower.includes("swift")) {
