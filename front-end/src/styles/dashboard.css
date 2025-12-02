@@ -178,6 +178,14 @@ header {
   margin-top: 10px;
 }
 
+/* Quotes */
+.sidebar-quote {
+  text-align: center;
+  margin-top: 70px;
+  color: var(--primary-blue);
+  font-weight: 500;
+}
+
 /* Main Content (Chart Radar) */
 .main-content {
   display: flex;
@@ -474,14 +482,6 @@ header {
   transition: width 3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sidebar-quote {
-  padding-left: 20px;
-  text-align: center;
-  margin-top: 150px;
-  color: var(--primary-blue);
-  font-weight: 500;
-}
-
 /* Switch UI */
 .switch {
   position: relative;
@@ -716,7 +716,7 @@ input:checked+.slider:before {
   justify-content: space-between;
 }
 
-/* --- Tombol kembali ke Atas --- */
+/* Tombol kembali ke Atas */
 #backToTopBtn {
   display: flex;
   justify-content: center;
