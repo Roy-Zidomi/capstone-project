@@ -468,17 +468,17 @@ export async function initDashboard() {
 
     let targetValue = "";
 
-    if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("python") || pathLower.includes("deep")) {
+    if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("deep")) {
       targetValue = "deep";
+    }
+    else if (pathLower.includes("data") || pathLower.includes("machine") || pathLower.includes("python") || pathLower.includes("analisis")) {
+      targetValue = "data";
     }
     else if (pathLower.includes("android") || pathLower.includes("mobile") || pathLower.includes("solid") || pathLower.includes("kotlin")) {
       targetValue = "android";
     }
     else if (pathLower.includes("back-end") || pathLower.includes("javascript") || pathLower.includes("python") || pathLower.includes("aws")) {
       targetValue = "back-end";
-    }
-    else if (pathLower.includes("data") || pathLower.includes("machine") || pathLower.includes("python")) {
-      targetValue = "data";
     }
     else if (pathLower.includes("devops") || pathLower.includes("jaringan") || pathLower.includes("arsitektur") || pathLower.includes("sysadmin") || pathLower.includes("ci") || pathLower.includes("micro")) {
       targetValue = "devops";
