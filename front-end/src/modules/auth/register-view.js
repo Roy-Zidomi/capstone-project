@@ -1,3 +1,5 @@
+import { showToast } from "../../utils/notification.js";
+
 // PASSWORD & CONFIRM PASSWORD TOGGLE
 function setupPasswordToggle(toggleId, inputId, iconId) {
     const toggle = document.getElementById(toggleId);
@@ -38,7 +40,7 @@ registerForm.addEventListener("submit", async function (e) {
 
     // VALIDASI PASSWORD 
     if (password !== confirmPassword) {
-        alert("Password dan konfirmasi password tidak cocok!");
+        showToast("Password dan konfirmasi password tidak cocok!");
         return;
     }
 
@@ -58,15 +60,18 @@ registerForm.addEventListener("submit", async function (e) {
         const data = await response.json();
 
         if (!response.ok) {
-            alert("Registrasi gagal: " + (data.error || data.message));
+            showToast("Registrasi gagal: " + (data.error || data.message));
         } else {
-            alert("Registrasi berhasil! Silakan login.");
-            window.location.href = "login.html";
+            showToast("Registrasi berhasil! Silakan login.");
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 1000);
         }
     } catch (err) {
-        alert("Terjadi kesalahan koneksi!");
+        showToast("Terjadi kesalahan koneksi!");
         console.error(err);
     }
+
 
     // Reset button state
     registerBtn.textContent = "Daftar";
