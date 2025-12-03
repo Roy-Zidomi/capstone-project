@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../styles/profile-dropdown.css">
     <link rel="stylesheet" href="../styles/search.css">
     <link rel="stylesheet" href="../styles/notification.css">
+    <link rel="stylesheet" href="../styles/hamburger.css">
     <style>
         /* CSS Override untuk menyamakan layout dengan progress.html */
         .dashboard-grid {
@@ -74,6 +75,9 @@
 <body>
 
     <header>
+        <div class="overlay"></div>
+        <div id="hamburger-container"></div>
+
         <div class="app-header-1" style="display:flex; align-items:center;">
             <div class="header-brand">
                 <img src="../img/logo.png" alt="SkillRad Logo" class="logo">
@@ -163,6 +167,15 @@
     <script src="../modules/study-plan/rb-presenter.js"></script>
     <script type="module" src="../modules/profile/profile-dropdown.js"></script>
     <script type="module" src="../modules/search/search.js"></script>
+    <script type="module">
+  import { initHamburger } from "../modules/hamburger/hamburger.js";
+  fetch("../components/hamburger.html")
+    .then(res => res.text())
+    .then(html => {
+      document.querySelector("#hamburger-container").innerHTML = html;
+      initHamburger();
+    });
+</script>
 </body>
 
 </html>

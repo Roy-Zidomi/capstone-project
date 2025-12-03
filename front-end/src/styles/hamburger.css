@@ -1,0 +1,245 @@
+/*HAMBURGER BUTTON*/
+
+ #hamburger-container {
+  position: absolute;
+  top: 27px;       
+  left: 20px;      
+  z-index: 500;
+}
+
+.hamburger {
+  width: 30px;
+  height: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  z-index: 300;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 3.5px;
+  background: #505050;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* Animation when active */
+.hamburger.active span {
+  background: transparent !important;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/*MOBILE MENU PANEL*/
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80%;
+  max-width: 300px;
+  height: 100vh;
+  background: #f7f1de;
+  padding: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.2);
+  border-radius: 0 12px 12px 0;
+  transform: translateX(-100%); 
+  transition: transform 0.3s ease;
+  z-index: 250;  
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mobile-menu.show {
+  transform: translateX(0);
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-mobile-menu {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: bolder;
+  color: #505050;
+  cursor: pointer;
+}
+
+.mobile-logo {
+  width: 40px;
+  height: auto;
+}
+
+.mobile-menu-list {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+}
+
+.mobile-menu-list a {
+  text-decoration: none;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.program-card {
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 5px;
+  font-size: 0.9rem;
+}
+
+.program-card.orange {
+  background: #ffe3d6;
+}
+
+.program-card.yellow {
+  background: #fff2c6;
+}
+
+.detail-btn {
+  font-size: 0.8rem;
+  color: #e44;
+  text-decoration: none;
+}
+
+
+/*OVERLAY*/
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+  z-index: 200; 
+  pointer-events: none; 
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto; 
+}
+
+/*DESKTOP MODE*/
+@media (min-width: 900px) {
+  .hamburger {
+    display: none;
+  }
+
+  /*sidebar-nav tampilkan normal*/
+  .sidebar-nav {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar-nav {
+    display: none;
+  }
+}
+
+.schedule-list-mobile {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.schedule-list-mobile .schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.schedule-list-mobile .switch {
+  transform: scale(0.8);
+}
+
+/* HEADER BOX */
+.mobile-menu-header {
+  background: #faf9f0;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-radius: 10px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+}
+
+/* BRAND WRAPPER */
+.mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px
+  position: absolute;
+  left: 50%;
+  transform: translate(-55%);
+}
+
+/* LOGO */
+.mobile-logo {
+  width: 100px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.menu-card,
+.menu-card-secondary {
+  background: #faf9f0;
+  padding: 15px 20px;
+  width: 100%;
+  max-width: 450px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  margin: 12px 0;
+  border-bottom: none; 
+  box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+  transition: all 0.2s ease; 
+}
+
+/* Hover effect */
+.menu-card:hover,
+.menu-card-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+/* Hover menu item */
+.mobile-menu ul li a {
+  display: block;
+  padding: 10px 0;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.25s ease;    
+}
+
+/* Hover */
+.mobile-menu ul li a:hover {
+  color: #1f5cc4;                
+  transform: translateX(3px);    
+  font-weight: 600;
+}
+
+
