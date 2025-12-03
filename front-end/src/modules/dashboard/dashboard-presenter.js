@@ -33,6 +33,7 @@ async function fetchUserDashboard() {
   return res.json();
 }
 
+// Fungsi Tampilan Radar Chart berdasarkan Akun Dataset
 function updateUserHeader(user) {
   const el = document.getElementById("user-info");
   if (!el) return;
@@ -134,6 +135,7 @@ function buildRadarChart(radarValues) {
   return chart;
 }
 
+// Fungsi Scroll Reveal Animation
 function setupScrollReveal() {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -158,6 +160,7 @@ function setupScrollReveal() {
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 }
 
+// Fungsi Progress Bar berdasarkan Akun Dataset
 function updateProgressBar(progressRow) {
   const bar = document.querySelector(".progress-fill");
   const container = document.querySelector(".progress-container");
@@ -181,6 +184,7 @@ function updateProgressBar(progressRow) {
   }, 500);
 }
 
+// Fungsi Jadwal Belajar
 function setupScheduleNotification() {
   const scheduleList = document.querySelector(".schedule-list");
   if (!scheduleList) return;
@@ -246,6 +250,7 @@ function setupScheduleNotification() {
   });
 }
 
+// Fungsi Rekomendasi Belajar
 function updateRecommendation(progressRow) {
   const section = document.querySelector(".section-rekomendasi");
   if (!section || !progressRow) return;
@@ -278,6 +283,7 @@ function updateRecommendation(progressRow) {
   }
 }
 
+// Fungsi Riwayat Perkembangan
 function updateHistoryCards(progressRow) {
   if (!progressRow) return;
 
@@ -324,6 +330,7 @@ function updateHistoryCards(progressRow) {
   }
 }
 
+// Fungsi Feedback berdasarkan hasil dari Riwayat Perkembangan
 function updateFeedback(progressRow) {
   const article = document.querySelector(".feedback-article");
   if (!article) return;
@@ -350,6 +357,7 @@ function updateFeedback(progressRow) {
   }
 }
 
+// Fungsi Progress Bar dan Radar Chart
 function mapProgressToRadar(progressRow) {
   if (!progressRow) {
     console.warn("⚠️ mapProgressToRadar: progressRow is null/undefined");
@@ -382,6 +390,7 @@ function mapProgressToRadar(progressRow) {
   console.log("   - Is Graduated:", isGraduated, "→ Bonus:", graduationBonus);
 
   // Mapping skill berdasarkan nilai dataset yang sebenarnya:
+
   // HTML: berdasarkan completion percentage (frontend skill)
   const htmlSkill = Math.min(completionPercent + graduationBonus, 100);
 
@@ -434,6 +443,7 @@ export async function initDashboard() {
   setupScheduleNotification();
 
   try {
+    // Mengambil dataset dari database untuk penyesuaian dashboard
     const dashboardData = await fetchUserDashboard();
     console.log("📊 Dashboard Data dari Backend:", dashboardData);
 
@@ -448,26 +458,27 @@ export async function initDashboard() {
 
     const userPathFromDB = user?.learning_path || (progressRow ? progressRow.course_name : "") || "";
 
+    //Fungsi auto-select dropdow learning path
     const dropdown = document.getElementById('roleDropdown');
 
     const pathLower = userPathFromDB ? userPathFromDB.toLowerCase() : "";
 
+     // Logika pendeteksi kata kunci
     console.log("🔍 Menganalisa Keyword pada:", pathLower);
 
     let targetValue = "";
 
-    // LOGIKA DETEKSI KATA KUNCI
-    if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("python") || pathLower.includes("deep")) {
+    if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("deep")) {
       targetValue = "deep";
+    }
+    else if (pathLower.includes("data") || pathLower.includes("machine") || pathLower.includes("python") || pathLower.includes("analisis")) {
+      targetValue = "data";
     }
     else if (pathLower.includes("android") || pathLower.includes("mobile") || pathLower.includes("solid") || pathLower.includes("kotlin")) {
       targetValue = "android";
     }
-    else if (pathLower.includes("back-end") || pathLower.includes("javascript") || pathLower.includes("python") || pathLower.includes("cloud") || pathLower.includes("aws")) {
+    else if (pathLower.includes("back-end") || pathLower.includes("javascript") || pathLower.includes("python") || pathLower.includes("aws")) {
       targetValue = "back-end";
-    }
-    else if (pathLower.includes("data") || pathLower.includes("machine") || pathLower.includes("python")) {
-      targetValue = "data";
     }
     else if (pathLower.includes("devops") || pathLower.includes("jaringan") || pathLower.includes("arsitektur") || pathLower.includes("sysadmin") || pathLower.includes("ci") || pathLower.includes("micro")) {
       targetValue = "devops";
@@ -478,7 +489,7 @@ export async function initDashboard() {
     else if (pathLower.includes("machine") || pathLower.includes("ai") || pathLower.includes("deep")) {
       targetValue = "gen";
     }
-    else if (pathLower.includes("google") || pathLower.includes("javascript")) {
+    else if (pathLower.includes("google") || pathLower.includes("javascript") || pathLower.includes("cloud")) {
       targetValue = "google";
     }
     else if (pathLower.includes("ios") || pathLower.includes("iphone") || pathLower.includes("apple") || pathLower.includes("solid") || pathLower.includes("swift")) {
@@ -493,13 +504,11 @@ export async function initDashboard() {
     else if (pathLower.includes("react") || pathLower.includes("javascript") || pathLower.includes("web")) {
       targetValue = "react";
     }
-    
-
 
     if (targetValue) {
       console.log("🎯 Keyword ditemukan! Target Value:", targetValue);
 
-      // Ambil semua value yang tersedia di dropdown HTML
+      // Mengambil semua value yang tersedia di dropdown HTML
       const availableOptions = Array.from(dropdown.options).map(o => o.value);
 
       // Cek apakah HTML punya opsi tersebut?
@@ -517,6 +526,7 @@ export async function initDashboard() {
       console.warn("⚠️ Tidak ada keyword yang cocok dengan learning path user.");
     }
 
+    // Logika progress bar dan chart radar jika akun dataset tidak valid (menjadi default)
     if (!progressRow) {
       console.warn("⚠️ Tidak ada data progress ditemukan, menggunakan nilai default");
       const defaultRadar = [0, 0, 0, 0, 0, 0];
@@ -528,7 +538,6 @@ export async function initDashboard() {
     console.log("🎯 Radar Values yang dihitung:", radarValues);
     console.log("   - Nilai akhir radar:", radarValues.join(", "));
 
-    // Hapus chart lama jika ada, lalu buat yang baru
     if (globalChartInstance) {
       globalChartInstance.destroy();
     }
@@ -548,7 +557,7 @@ export async function initDashboard() {
     globalChartInstance = buildRadarChart(defaultRadar);
   }
 
-  // Tambahkan fungsi helper ini agar dropdown manual bisa jalan
+  // Menambahkan fungsi helper ini agar dropdown manual bisa jalan
   function updateChartData(newValues) {
     if (globalChartInstance) {
       globalChartInstance.data.datasets[0].data = newValues;
@@ -571,5 +580,65 @@ export async function initDashboard() {
       fetchUserDashboard();
     }
   });
+
+  // Fungsi dropdown
+  function setupCustomDropdown() {
+    const trigger = document.getElementById('customTrigger');
+    const optionsMenu = document.getElementById('customOptions');
+    const options = optionsMenu.querySelectorAll('li');
+    const selectedText = document.getElementById('selectedText');
+    const realSelect = document.getElementById('roleDropdown');
+
+    // Toggle Menu saat diklik
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation(); // Mencegah event bubbling
+      optionsMenu.classList.toggle('show');
+      trigger.classList.toggle('active');
+    });
+
+    // Logika saat Opsi dipilih
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        // Ambil value dari item yang diklik
+        const value = option.getAttribute('data-value');
+        const text = option.textContent.trim();
+
+        // Update UI Kustom
+        selectedText.textContent = text;
+        optionsMenu.classList.remove('show'); // Tutup menu
+        trigger.classList.remove('active');
+
+        // Reset warna terpilih
+        options.forEach(opt => opt.classList.remove('selected'));
+        option.classList.add('selected');
+
+        // Ini agar logika Chart Anda mendeteksi perubahan
+        realSelect.value = value;
+
+        // Agar listener chart Anda ("dropdown.addEventListener('change', ...)") bereaksi
+        realSelect.dispatchEvent(new Event('change'));
+      });
+    });
+
+    // Menutup menu jika klik di luar area
+    document.addEventListener('click', (e) => {
+      if (!trigger.contains(e.target) && !optionsMenu.contains(e.target)) {
+        optionsMenu.classList.remove('show');
+        trigger.classList.remove('active');
+      }
+    });
+
+    // Jika backend sudah memilihkan value otomatis, update UI kustomnya juga
+    setTimeout(() => {
+      const currentVal = realSelect.value;
+      const matchingOption = optionsMenu.querySelector(`li[data-value="${currentVal}"]`);
+      if (matchingOption) {
+        selectedText.textContent = matchingOption.textContent.trim();
+        matchingOption.classList.add('selected');
+      }
+    }, 50); 
+  }
+
+  setupCustomDropdown();
 }
 

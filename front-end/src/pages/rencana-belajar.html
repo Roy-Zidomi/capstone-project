@@ -12,8 +12,9 @@
     <link rel="stylesheet" href="../styles/search.css">
     <link rel="stylesheet" href="../styles/notification.css">
     <link rel="stylesheet" href="../styles/hamburger.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
     <style>
-        /* CSS Override untuk menyamakan layout dengan progress.html */
         .dashboard-grid {
             display: grid;
             grid-template-columns: 250px 1fr !important;
@@ -38,11 +39,10 @@
             animation: fadeInUp 0.8s ease forwards;
         }
 
-        /* Penyesuaian khusus untuk konten Rencana Belajar agar pas di grid */
         .container-plan {
             background-color: #faf9f0;
             padding: 30px;
-            border-radius: 24px;
+            border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             animation: fadeInUp 0.8s ease forwards;
             width: 100%;
@@ -164,7 +164,12 @@
         </main>
     </div>
 
-    <script src="../modules/study-plan/rb-presenter.js"></script>
+    <button id="backToTopBtn" title="Kembali ke atas">
+        <i class="ph ph-arrow-up"></i>
+    </button>
+
+   <script type="module" src="../modules/auth/auth.js"></script>
+    <script type="module" src="../modules/study-plan/rb-presenter.js"></script>
     <script type="module" src="../modules/profile/profile-dropdown.js"></script>
     <script type="module" src="../modules/search/search.js"></script>
     <script type="module">

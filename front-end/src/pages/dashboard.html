@@ -8,6 +8,7 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="../styles/dashboard.css" />
     <link rel="stylesheet" href="../styles/profile-dropdown.css" />
@@ -61,20 +62,17 @@
           </li>
           <li>
             <a href="rencana-belajar.html" class="nav-link">
-              <span class="nav-icon" aria-hidden="true">📅</span> Rencana
-              Belajar
+              <span class="nav-icon" aria-hidden="true">📅</span> Rencana Belajar
             </a>
           </li>
           <li>
             <a href="aktivitas-belajar.html" class="nav-link">
-              <span class="nav-icon" aria-hidden="true">🧮</span> Aktivitas
-              Belajar
+              <span class="nav-icon" aria-hidden="true">🧮</span> Aktivitas Belajar
             </a>
           </li>
           <li>
             <a href="progress.html" class="nav-link">
-              <span class="nav-icon" aria-hidden="true">📈</span> Progress
-              Belajar
+              <span class="nav-icon" aria-hidden="true">📈</span> Progress Belajar
             </a>
           </li>
           <br />
@@ -104,6 +102,14 @@
             </h4>
           </article>
         </ul>
+        <blockquote class="sidebar-quote">
+          <span style="font-style: italic"
+            >"Asah kemampuanmu dan temukan arah belajar yang sesuai dengan tujuanmu bersama
+            SkillRad Apps."</span
+          >
+          <br />
+          <span style="font-size: 1.5rem; color: #4A90E2" aria-hidden="true">💙</span>
+        </blockquote>
       </nav>
 
       <main class="main-content">
@@ -128,25 +134,70 @@
               <i class="ph ph-download-simple"></i> Unduh
             </button>
 
-            <select
-              id="roleDropdown"
-              class="learning-path"
-              aria-label="Learning Path"
-            >
-              <option value="deep">AI Engineer</option>
-              <option value="android">Android Developer</option>
-              <option value="back-end">Back-End Developer JavaScript</option>
-              <option value="back-end">Back-End Developer Python</option>
-              <option value="data">Data Scientist</option>
-              <option value="devops">DevOps Engineer</option>
-              <option value="front-end">Front-End Web Developer</option>
-              <option value="gen">Gen AI Engineer</option>
-              <option value="google">Google Cloud Professional</option>
-              <option value="ios">iOS Developer</option>
-              <option value="mlops">MLOps Engineer</option>
-              <option value="multi">Multi-Platform App Developer</option>
-              <option value="react">React Developer</option>
-            </select>
+            <div class="custom-dropdown-container">
+              <div class="dropdown-trigger" id="customTrigger">
+                <span id="selectedText">Pilih Learning Path</span>
+                <i class="ph ph-caret-down"></i>
+              </div>
+
+              <ul class="dropdown-options" id="customOptions">
+                <li data-value="deep">
+                  <i class="ph ph-open-ai-logo" style="color: #5f1696"></i> AI Engineer
+                </li>
+                <li data-value="data">
+                  <i class="ph ph-hard-drives" style="color: #000"></i> Data Scientist
+                </li>
+                <li data-value="android">
+                  <i class="ph ph-android-logo" style="color: #3ddc84"></i> Android Developer
+                </li>
+                <li data-value="back-end">
+                  <i class="ph ph-file-js" style="color: #dde24a"></i> Back-End Developer JavaScript
+                </li>
+                <li data-value="back-end">
+                  <i class="ph ph-file-py" style="color: #4a90e2"></i> Back-End Developer Python
+                </li>
+                <li data-value="devops">
+                  <i class="ph ph-dev-to-logo" style="color: #ff9900"></i> DevOps Engineer
+                </li>
+                <li data-value="front-end">
+                  <i class="ph ph-file-code" style="color: #4ae2d8"></i> Front-End Web Developer
+                </li>
+                <li data-value="gen">
+                  <i class="ph ph-head-circuit" style="color: #dc3db2"></i> Gen AI Engineer
+                </li>
+                <li data-value="google">
+                  <i class="ph ph-google-logo" style="color: #dc3d6f"></i> Google Cloud Professional
+                </li>
+                <li data-value="ios">
+                  <i class="ph ph-apple-logo" style="color: #67716e"></i> iOS Developer
+                </li>
+                <li data-value="mlops">
+                  <i class="ph ph-gear" style="color: #5a554d"></i> MLOps Engineer
+                </li>
+                <li data-value="multi">
+                  <i class="ph ph-squares-four" style="color: #ff0000"></i> Multi-Platform Developer
+                </li>
+                <li data-value="react">
+                  <i class="ph ph-atom" style="color: #005eff"></i> React Developer
+                </li>
+              </ul>
+
+              <select id="roleDropdown" style="display: none">
+                <option value="deep">AI Engineer</option>
+                <option value="data">Data Scientist</option>
+                <option value="android">Android Developer</option>
+                <option value="back-end">Back-End Developer JavaScript</option>
+                <option value="back-end">Back-End Developer Python</option>
+                <option value="devops">DevOps Engineer</option>
+                <option value="front-end">Front-End Web Developer</option>
+                <option value="gen">Gen AI Engineer</option>
+                <option value="google">Google Cloud Professional</option>
+                <option value="ios">iOS Developer</option>
+                <option value="mlops">MLOps Engineer</option>
+                <option value="multi">Multi-Platform App Developer</option>
+                <option value="react">React Developer</option>
+              </select>
+            </div>
           </div>
 
           <figure class="chart-figure">
@@ -158,9 +209,7 @@
           </figure>
 
           <span class="section-rekomendasi">
-            <h3 style="font-size: 1rem; margin-top: 20px">
-              Rekomendasi Belajar
-            </h3>
+            <h3 style="font-size: 1rem; margin-top: 20px">Rekomendasi Belajar</h3>
             <br />
             <ul style="color: #888; font-size: 0.9rem">
               Daftar runtutan belajar anda :
@@ -179,9 +228,7 @@
               <article class="stat-card bg-black reveal reveal-delay-1">
                 <h3 style="margin: 0 0 5px 0; font-size: 1rem">Teori</h3>
                 <br />
-                <div style="font-size: 2rem; opacity: 0.5" aria-hidden="true">
-                  ◯◯◯
-                </div>
+                <div style="font-size: 2rem; opacity: 0.5" aria-hidden="true">◯◯◯</div>
                 <br />
                 <div>
                   <p style="font-size: 0.8rem; opacity: 0.8">
@@ -194,9 +241,7 @@
               <article class="stat-card bg-red reveal reveal-delay-2">
                 <h3 style="margin: 0 0 5px 0; font-size: 1rem">Submission</h3>
                 <br />
-                <div style="font-size: 2rem; opacity: 0.5" aria-hidden="true">
-                  ◇◯□
-                </div>
+                <div style="font-size: 2rem; opacity: 0.5" aria-hidden="true">◇◯□</div>
                 <br />
                 <div>
                   <p style="font-size: 0.8rem; opacity: 0.8">
@@ -209,9 +254,7 @@
               <article class="stat-card bg-green reveal reveal-delay-3">
                 <h3 style="margin: 0 0 5px 0; font-size: 1rem">Assesment</h3>
                 <br />
-                <div style="font-size: 2rem; opacity: 0.5" aria-hidden="true">
-                  /_
-                </div>
+                <div style="font-size: 2rem; opacity: 0.5" aria-hidden="true">/_</div>
                 <br />
                 <div>
                   <p style="font-size: 0.8rem; opacity: 0.8">
@@ -226,8 +269,7 @@
             <h3>Feedback</h3>
             <br />
             <p>
-              Bagus! Kamu meningkat pada tiga keterampilan. Teruskan ritme
-              belajarmu.
+              Bagus! Kamu meningkat pada tiga keterampilan. Teruskan ritme belajarmu.
             </p>
           </article>
 
@@ -324,20 +366,14 @@
             >Pelajari cara mengatur ritme belajarmu</a
           >
         </section>
-
-        <blockquote class="sidebar-quote">
-          <span style="font-style: italic"
-            >"Asah kemampuanmu dan temukan arah belajar yang sesuai dengan
-            tujuanmu bersama SkillRad."</span
-          >
-          <br />
-          <span style="font-size: 1.5rem; color: #4a90e2" aria-hidden="true"
-            >💙</span
-          >
-        </blockquote>
       </aside>
     </div>
 
+    <button id="backToTopBtn" title="Kembali ke atas">
+      <i class="ph ph-arrow-up"></i>
+    </button>
+
+    <script type="module" src="../modules/auth/auth.js"></script>
     <script type="module" src="../modules/dashboard/dashboard-view.js"></script>
     <script type="module" src="../modules/profile/profile-dropdown.js"></script>
     <script type="module" src="../modules/search/search.js"></script>
