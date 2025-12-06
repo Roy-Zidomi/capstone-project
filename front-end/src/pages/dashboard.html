@@ -386,5 +386,47 @@
           initHamburger();
         });
     </script>
+    <script>
+      // Animate progress bar
+      document.addEventListener("DOMContentLoaded", () => {
+        const progressFill = document.querySelector(".progress-fill");
+        if (progressFill) {
+          const width = progressFill.getAttribute("data-width") || "75%";
+          // Set initial width to 0 for animation
+          progressFill.style.width = "0%";
+          progressFill.style.transition = "width 1.5s ease-in-out";
+          progressFill.style.opacity = "0";
+          
+          // Use Intersection Observer for better performance
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  // Trigger animation when element is visible
+                  setTimeout(() => {
+                    progressFill.style.opacity = "1";
+                    progressFill.style.width = width;
+                  }, 100);
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1 }
+          );
+
+          // Observe the progress container
+          const progressContainer = document.querySelector(".progress-container");
+          if (progressContainer) {
+            observer.observe(progressContainer);
+          } else {
+            // Fallback: animate immediately if observer not available
+            setTimeout(() => {
+              progressFill.style.opacity = "1";
+              progressFill.style.width = width;
+            }, 300);
+          }
+        }
+      });
+    </script>
   </body>
 </html>

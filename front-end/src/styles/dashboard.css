@@ -830,6 +830,38 @@ input:checked+.slider:before {
   }
 }
 
+/* Responsive Fix untuk Card Aktivitas Belajar */
+@media (max-width: 480px) {
+  .stat-card {
+    padding: 18px !important;
+    border-radius: 14px !important;
+  }
+
+  .stat-card h3 {
+    font-size: 1rem !important;
+  }
+
+  .stat-card p {
+    font-size: 0.8rem !important;
+  }
+
+  /* Bagian progress */
+  .progress-container {
+    height: 8px !important;
+  }
+
+  /* Grid tutorial & exam */
+  .stat-card > div:nth-child(3) {
+    grid-template-columns: 1fr !important; /* jadi 1 kolom */
+    gap: 10px !important;
+  }
+
+  /* Badge status */
+  .stat-card span {
+    font-size: 0.75rem !important;
+    padding: 3px 10px !important;
+  }
+}
 
 
 

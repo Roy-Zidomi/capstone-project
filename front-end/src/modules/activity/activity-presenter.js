@@ -59,13 +59,13 @@ function calculateProgress(completed, total) {
 
 function getStatusBadge(isGraduated, completionPercent) {
   if (isGraduated) {
-    return '<span style="background: #6bcb77; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">✅ Lulus</span>';
+    return '<span style="background: #6bcb77; color: white; padding: 6px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; display: inline-block; flex-shrink: 0;">✅ Lulus</span>';
   } else if (completionPercent >= 80) {
-    return '<span style="background: #4a90e2; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">🔄 Hampir Selesai</span>';
+    return '<span style="background: #4a90e2; color: white; padding: 6px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; display: inline-block; flex-shrink: 0;">🔄 Hampir Selesai</span>';
   } else if (completionPercent >= 50) {
-    return '<span style="background: #ffa500; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">📚 Sedang Berjalan</span>';
+    return '<span style="background: #ffa500; color: white; padding: 6px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; display: inline-block; flex-shrink: 0;">📚 Sedang Berjalan</span>';
   } else {
-    return '<span style="background: #ff6b6b; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">🆕 Baru Mulai</span>';
+    return '<span style="background: #ff6b6b; color: white; padding: 6px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; display: inline-block; flex-shrink: 0;">🆕 Baru Mulai</span>';
   }
 }
 
@@ -87,16 +87,16 @@ function renderActivityCard(activity, index) {
     " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(0, 0, 0, 0.1)'"
        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0, 0, 0, 0.05)'">
       
-      <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
-        <div style="flex: 1;">
-          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main);">
+           <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 15px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 0;">
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main); word-wrap: break-word; overflow-wrap: break-word; line-height: 1.4;">
             ${activity.course_name || "Course Tidak Diketahui"}
           </h3>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; word-wrap: break-word; overflow-wrap: break-word;">
             ${activity.email || ""}
           </p>
         </div>
-        <div>
+        <div style="flex-shrink: 0; align-self: flex-start;">
           ${statusBadge}
         </div>
       </div>
