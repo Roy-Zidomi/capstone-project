@@ -54,200 +54,10 @@
             margin: 0 auto;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-            margin-bottom: 35px;
-        }
-
-        .stat-box {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 20px;
-            border-radius: 12px;
-            transition: all 0.2s ease;
-        }
-
-        .stat-box:hover {
-            border-color: var(--primary-blue);
-            box-shadow: 0 4px 16px rgba(31, 92, 196, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .stat-box h3 {
-            font-size: 0.85rem;
-            margin: 0 0 8px 0;
-            color: var(--text-subtle);
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .stat-box .value {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin: 0;
-            color: var(--primary-blue);
-        }
-
-        .stat-box.green .value {
-            color: #2ecc71;
-        }
-
-        .stat-box.orange .value {
-            color: #e67e22;
-        }
-
-        .stat-box.blue .value {
-            color: var(--blue-light);
-        }
-
-        .progress-table-container {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 25px;
-        }
-
-        .progress-table-container h2 {
-            margin: 0 0 20px 0;
-            color: var(--primary-blue);
-            font-size: 1.4rem;
-            font-weight: 600;
-        }
-
-        .progress-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .progress-table th {
-            background: var(--white);
-            padding: 12px 14px;
-            text-align: left;
-            font-weight: 600;
-            color: var(--primary-blue);
-            border-bottom: 2px solid var(--card-border);
-            font-size: 0.85rem;
-        }
-
-        .progress-table td {
-            padding: 14px;
-            border-bottom: 1px solid var(--card-border);
-            color: var(--text-subtle);
-            font-size: 0.9rem;
-        }
-
-        .progress-table tr:hover {
-            background: var(--white);
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .badge.completed {
-            background: #d4edda;
-            color: #155724;
-        }
-
-        .badge.in-progress {
-            background: #fff3cd;
-            color: #856404;
-        }
-
-        .progress-bar-container {
-            background: var(--placeholder);
-            border-radius: 8px;
-            height: 6px;
-            overflow: hidden;
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            background: var(--primary-blue);
-            border-radius: 8px;
-            transition: width 0.5s ease;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 50px 20px;
-            color: var(--text-subtle);
-        }
-
-        .empty-state svg {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 16px;
-            opacity: 0.3;
-            color: var(--text-subtle);
-        }
-
-        .empty-state h3 {
-            color: var(--primary-blue);
-            margin-bottom: 8px;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 50px;
-            color: var(--text-subtle);
-        }
-
-        .loading::after {
-            content: '...';
-            animation: dots 1.5s steps(4, end) infinite;
-        }
-
-        @keyframes dots {
-
-            0%,
-            20% {
-                content: '.';
-            }
-
-            40% {
-                content: '..';
-            }
-
-            60% {
-                --card-bg: #faf9f0;
-                --card-border: #d9d9d9;
-                --primary-blue: #1f5cc4;
-                --text-subtle: #6b7a91;
-                --placeholder: #d5d5d5;
-                --white: #faf9ee;
-                --label-color: #1f5cc4;
-                --blue-light: #4a7fd9;
-                --blue-dark: #1a4a9e;
-            }
-        }
-
-        /* Override dashboard-grid for full width layout */
-        .dashboard-grid {
-            grid-template-columns: 250px 1fr !important;
-            grid-template-areas: "sidebar main" !important;
-        }
-
-        .sidebar-nav {
-            grid-area: sidebar;
-        }
-
-        .main-content {
-            grid-area: main;
-            max-width: 100%;
-        }
-
-        .progress-page {
-            padding: 25px;
-            max-width: 100%;
-            margin: 0 auto;
+        .progress-page h1 {
+            margin: 0 0 30px 0;
+            color: #333;
+            font-size: 1.5rem;
         }
 
         .stats-grid {
@@ -304,6 +114,7 @@
             border: 1px solid var(--card-border);
             border-radius: 12px;
             padding: 25px;
+            overflow: hidden;
         }
 
         .progress-table-container h2 {
@@ -345,6 +156,7 @@
             border-radius: 12px;
             font-size: 0.75rem;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .badge.completed {
@@ -362,6 +174,7 @@
             border-radius: 8px;
             height: 6px;
             overflow: hidden;
+            min-width: 100px;
         }
 
         .progress-bar-fill {
@@ -402,20 +215,67 @@
         }
 
         @keyframes dots {
-
-            0%,
-            20% {
+            0%, 20% {
                 content: '.';
             }
-
             40% {
                 content: '..';
             }
-
-            60%,
-            100% {
+            60%, 100% {
                 content: '...';
             }
+        }
+
+        /* Mobile Card Layout (hidden by default) */
+        .progress-cards {
+            display: none;
+        }
+
+        .progress-card {
+            background: var(--white);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .progress-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .progress-card-title {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 0;
+            word-wrap: break-word;
+        }
+
+        .progress-card-badge {
+            flex-shrink: 0;
+        }
+
+        .progress-card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        .progress-card-label {
+            color: var(--text-subtle);
+        }
+
+        .progress-card-value {
+            font-weight: 600;
+            color: var(--primary-blue);
         }
 
         /* ===================================
@@ -505,8 +365,6 @@
 
             .progress-table-container {
                 padding: 15px;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
             }
 
             .progress-table-container h2 {
@@ -514,20 +372,30 @@
                 margin-bottom: 15px;
             }
 
+            /* Hide table, show cards on mobile */
             .progress-table {
-                min-width: 600px;
-                font-size: 0.75rem;
+                display: none !important;
             }
 
-            .progress-table th,
-            .progress-table td {
-                padding: 8px;
-                font-size: 0.75rem;
+            .progress-cards {
+                display: block;
+            }
+
+            .progress-card {
+                padding: 14px;
+            }
+
+            .progress-card-title {
+                font-size: 0.9rem;
             }
 
             .badge {
                 padding: 3px 8px;
                 font-size: 0.7rem;
+            }
+
+            .progress-bar-container {
+                min-width: 80px;
             }
 
             .empty-state {
@@ -556,10 +424,15 @@
 
             .progress-page h1 {
                 font-size: 1.1rem !important;
+                margin-bottom: 15px !important;
             }
 
             .stat-box {
                 padding: 12px;
+            }
+
+            .stat-box h3 {
+                font-size: 0.7rem;
             }
 
             .stat-box .value {
@@ -570,8 +443,21 @@
                 padding: 12px;
             }
 
-            .progress-table {
-                min-width: 500px;
+            .progress-table-container h2 {
+                font-size: 1rem;
+                margin-bottom: 12px;
+            }
+
+            .progress-card {
+                padding: 12px;
+            }
+
+            .progress-card-title {
+                font-size: 0.85rem;
+            }
+
+            .progress-card-row {
+                font-size: 0.8rem;
             }
         }
 
@@ -662,7 +548,7 @@
         <!-- Main Content -->
         <main class="main-content">
             <div class="progress-page">
-                <h1 style="margin: 0 0 30px 0; color: #333;">📈 Progress Belajar Saya</h1>
+                <h1>📈 Progress Belajar Saya</h1>
 
                 <!-- Statistics -->
                 <div id="stats-container" class="stats-grid">
@@ -703,6 +589,7 @@
                         <p>Mulai belajar dan progress kamu akan muncul di sini</p>
                     </div>
 
+                    <!-- Desktop Table View -->
                     <table id="progress-table" class="progress-table" style="display: none;">
                         <thead>
                             <tr>
@@ -718,6 +605,11 @@
                             <!-- Data will be inserted here -->
                         </tbody>
                     </table>
+
+                    <!-- Mobile Card View -->
+                    <div id="progress-cards" class="progress-cards">
+                        <!-- Cards will be inserted here by JavaScript -->
+                    </div>
                 </div>
             </div>
             <footer style="margin-top:40px; text-align:center;">
@@ -735,14 +627,14 @@
     <script type="module" src="../modules/profile/profile-dropdown.js"></script>
     <script type="module" src="../modules/search/search.js"></script>
     <script type="module">
-  import { initHamburger } from "../modules/hamburger/hamburger.js";
-  fetch("../components/hamburger.html")
-    .then(res => res.text())
-    .then(html => {
-      document.querySelector("#hamburger-container").innerHTML = html;
-      initHamburger();
-    });
-</script>
+        import { initHamburger } from "../modules/hamburger/hamburger.js";
+        fetch("../components/hamburger.html")
+            .then(res => res.text())
+            .then(html => {
+                document.querySelector("#hamburger-container").innerHTML = html;
+                initHamburger();
+            });
+    </script>
 
 </body>
 

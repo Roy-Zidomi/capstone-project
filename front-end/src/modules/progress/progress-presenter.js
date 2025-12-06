@@ -1,6 +1,8 @@
 // Progress Presenter
 // Fetch and display student progress data
 
+import { renderProgressCards } from "./progress-view.js";
+
 const API_BASE_URL = "http://localhost:3000/api";
 
 function getToken() {
@@ -180,8 +182,10 @@ export async function initProgress() {
 
         if (progressResponse.success && progressResponse.data) {
             renderProgressTable(progressResponse.data);
+            renderProgressCards(progressResponse.data);
         } else {
             renderProgressTable([]);
+            renderProgressCards([]);
         }
 
     } catch (err) {
@@ -194,3 +198,4 @@ export async function initProgress() {
         document.getElementById("progress-table").style.display = "none";
     }
 }
+
