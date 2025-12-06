@@ -314,9 +314,9 @@ async function loadActivities(showLoading = true) {
         bar.style.width = "0%";
         setTimeout(() => {
           bar.style.width = width;
-        }, 100);
-      });
-    }, 300);
+        }, 1000);
+      }, 0);
+    });
 
     setupScrollReveal();
 
@@ -349,21 +349,18 @@ async function loadActivities(showLoading = true) {
 }
 
 function setupAutoRefresh() {
-  // Hapus interval sebelumnya jika ada
   if (refreshIntervalId) {
     clearInterval(refreshIntervalId);
   }
 
-  // Auto-refresh setiap 30 detik (30000 ms)
-  // Bisa diubah sesuai kebutuhan: 30000 = 30 detik, 60000 = 1 menit
   refreshIntervalId = setInterval(() => {
     if (!document.hidden) {
       // Hanya refresh jika tab/window tidak tersembunyi
       console.log("🔄 Auto-refresh aktivitas belajar...");
       isRefreshing = true;
-      loadActivities(false); // false = tidak tampilkan loading state
+      loadActivities(false); 
     }
-  }, 30000); // 30 detik
+  }, 30000); 
 
   console.log("✅ Auto-refresh diaktifkan (setiap 30 detik)");
 }
@@ -400,15 +397,12 @@ export async function initActivity() {
   updateUserHeader(storedUser);
   setupScrollReveal();
 
-  // Load data pertama kali
   await loadActivities(true);
 
-  // Setup real-time updates
   setupAutoRefresh();
   setupVisibilityRefresh();
   setupManualRefresh();
 
-  // Cleanup saat halaman ditutup
   window.addEventListener("beforeunload", () => {
     if (refreshIntervalId) {
       clearInterval(refreshIntervalId);

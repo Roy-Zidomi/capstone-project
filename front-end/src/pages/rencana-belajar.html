@@ -51,7 +51,7 @@
         /* Responsive */
         @media (max-width: 1024px) {
             .dashboard-grid {
-                grid-template-columns: 220px 1fr !important;
+                grid-template-columns: 0.5px 1fr !important;
             }
         }
 
@@ -66,7 +66,8 @@
             }
 
             .container-plan {
-                padding: 20px;
+               background: none !important;
+               padding: 0;
             }
         }
     </style>
@@ -168,19 +169,19 @@
         <i class="ph ph-arrow-up"></i>
     </button>
 
-   <script type="module" src="../modules/auth/auth.js"></script>
+    <script type="module" src="../modules/auth/auth.js"></script>
     <script type="module" src="../modules/study-plan/rb-presenter.js"></script>
     <script type="module" src="../modules/profile/profile-dropdown.js"></script>
     <script type="module" src="../modules/search/search.js"></script>
     <script type="module">
-  import { initHamburger } from "../modules/hamburger/hamburger.js";
-  fetch("../components/hamburger.html")
-    .then(res => res.text())
-    .then(html => {
-      document.querySelector("#hamburger-container").innerHTML = html;
-      initHamburger();
-    });
-</script>
+        import { initHamburger } from "../modules/hamburger/hamburger.js";
+        fetch("../components/hamburger.html")
+            .then(res => res.text())
+            .then(html => {
+                document.querySelector("#hamburger-container").innerHTML = html;
+                initHamburger();
+            });
+    </script>
 </body>
 
 </html>

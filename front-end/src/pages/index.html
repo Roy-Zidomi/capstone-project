@@ -500,32 +500,24 @@
       });
     });
 
-    // ... kode Chart.js Anda yang sebelumnya ada di sini ...
-
-    /* --- Logic Scroll Reveal --- */
-
-    // 1. Buat Observer (Pemantau)
+    // Observer (Pemantau)
     const observerOptions = {
-      root: null,         // Memantau viewport browser
-      threshold: 0.15,    // Animasi jalan ketika 15% elemen sudah terlihat
+      root: null,         
+      threshold: 0.15,    
       rootMargin: "0px"
     };
 
     const observer = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
-        // Jika elemen masuk ke layar (isIntersecting)
         if (entry.isIntersecting) {
-          // Tambahkan class 'active' untuk memicu CSS transition
           entry.target.classList.add('active');
 
-          // (Opsional) Stop memantau elemen ini setelah animasi selesai
-          // Agar animasi hanya terjadi sekali (tidak berulang naik turun)
           observer.unobserve(entry.target);
         }
       });
     }, observerOptions);
 
-    // 2. Pasang Observer ke semua elemen yang punya class '.reveal'
+    // Memasang Observer ke semua elemen yang punya class '.reveal'
     const revealElements = document.querySelectorAll('.reveal');
     revealElements.forEach((el) => {
       observer.observe(el);

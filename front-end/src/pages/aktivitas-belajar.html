@@ -43,7 +43,7 @@
     /* Responsive untuk Tablet & Mobile */
     @media (max-width: 1024px) {
       .dashboard-grid {
-        grid-template-columns: 220px 1fr !important;
+        grid-template-columns: 0.5px 1fr !important;
       }
     }
 
@@ -199,14 +199,14 @@
   <script type="module" src="../modules/profile/profile-dropdown.js"></script>
   <script type="module" src="../modules/search/search.js"></script>
   <script type="module">
-  import { initHamburger } from "../modules/hamburger/hamburger.js";
-  fetch("../components/hamburger.html")
-    .then(res => res.text())
-    .then(html => {
-      document.querySelector("#hamburger-container").innerHTML = html;
-      initHamburger();
-    });
-</script>
+    import { initHamburger } from "../modules/hamburger/hamburger.js";
+    fetch("../components/hamburger.html")
+      .then(res => res.text())
+      .then(html => {
+        document.querySelector("#hamburger-container").innerHTML = html;
+        initHamburger();
+      });
+  </script>
 </body>
 
 </html>

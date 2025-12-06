@@ -757,9 +757,9 @@ input:checked+.slider:before {
 
 
 /* Responsive */
-@media (max-width: 1024px) {
+@media (max-width: 1025px) {
   .dashboard-grid {
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 970px 1fr !important;
   }
 
   .sidebar-schedule {
@@ -769,8 +769,7 @@ input:checked+.slider:before {
 
 @media (max-width: 768px) {
   .dashboard-grid {
-    grid-template-columns: 1fr;
-    padding: 0 15px;
+    display: block !important;
   }
 
   .sidebar-nav {
@@ -789,24 +788,32 @@ input:checked+.slider:before {
   header .app-header-1 {
     display: flex !important;
     align-items: center !important;
-    gap: 4px !important;              
-    margin-left: 4px !important;      
+    gap: 4px !important;
+    margin-left: 100px !important;
   }
 
   /* LOGO */
   header .app-header-1 .header-brand img {
-    width: 50px !important;          
+    width: 50px !important;
     height: 40px !important;
-    margin-right: -2px !important;    
+    margin-right: -2px !important;
     display: block !important;
     margin-top: 5px;
+  }
+
+  header .app-header-1 .header-brand {
+    width: auto;
+  }
+
+  header .app-header-1 .brand-name {
+    display: none;
   }
 
   /* TULISAN SKILLRAD */
   header .brand-name {
     font-size: 1rem !important;
     line-height: 1 !important;
-    margin-left: -25px !important;   
+    margin-left: -25px !important;
     margin-top: 5px;
   }
 
@@ -814,8 +821,9 @@ input:checked+.slider:before {
   header .search-input {
     max-width: 120px !important;
     padding: 6px 10px !important;
-    font-size: 0.75rem !important;
+    font-size: 0.35rem !important;
     margin-top: 5px;
+    display: none;
   }
 
   /* Profile image */
@@ -825,7 +833,7 @@ input:checked+.slider:before {
     margin-top: 5px;
   }
 
-  header > * {
+  header>* {
     flex-shrink: 0 !important;
   }
 }
@@ -851,8 +859,8 @@ input:checked+.slider:before {
   }
 
   /* Grid tutorial & exam */
-  .stat-card > div:nth-child(3) {
-    grid-template-columns: 1fr !important; /* jadi 1 kolom */
+  .stat-card>div:nth-child(3) {
+    grid-template-columns: 1fr !important;
     gap: 10px !important;
   }
 
@@ -865,79 +873,79 @@ input:checked+.slider:before {
 
 /* Progress Card Mobile */
 .progress-card {
-    background: #ffffff;
-    padding: 14px 16px;
-    border-radius: 16px;
-    margin-bottom: 15px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
 }
 
 .progress-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
 }
 
 .progress-card-title {
-    font-weight: 600;
-    font-size: 1rem;
-    color: #333;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #333;
 }
 
 .progress-card-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0;
 }
 
 .progress-card-label {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: #444;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #444;
 }
 
 /* MOBILE progress bar (lebih pendek) */
 .progress-bar-container.mobile {
-    width: 55%;          /* 🔥 dipendekkan */
-    height: 8px;
-    border-radius: 10px;
-    background: #eaeaea;
-    overflow: hidden;
-    margin: 0 10px;
+  width: 55%;
+  height: 8px;
+  border-radius: 10px;
+  background: #eaeaea;
+  overflow: hidden;
+  margin: 0 10px;
 }
 
 .progress-bar-fill {
-    height: 100%;
-    background: #3e6fd8;
-    border-radius: 10px;
-    transition: width 0.3s ease;
+  height: 100%;
+  background: #3e6fd8;
+  border-radius: 10px;
+  transition: width 0.3s ease;
 }
 
 .progress-percent {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #555;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
 }
 
 /* Badge Style */
 .badge.completed {
-    background: #d4f6df;
-    color: #1e8a3e;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
+  background: #d4f6df;
+  color: #1e8a3e;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .badge.in-progress {
-    background: #fff3cd;
-    color: #856404;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
+  background: #fff3cd;
+  color: #856404;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 /* =======================================
@@ -950,54 +958,53 @@ input:checked+.slider:before {
   .history-section,
   .section-rekomendasi,
   .progress-card {
-      width: 100%;
-      padding: 12px 14px;   /* lebih kecil */
-      border-radius: 12px;
-      margin-bottom: 14px;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 14px;
   }
 
   /* Judul section */
   .chart-section h2,
   .section-rekomendasi h2,
   .history-section h2 {
-      font-size: 1rem;
+    font-size: 1rem;
   }
 
   /* Radar chart lebarnya dikecilkan */
   #skillChart {
-      max-width: 260px !important;
+    max-width: 260px !important;
   }
 
   /* Teks dalam card lebih kecil */
   .progress-card-title {
-      font-size: 0.9rem;
+    font-size: 0.9rem;
   }
 
   .progress-card-row {
-      font-size: 0.8rem;
+    font-size: 0.8rem;
   }
 
   /* Progress bar lebih pendek */
   .progress-bar-container.mobile {
-      width: 50% !important;
-      height: 6px;
+    width: 50% !important;
+    height: 6px;
   }
 
   /* Badge kecil */
   .badge.completed,
   .badge.in-progress {
-      padding: 3px 8px;
-      font-size: 0.65rem;
+    padding: 3px 8px;
+    font-size: 0.65rem;
   }
 
   /* Card history */
   .cards-list {
-      gap: 10px;
+    gap: 10px;
   }
 
   .cards-list li {
-      padding: 12px 14px;
-      border-radius: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
   }
 }
-

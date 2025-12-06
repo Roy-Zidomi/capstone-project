@@ -141,7 +141,7 @@
 }
 
 /*DESKTOP MODE*/
-@media (min-width: 900px) {
+@media (min-width: 1025px) {
   .hamburger {
     display: none;
   }
@@ -152,7 +152,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1025px) {
   .sidebar-nav {
     display: none;
   }
@@ -192,7 +192,7 @@
 .mobile-brand {
   display: flex;
   align-items: center;
-  gap: 10px
+  gap: 10px;
   position: absolute;
   left: 50%;
   transform: translate(-55%);

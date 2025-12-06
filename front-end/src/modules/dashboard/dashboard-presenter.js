@@ -14,7 +14,7 @@ function getUserFromStorage() {
 
 async function fetchUserDashboard() {
   const token = getToken();
-  console.log("🔑 Mengambil token dari storage:", token);
+
   if (!token) {
     throw new Error("Token tidak ditemukan, silakan login kembali.");
   }
@@ -445,7 +445,6 @@ export async function initDashboard() {
   try {
     // Mengambil dataset dari database untuk penyesuaian dashboard
     const dashboardData = await fetchUserDashboard();
-    console.log("📊 Dashboard Data dari Backend:", dashboardData);
 
     const { user, progress } = dashboardData;
 
@@ -454,7 +453,6 @@ export async function initDashboard() {
     }
 
     const progressRow = Array.isArray(progress) && progress.length > 0 ? progress[0] : null;
-    console.log("📈 Progress Row yang digunakan:", progressRow);
 
     const userPathFromDB = user?.learning_path || (progressRow ? progressRow.course_name : "") || "";
 

@@ -1,8 +1,6 @@
 // Progress Presenter
 // Fetch and display student progress data
 
-import { renderProgressCards } from "./progress-view.js";
-
 const API_BASE_URL = "http://localhost:3000/api";
 
 function getToken() {
@@ -16,7 +14,6 @@ function getUserFromStorage() {
 
 async function fetchMyProgress() {
     const token = getToken();
-    console.log("🔑 Mengambil token dari storage:", token);
 
     if (!token) {
         throw new Error("Token tidak ditemukan, silakan login kembali.");
@@ -129,6 +126,10 @@ function renderProgressTable(progressData) {
     });
 }
 
+function renderProgressCards(progressData) {
+    progressData;
+}
+
 function showLoading(show) {
     const loading = document.getElementById("loading");
     const table = document.getElementById("progress-table");
@@ -171,7 +172,6 @@ export async function initProgress() {
             fetchProgressStats(),
         ]);
 
-        console.log("📊 Progress Data:", progressResponse);
         console.log("📈 Stats Data:", statsResponse);
 
         showLoading(false);

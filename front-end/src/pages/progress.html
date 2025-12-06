@@ -215,13 +215,18 @@
         }
 
         @keyframes dots {
-            0%, 20% {
+
+            0%,
+            20% {
                 content: '.';
             }
+
             40% {
                 content: '..';
             }
-            60%, 100% {
+
+            60%,
+            100% {
                 content: '...';
             }
         }
@@ -285,7 +290,7 @@
         /* Tablet (768px - 1024px) */
         @media (max-width: 1024px) {
             .dashboard-grid {
-                grid-template-columns: 220px 1fr !important;
+                grid-template-columns: 0.5px 1fr !important;
             }
 
             .progress-page {
@@ -323,9 +328,19 @@
 
         /* Mobile (max 767px) */
         @media (max-width: 767px) {
+            .dashboard-grid,
+            .main-content,
+            .progress-page,
+            .progress-table-container,
+            .progress-table {
+                width: 100% !important;
+                max-width: 100vw !important;
+                box-sizing: border-box;
+                min-width: 0 !important;
+            }
+
             .dashboard-grid {
-                grid-template-columns: 1fr !important;
-                grid-template-areas: "main" !important;
+                display: block !important;
             }
 
             .sidebar-nav {
@@ -334,85 +349,128 @@
 
             .progress-page {
                 padding: 15px;
-            }
-
-            .progress-page h1 {
-                font-size: 1.3rem !important;
-                margin-bottom: 20px !important;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-                gap: 10px;
-                margin-bottom: 25px;
-            }
-
-            .stat-box {
-                padding: 14px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-
-            .stat-box h3 {
-                font-size: 0.75rem;
-                margin: 0;
-            }
-
-            .stat-box .value {
-                font-size: 1.5rem;
-            }
-
-            .progress-table-container {
-                padding: 15px;
-            }
-
-            .progress-table-container h2 {
-                font-size: 1.1rem;
-                margin-bottom: 15px;
-            }
-
-            /* Hide table, show cards on mobile */
-            .progress-table {
-                display: none !important;
+                overflow-x: hidden;
             }
 
             .progress-cards {
+                display: none !important;
+            }
+
+            .progress-table {
+                display: flex !important;
+                flex-direction: column;
+                gap: 20px;
+                background: transparent;
+            }
+
+            .progress-table thead {
+                display: none;
+            }
+
+            .progress-table tbody {
                 display: block;
+                width: 100%;
             }
 
-            .progress-card {
-                padding: 14px;
+            .progress-table tr {
+                display: flex;
+                flex-direction: column;
+                background: var(--white);
+                border: 1px solid var(--card-border);
+                border-radius: 15px;
+                padding: 20px;
+                width: 100%;
+                box-sizing: border-box;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
             }
 
-            .progress-card-title {
-                font-size: 0.9rem;
+            .progress-table td {
+                display: block;
+                width: 100%;
+                padding: 5px 0;
+                border: none;
+                text-align: left;
             }
 
-            .badge {
-                padding: 3px 8px;
-                font-size: 0.7rem;
+            .progress-table td:nth-child(1) {
+                font-size: 1.1rem;
+                font-weight: 800;
+                color: var(--primary-blue);
+                margin-bottom: 15px;
+                line-height: 1.4;
+                border-bottom: 2px solid #eee;
+                padding-bottom: 15px;
+            }
+
+            .progress-table td:nth-child(2) {
+                margin-bottom: 15px;
+            }
+
+            .progress-table td:nth-child(2)::before {
+                content: "Progress:";
+                font-weight: 600;
+                color: var(--text-subtle);
+                font-size: 0.85rem;
+                display: block;
+                margin-bottom: 5px;
             }
 
             .progress-bar-container {
-                min-width: 80px;
+                width: 100%;
+                height: 10px;
+                border-radius: 10px;
             }
 
-            .empty-state {
-                padding: 30px 15px;
+            .progress-table td:nth-child(n+3) {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 0;
+                border-bottom: 1px dashed #eee;
             }
 
-            .empty-state svg {
-                width: 60px;
-                height: 60px;
+            /* Label Manual */
+            .progress-table td:nth-child(3)::before {
+                content: "Status";
+                color: #888;
             }
 
-            .empty-state h3 {
-                font-size: 1rem;
+            .progress-table td:nth-child(4)::before {
+                content: "Nilai";
+                color: #888;
             }
 
-            .empty-state p {
-                font-size: 0.85rem;
+            .progress-table td:nth-child(5)::before {
+                content: "Rating";
+                color: #888;
+            }
+
+            .progress-table td:nth-child(6)::before {
+                content: "Sertifikat";
+                color: #888;
+            }
+
+            .progress-table td:last-child {
+                border-bottom: none;
+            }
+
+            .stats-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+
+            .stat-box {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .progress-table-container {
+                padding: 0;
+                background: transparent;
+                border: none;
+                box-shadow: none;
             }
         }
 

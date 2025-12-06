@@ -1,4 +1,4 @@
-// --- Logic Kembali Ke Atas ---
+// Logic Kembali Ke Atas
 const backToTopBtn = document.getElementById("backToTopBtn");
 
 if (backToTopBtn) {
