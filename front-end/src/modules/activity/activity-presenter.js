@@ -355,21 +355,19 @@ function setupAutoRefresh() {
 
   refreshIntervalId = setInterval(() => {
     if (!document.hidden) {
-      // Hanya refresh jika tab/window tidak tersembunyi
-      console.log("🔄 Auto-refresh aktivitas belajar...");
       isRefreshing = true;
       loadActivities(false); 
     }
   }, 30000); 
 
-  console.log("✅ Auto-refresh diaktifkan (setiap 30 detik)");
+  console.log("Auto-refresh diaktifkan (setiap 30 detik)");
 }
 
 function setupVisibilityRefresh() {
   // Refresh data saat user kembali ke tab/window
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
-      console.log("👁️ Tab aktif, refresh data...");
+      console.log("Tab aktif, refresh data...");
       isRefreshing = true;
       loadActivities(false);
     }
@@ -380,7 +378,7 @@ function setupManualRefresh() {
   const refreshBtn = document.getElementById("refresh-btn");
   if (refreshBtn) {
     refreshBtn.addEventListener("click", () => {
-      console.log("🔄 Manual refresh...");
+      console.log("Manual refresh...");
       isRefreshing = true;
       loadActivities(true);
     });

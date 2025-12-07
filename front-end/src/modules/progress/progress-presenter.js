@@ -172,7 +172,7 @@ export async function initProgress() {
             fetchProgressStats(),
         ]);
 
-        console.log("📈 Stats Data:", statsResponse);
+        console.log("Stats Data:", statsResponse);
 
         showLoading(false);
 

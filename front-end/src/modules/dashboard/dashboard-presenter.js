@@ -54,7 +54,7 @@ function buildRadarChart(radarValues) {
   const ctx = canvas.getContext("2d");
   const startData = new Array(6).fill(0);
 
-  console.log("📊 Membuat Radar Chart dengan nilai:", radarValues);
+  console.log("Membuat Radar Chart dengan nilai:", radarValues);
 
   const chart = new Chart(ctx, {
     type: "radar",
@@ -120,7 +120,7 @@ function buildRadarChart(radarValues) {
   });
 
   setTimeout(() => {
-    console.log("🔄 Update chart dengan nilai:", radarValues);
+    console.log("Update chart dengan nilai:", radarValues);
     chart.data.datasets[0].data = radarValues;
     chart.update();
   }, 500);
@@ -162,7 +162,6 @@ function setupScrollReveal() {
 
 // Fungsi Progress Bar berdasarkan Akun Dataset
 function updateProgressBar(progressRow) {
-  console.log("🚀 updateProgressBar dipanggil");
 
   const bar = document.querySelectorAll(".progress-fill");
   const container = document.querySelectorAll(".progress-container");
@@ -173,7 +172,7 @@ function updateProgressBar(progressRow) {
   const total = Number(progressRow.active_tutorials) || 0;
   const completed = Number(progressRow.completed_tutorials) || 0;
 
-  console.log(`📊 Data Progress: ${completed} selesai dari ${total} total`);
+  console.log(`Data Progress: ${completed} selesai dari ${total} total`);
 
   let percent = 0;
   if (total > 0) {
@@ -391,7 +390,7 @@ function mapProgressToRadar(progressRow) {
   const isGraduated = progressRow.is_graduated === true || progressRow.is_graduated === 'true';
   const graduationBonus = isGraduated ? 10 : 0;
 
-  console.log("🔢 Mapping Progress to Radar:");
+  console.log("Mapping Progress to Radar:");
   console.log("   - Total Tutorials:", total);
   console.log("   - Completed:", completed);
   console.log("   - Completion %:", completionPercent);
@@ -472,7 +471,7 @@ export async function initDashboard() {
     const pathLower = userPathFromDB ? userPathFromDB.toLowerCase() : "";
 
     // Logika pendeteksi kata kunci
-    console.log("🔍 Menganalisa Keyword pada:", pathLower);
+    console.log("Menganalisa Keyword pada:", pathLower);
 
     let targetValue = "";
 
@@ -514,7 +513,7 @@ export async function initDashboard() {
     }
 
     if (targetValue) {
-      console.log("🎯 Keyword ditemukan! Target Value:", targetValue);
+      console.log("Keyword ditemukan! Target Value:", targetValue);
 
       // Mengambil semua value yang tersedia di dropdown HTML
       const availableOptions = Array.from(dropdown.options).map(o => o.value);
@@ -522,13 +521,12 @@ export async function initDashboard() {
       // Cek apakah HTML punya opsi tersebut?
       if (availableOptions.includes(targetValue)) {
         dropdown.value = targetValue;
-        console.log("✅ SUKSES: Dropdown otomatis memilih", targetValue);
+        console.log("Dropdown otomatis memilih", targetValue);
 
         // Trigger change event agar chart ikut berubah (jika ada listener)
         dropdown.dispatchEvent(new Event('change'));
       } else {
         console.error(`❌ GAGAL: Logika mendeteksi '${targetValue}', tapi di HTML tidak ada <option value="${targetValue}">.`);
-        console.log("📋 Opsi HTML yang tersedia:", availableOptions);
       }
     } else {
       console.warn("⚠️ Tidak ada keyword yang cocok dengan learning path user.");
@@ -543,8 +541,8 @@ export async function initDashboard() {
     }
 
     const radarValues = mapProgressToRadar(progressRow);
-    console.log("🎯 Radar Values yang dihitung:", radarValues);
-    console.log("   - Nilai akhir radar:", radarValues.join(", "));
+    console.log("Radar Values yang dihitung:", radarValues);
+    console.log("Nilai akhir radar:", radarValues.join(", "));
 
     if (globalChartInstance) {
       globalChartInstance.destroy();
