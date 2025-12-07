@@ -162,12 +162,18 @@ function setupScrollReveal() {
 
 // Fungsi Progress Bar berdasarkan Akun Dataset
 function updateProgressBar(progressRow) {
-  const bar = document.querySelector(".progress-fill");
-  const container = document.querySelector(".progress-container");
+  console.log("🚀 updateProgressBar dipanggil");
+
+  const bar = document.querySelectorAll(".progress-fill");
+  const container = document.querySelectorAll(".progress-container");
   if (!bar || !container || !progressRow) return;
 
-  const total = progressRow.active_tutorials || 0;
-  const completed = progressRow.completed_tutorials || 0;
+  if (bar.length === 0) return;
+
+  const total = Number(progressRow.active_tutorials) || 0;
+  const completed = Number(progressRow.completed_tutorials) || 0;
+
+  console.log(`📊 Data Progress: ${completed} selesai dari ${total} total`);
 
   let percent = 0;
   if (total > 0) {
@@ -175,12 +181,16 @@ function updateProgressBar(progressRow) {
     if (percent > 100) percent = 100;
   }
 
-  container.setAttribute("aria-valuemin", "0");
-  container.setAttribute("aria-valuemax", "100");
-  container.setAttribute("aria-valuenow", String(percent));
+  container.forEach(container => {
+    container.setAttribute("aria-valuenow", String(percent));
+    container.setAttribute("aria-valuemin", "0");
+    container.setAttribute("aria-valuemax", "100");
+  });
 
   setTimeout(() => {
-    bar.style.width = `${percent}%`;
+    bar.forEach(bar => {
+      bar.style.width = `${percent}%`;
+    });
   }, 500);
 }
 
@@ -461,7 +471,7 @@ export async function initDashboard() {
 
     const pathLower = userPathFromDB ? userPathFromDB.toLowerCase() : "";
 
-     // Logika pendeteksi kata kunci
+    // Logika pendeteksi kata kunci
     console.log("🔍 Menganalisa Keyword pada:", pathLower);
 
     let targetValue = "";
@@ -634,7 +644,7 @@ export async function initDashboard() {
         selectedText.textContent = matchingOption.textContent.trim();
         matchingOption.classList.add('selected');
       }
-    }, 50); 
+    }, 50);
   }
 
   setupCustomDropdown();
