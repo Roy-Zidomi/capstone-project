@@ -5,7 +5,7 @@ Repository ini adalah wadah pengembangan projek Web Apps berjudul "SkillRad" tea
 # SkillRad 
 > **Track Your Skills, Shape Your Future.**
 
-![SkillRad Landing Page](front-end/src/img/landing-page-screenshot.png) **
+![SkillRad Landing Page](front-end/src/img/landing-page-screenshot.png)
 
 ## Tentang SkillRad
 
