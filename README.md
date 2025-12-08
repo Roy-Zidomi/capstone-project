@@ -106,7 +106,7 @@ Ikuti langkah-langkah di bawah ini untuk menjalankan SkillRad di mesin lokal And
 
 1.  **Clone Repository**
     ```bash
-    git clone [https://github.com/team-capstone-A25-CS172/capstone-A25-CS172.git]([https://github.com/team-capstone-A25-CS172/capstone-A25-CS172.git])
+    git clone https://github.com/team-capstone-A25-CS172/capstone-A25-CS172.git
     ```
 2.  **Install Dependencies**
     ```bash
@@ -120,8 +120,10 @@ Ikuti langkah-langkah di bawah ini untuk menjalankan SkillRad di mesin lokal And
     ```bash
     node server.js
     ```
-5.  Buka browser dan akses `http://localhost:3000`
-
+5.  **Buka browser dan akses**
+    ```bash
+    `http://localhost:3000`
+    ```
 ---
 
 ## Lisensi
