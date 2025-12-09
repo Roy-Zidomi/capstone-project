@@ -108,7 +108,8 @@
     "wrappy": "^1.0.2"
   },
   "scripts": {
-    "dev": "npm run nodemon --watch './**/*' --exec 'node server.js'"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
   "repository": {
     "type": "git",

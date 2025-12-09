@@ -1,8 +1,6 @@
 import pool from "../config/db.js";
 
-// =========================
 // GET ALL SKILL KEYWORDS
-// =========================
 export const getAllSkillKeywords = async (req, res) => {
     try {
         const result = await pool.query(
@@ -15,7 +13,7 @@ export const getAllSkillKeywords = async (req, res) => {
             data: result.rows,
         });
     } catch (err) {
-        console.error("❌ Error getting skill keywords:", err);
+        console.error("Error getting skill keywords:", err);
         res.status(500).json({
             success: false,
             error: "Server error while fetching skill keywords"
@@ -23,9 +21,7 @@ export const getAllSkillKeywords = async (req, res) => {
     }
 };
 
-// =========================
 // GET SKILL KEYWORD BY ID
-// =========================
 export const getSkillKeywordById = async (req, res) => {
     const { id } = req.params;
 
@@ -47,7 +43,7 @@ export const getSkillKeywordById = async (req, res) => {
             data: result.rows[0],
         });
     } catch (err) {
-        console.error("❌ Error getting skill keyword:", err);
+        console.error("Error getting skill keyword:", err);
         res.status(500).json({
             success: false,
             error: "Server error while fetching skill keyword",
@@ -55,9 +51,7 @@ export const getSkillKeywordById = async (req, res) => {
     }
 };
 
-// =========================
 // CREATE SKILL KEYWORD
-// =========================
 export const createSkillKeyword = async (req, res) => {
     const { keyword } = req.body;
 
@@ -94,7 +88,7 @@ export const createSkillKeyword = async (req, res) => {
             data: result.rows[0],
         });
     } catch (err) {
-        console.error("❌ Error creating skill keyword:", err);
+        console.error("Error creating skill keyword:", err);
         res.status(500).json({
             success: false,
             error: "Server error while creating skill keyword",
@@ -102,9 +96,7 @@ export const createSkillKeyword = async (req, res) => {
     }
 };
 
-// =========================
 // UPDATE SKILL KEYWORD
-// =========================
 export const updateSkillKeyword = async (req, res) => {
     const { id } = req.params;
     const { keyword } = req.body;
@@ -155,7 +147,7 @@ export const updateSkillKeyword = async (req, res) => {
             data: result.rows[0],
         });
     } catch (err) {
-        console.error("❌ Error updating skill keyword:", err);
+        console.error("Error updating skill keyword:", err);
         res.status(500).json({
             success: false,
             error: "Server error while updating skill keyword",
@@ -163,9 +155,7 @@ export const updateSkillKeyword = async (req, res) => {
     }
 };
 
-// =========================
 // DELETE SKILL KEYWORD
-// =========================
 export const deleteSkillKeyword = async (req, res) => {
     const { id } = req.params;
 
@@ -188,7 +178,7 @@ export const deleteSkillKeyword = async (req, res) => {
             data: result.rows[0],
         });
     } catch (err) {
-        console.error("❌ Error deleting skill keyword:", err);
+        console.error("Error deleting skill keyword:", err);
         res.status(500).json({
             success: false,
             error: "Server error while deleting skill keyword",
@@ -196,9 +186,7 @@ export const deleteSkillKeyword = async (req, res) => {
     }
 };
 
-// =========================
 // SEARCH SKILL KEYWORDS
-// =========================
 export const searchSkillKeywords = async (req, res) => {
     const { q } = req.query;
 
@@ -221,7 +209,7 @@ export const searchSkillKeywords = async (req, res) => {
             data: result.rows,
         });
     } catch (err) {
-        console.error("❌ Error searching skill keywords:", err);
+        console.error("Error searching skill keywords:", err);
         res.status(500).json({
             success: false,
             error: "Server error while searching skill keywords",

@@ -1,8 +1,6 @@
 import pool from "../config/db.js";
 
-// =========================
 // GET ALL STUDENT PROGRESS (Admin only or for specific user)
-// =========================
 export const getAllProgress = async (req, res) => {
     try {
         // If user is logged in, only show their progress
@@ -28,7 +26,7 @@ export const getAllProgress = async (req, res) => {
             data: result.rows,
         });
     } catch (err) {
-        console.error("❌ Error getting student progress:", err);
+        console.error("Error getting student progress:", err);
         res.status(500).json({
             success: false,
             error: "Server error while fetching student progress",
@@ -36,9 +34,7 @@ export const getAllProgress = async (req, res) => {
     }
 };
 
-// =========================
 // GET PROGRESS BY ID
-// =========================
 export const getProgressById = async (req, res) => {
     const { id } = req.params;
 
@@ -60,7 +56,7 @@ export const getProgressById = async (req, res) => {
             data: result.rows[0],
         });
     } catch (err) {
-        console.error("❌ Error getting progress:", err);
+        console.error("Error getting progress:", err);
         res.status(500).json({
             success: false,
             error: "Server error while fetching progress",
@@ -68,9 +64,7 @@ export const getProgressById = async (req, res) => {
     }
 };
 
-// =========================
 // GET CURRENT USER'S PROGRESS
-// =========================
 export const getMyProgress = async (req, res) => {
     const userEmail = req.user.email;
 
@@ -86,7 +80,7 @@ export const getMyProgress = async (req, res) => {
             data: result.rows,
         });
     } catch (err) {
-        console.error("❌ Error getting user progress:", err);
+        console.error("Error getting user progress:", err);
         res.status(500).json({
             success: false,
             error: "Server error while fetching your progress",
@@ -94,9 +88,7 @@ export const getMyProgress = async (req, res) => {
     }
 };
 
-// =========================
 // CREATE/UPDATE PROGRESS
-// =========================
 export const upsertProgress = async (req, res) => {
     const {
         name,
@@ -198,7 +190,7 @@ export const upsertProgress = async (req, res) => {
             });
         }
     } catch (err) {
-        console.error("❌ Error upserting progress:", err);
+        console.error("Error upserting progress:", err);
         res.status(500).json({
             success: false,
             error: "Server error while saving progress",
@@ -206,9 +198,7 @@ export const upsertProgress = async (req, res) => {
     }
 };
 
-// =========================
 // DELETE PROGRESS
-// =========================
 export const deleteProgress = async (req, res) => {
     const { id } = req.params;
 
@@ -231,7 +221,7 @@ export const deleteProgress = async (req, res) => {
             data: result.rows[0],
         });
     } catch (err) {
-        console.error("❌ Error deleting progress:", err);
+        console.error("Error deleting progress:", err);
         res.status(500).json({
             success: false,
             error: "Server error while deleting progress",
@@ -239,9 +229,7 @@ export const deleteProgress = async (req, res) => {
     }
 };
 
-// =========================
 // GET PROGRESS STATISTICS
-// =========================
 export const getProgressStats = async (req, res) => {
     const userEmail = req.user.email;
 
@@ -273,7 +261,7 @@ export const getProgressStats = async (req, res) => {
             },
         });
     } catch (err) {
-        console.error("❌ Error getting progress stats:", err);
+        console.error("Error getting progress stats:", err);
         res.status(500).json({
             success: false,
             error: "Server error while calculating statistics",

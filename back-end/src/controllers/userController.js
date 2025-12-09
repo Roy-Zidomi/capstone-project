@@ -1,8 +1,6 @@
 import pool from "../config/db.js";
 
-// ====================================================================
-// 1. DASHBOARD CONTROLLER (Untuk Halaman Utama / Radar Chart)
-// ====================================================================
+//DASHBOARD CONTROLLER (Untuk Halaman Utama / Radar Chart)
 export const getUserDashboard = async (req, res) => {
   const userId = req.user.id; // Didapat dari Auth Middleware
 
@@ -40,9 +38,7 @@ export const getUserDashboard = async (req, res) => {
   }
 };
 
-// =========================
 // GET USER PROFILE
-// =========================
 export const getUserProfile = async (req, res) => {
   const userId = req.user.id;
 
@@ -106,14 +102,12 @@ export const getUserProfile = async (req, res) => {
     });
 
   } catch (err) {
-    console.error("❌ Error getting user profile:", err);
+    console.error("Error getting user profile:", err);
     res.status(500).json({ success: false, error: "Server error" });
   }
 };
 
-// =========================
 // UPDATE USER PROFILE
-// =========================
 export const updateUserProfile = async (req, res) => {
   const userId = req.user.id;
   const { name } = req.body;
@@ -139,14 +133,12 @@ export const updateUserProfile = async (req, res) => {
     });
 
   } catch (err) {
-    console.error("❌ Error updating profile:", err);
+    console.error("Error updating profile:", err);
     res.status(500).json({ success: false, error: "Server error" });
   }
 };
 
-// ====================================================================
-// 2. LEARNING PLAN CONTROLLER (Untuk Halaman Rencana Belajar)
-// ====================================================================
+//LEARNING PLAN CONTROLLER (Untuk Halaman Rencana Belajar)
 export const getLearningPlan = async (req, res) => {
   const userId = req.user.id;
 
@@ -181,9 +173,7 @@ export const getLearningPlan = async (req, res) => {
   }
 };
 
-// ====================================================================
-// 3. ACTIVITIES CONTROLLER (Untuk Halaman Aktivitas Belajar)
-// ====================================================================
+//ACTIVITIES CONTROLLER (Untuk Halaman Aktivitas Belajar)
 export const getUserActivities = async (req, res) => {
   const userId = req.user.id;
 

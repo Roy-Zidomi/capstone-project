@@ -1,8 +1,9 @@
 import express from "express";
-import { searchCourses } from "../controllers/courseController.js";
+import { searchCourses, getCourseById } from "../controllers/courseController.js";
 
 const router = express.Router();
 
 router.get("/search", searchCourses);
+router.get("/:id", getCourseById);
 
 export default router;
