@@ -1,0 +1,1010 @@
+:root {
+  --bg-color: #f5eac8;
+  --card-bg: #faf9f0;
+  --text-main: #333333;
+  --text-muted: #afafaf;
+  --primary-blue: #1f5cc4;
+  --accent-red: #ff6b6b;
+  --accent-green: #6bcb77;
+  --header-height: 70px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+/* Header */
+
+.profile-img {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--text-main);
+  border-radius: 50%;
+  object-fit: cover;
+  margin-left: 10px;
+}
+
+header {
+  height: var(--header-height);
+  background-color: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 40px;
+  padding-left: 50px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.header-brand {
+  font-weight: 10;
+  color: var(--primary-blue);
+  display: flex;
+  text-align: start;
+  height: 50px;
+  width: 68px;
+}
+
+.brand-name {
+  text-align: start;
+  font-size: 1rem;
+  margin-bottom: 0;
+  color: var(--primary-blue);
+}
+
+.search-input {
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 8px 15px;
+  border: none;
+  font-family: inherit;
+}
+
+/* Layout Grid Wrapper */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr 260px;
+  gap: 12px;
+  max-width: 1440px;
+  margin: calc(var(--header-height) + 18px) auto 40px;
+  padding: 0 18px;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Animations saat web dibuka */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+  top: 100px;
+  height: fit-content;
+}
+
+.nav-list:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+  transition-delay: 0s !important;
+  transition-duration: 0.3s !important;
+}
+
+.nav-list {
+  list-style: none;
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease 0s, box-shadow 0.3s ease 0s;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link-header>a {
+  transition: 0.3s;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+.nav-link-header>a:hover {
+  color: var(--primary-blue);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--primary-blue);
+}
+
+.nav-icon {
+  margin-right: 12px;
+  width: 20px;
+  text-align: center;
+}
+
+/* Link Menuju Program Yang Aktif */
+.program-article-1 {
+  background: #fff4e5;
+  border-left: 4px solid var(--accent-red);
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.program-article-2 {
+  background: #fff4e5;
+  border-left: 4px solid orange;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* Quotes */
+.sidebar-quote {
+  text-align: center;
+  margin-top: 70px;
+  color: var(--primary-blue);
+  font-weight: 500;
+}
+
+/* Main Content (Chart Radar) */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chart-section {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease 0s, box-shadow 0.3s ease 0s;
+}
+
+.main-content>.chart-section:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+  transition-delay: 0s !important;
+  transition-duration: 0.3s !important;
+}
+
+.chart-figure {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  height: 350px;
+}
+
+/* Tombol Download Chart Radar */
+.btn-download {
+  display: flex;
+  text-align: center;
+  gap: 8px;
+  background-color: white;
+  border: 1px solid var(--primary-blue);
+  color: var(--primary-blue);
+  padding: 5px 5px 8px 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.btn-download:hover {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+.ph-download-simple {
+  font-size: 1.2rem;
+}
+
+/* Fitur Dropdown Learning Path */
+.learning-path {
+  background: rgb(247, 247, 247);
+  padding: 5px 5px 5px 5px;
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.learning-path>option {
+  border-radius: 24px;
+}
+
+.custom-dropdown-container {
+  position: relative;
+  width: 200px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+}
+
+.dropdown-trigger {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  min-height: 32px;
+}
+
+.dropdown-trigger:hover {
+  border-color: var(--primary-blue);
+}
+
+/* Daftar Opsi (Menu) */
+.dropdown-options {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  padding: 5px;
+  z-index: 999;
+
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.dropdown-options.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-options li {
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #555;
+  transition: background 0.2s;
+  font-size: 0.9rem;
+}
+
+.dropdown-options li:hover {
+  background-color: #f0f7ff;
+  color: var(--primary-blue);
+}
+
+.dropdown-options li.selected {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+.dropdown-options li.selected i {
+  color: white !important;
+}
+
+.dropdown-trigger.active i {
+  transform: rotate(180deg);
+}
+
+
+.dropdown-trigger i,
+.dropdown-options i {
+  font-size: 1rem;
+}
+
+.dropdown-trigger.active i.ph-caret-down {
+  transform: rotate(180deg);
+}
+
+
+/* Card List Riwayat Perkembangan */
+.history-section h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.cards-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.cards-list .stat-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+  transition-delay: 0s !important;
+  transition-duration: 0.3s !important;
+}
+
+.stat-card {
+  border-radius: 16px;
+  padding: 20px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease 0s, box-shadow 0.3s ease 0s;
+}
+
+.bg-black {
+  background-color: #222;
+}
+
+.bg-red {
+  background-color: var(--accent-red);
+}
+
+.bg-green {
+  background-color: var(--accent-green);
+}
+
+.feedback-article {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 30px;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Scroll Reveal Animation */
+
+/* Keadaan Awal (Sebelum di-scroll) */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+  visibility: hidden;
+}
+
+/* Keadaan Aktif (Saat masuk layar) */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* Animasi kartu muncul satu per satu */
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.3s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.5s;
+}
+
+/* Sidebar Schedule (Right) */
+.sidebar-schedule {
+  top: 100px;
+  height: fit-content;
+}
+
+.schedule-container:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+  transition-delay: 0s !important;
+  transition-duration: 0.3s !important;
+}
+
+.schedule-container {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: transform 0.3s ease 0s, box-shadow 0.3s ease 0s;
+}
+
+.schedule-list {
+  list-style: none;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Container Progress Bar (Latar Abu-abu) */
+.progress-container {
+  background-color: #eee;
+  height: 10px;
+  border-radius: 5px;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+/* Isi Progress Bar (Warna Biru) */
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary-blue);
+  width: 0%;
+  border-radius: 5px;
+  transition: width 3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Switch UI */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked+.slider {
+  background-color: var(--text-main);
+}
+
+input:checked+.slider:before {
+  transform: translateX(14px);
+}
+
+.section-rekomendasi {
+  display: block;
+  margin-top: 50px;
+}
+
+/* STYLING RENCANA BELAJAR */
+.container {
+  max-width: 1200px;
+  margin: 80px 40px 40px 40px;
+  background-color: #ffffff;
+  padding: 20px 40px 10px 40px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  animation: fadeInUp 0.8s ease forwards;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.container:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+}
+
+.active-classes {
+  color: blue;
+}
+
+.recommendation-classes {
+  color: #e74c3c;
+}
+
+.section {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: 40px;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+/* Informasi Course */
+.course-card {
+  background-color: #fff;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.course-card .thumbnail {
+  width: 100%;
+  height: 180px;
+  background-color: #eee;
+  background-size: cover;
+  background-position: center;
+}
+
+.course-card .info {
+  padding: 20px;
+}
+
+.course-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.15em;
+  line-height: 1.4;
+  color: #222;
+  min-height: 50px;
+}
+
+/* Progress Bar dari Course*/
+.progress-bar-container {
+  width: 100%;
+  background-color: #ecf0f1;
+  border-radius: 10px;
+  height: 8px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--primary-blue);
+  border-radius: 10px;
+  color: transparent;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 0.9em;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+/*Status dari Progress Course */
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.badge-danger {
+  background-color: #e74c3c;
+}
+
+.badge-warning {
+  background-color: orange;
+}
+
+.badge-success {
+  background-color: var(--primary-blue);
+}
+
+/* Tombol Mulai */
+.btn-start {
+  background-color: #2ecc71;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-start:hover {
+  background-color: #27ae60;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  text-decoration: none;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: grey;
+  background-color: transparent;
+
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  border-radius: 50px;
+
+  transition: all 0.3s ease;
+  width: fit-content;
+}
+
+.btn-back:hover {
+  color: blue;
+  background-color: #f0f2f5;
+  transform: translateX(-5px);
+}
+
+.btn-back svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-back:hover svg {
+  transform: translateX(-3px);
+}
+
+.recommendation-card .info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Tombol kembali ke Atas */
+#backToTopBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999;
+
+  width: 50px;
+  height: 50px;
+  background-color: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Efek Hover */
+#backToTopBtn:hover {
+  background-color: #357ABD;
+  transform: translateY(-5px);
+}
+
+#backToTopBtn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+
+/* Responsive */
+@media (max-width: 1025px) {
+  .dashboard-grid {
+    grid-template-columns: 970px 1fr !important;
+  }
+
+  .sidebar-schedule {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    display: block !important;
+  }
+
+  .sidebar-nav {
+    display: none;
+  }
+
+  .cards-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* RESPONSIVE HEADER — HP */
+@media (max-width: 480px) {
+
+  /* Bungkus logo + teks SkillRad */
+  header .app-header-1 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin-left: 100px !important;
+  }
+
+  /* LOGO */
+  header .app-header-1 .header-brand img {
+    width: 50px !important;
+    height: 40px !important;
+    margin-right: -2px !important;
+    display: block !important;
+    margin-top: 5px;
+  }
+
+  header .app-header-1 .header-brand {
+    width: auto;
+  }
+
+  header .app-header-1 .brand-name {
+    display: none;
+  }
+
+  /* TULISAN SKILLRAD */
+  header .brand-name {
+    font-size: 1rem !important;
+    line-height: 1 !important;
+    margin-left: -25px !important;
+    margin-top: 5px;
+  }
+
+  /* Search input */
+  header .search-input {
+    max-width: 120px !important;
+    padding: 6px 10px !important;
+    font-size: 0.35rem !important;
+    margin-top: 5px;
+    display: none;
+  }
+
+  /* Profile image */
+  header .profile-img {
+    width: 30px !important;
+    height: 30px !important;
+    margin-top: 5px;
+  }
+
+  header>* {
+    flex-shrink: 0 !important;
+  }
+}
+
+/* Responsive Fix untuk Card Aktivitas Belajar */
+@media (max-width: 480px) {
+  .stat-card {
+    padding: 18px !important;
+    border-radius: 14px !important;
+  }
+
+  .stat-card h3 {
+    font-size: 1rem !important;
+  }
+
+  .stat-card p {
+    font-size: 0.8rem !important;
+  }
+
+  /* Bagian progress */
+  .progress-container {
+    height: 8px !important;
+  }
+
+  /* Grid tutorial & exam */
+  .stat-card>div:nth-child(3) {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* Badge status */
+  .stat-card span {
+    font-size: 0.75rem !important;
+    padding: 3px 10px !important;
+  }
+}
+
+/* Progress Card Mobile */
+.progress-card {
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+
+.progress-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-card-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #333;
+}
+
+.progress-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.progress-card-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #444;
+}
+
+/* MOBILE progress bar (lebih pendek) */
+.progress-bar-container.mobile {
+  width: 55%;
+  height: 8px;
+  border-radius: 10px;
+  background: #eaeaea;
+  overflow: hidden;
+  margin: 0 10px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #3e6fd8;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.progress-percent {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+}
+
+/* Badge Style */
+.badge.completed {
+  background: #d4f6df;
+  color: #1e8a3e;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge.in-progress {
+  background: #fff3cd;
+  color: #856404;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* =======================================
+   MOBILE PHONE FIX (max-width: 480px)
+   ======================================= */
+@media (max-width: 480px) {
+
+  /* Kecilkan semua card dashboard */
+  .chart-section,
+  .history-section,
+  .section-rekomendasi,
+  .progress-card {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  /* Judul section */
+  .chart-section h2,
+  .section-rekomendasi h2,
+  .history-section h2 {
+    font-size: 1rem;
+  }
+
+  /* Radar chart lebarnya dikecilkan */
+  #skillChart {
+    max-width: 260px !important;
+  }
+
+  /* Teks dalam card lebih kecil */
+  .progress-card-title {
+    font-size: 0.9rem;
+  }
+
+  .progress-card-row {
+    font-size: 0.8rem;
+  }
+
+  /* Progress bar lebih pendek */
+  .progress-bar-container.mobile {
+    width: 50% !important;
+    height: 6px;
+  }
+
+  /* Badge kecil */
+  .badge.completed,
+  .badge.in-progress {
+    padding: 3px 8px;
+    font-size: 0.65rem;
+  }
+
+  /* Card history */
+  .cards-list {
+    gap: 10px;
+  }
+
+  .cards-list li {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+}

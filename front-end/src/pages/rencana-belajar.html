@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rencana Belajar - SkillRad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../styles/dashboard.css" />
+    <link rel="stylesheet" href="../styles/profile-dropdown.css">
+    <link rel="stylesheet" href="../styles/search.css">
+    <link rel="stylesheet" href="../styles/notification.css">
+    <link rel="stylesheet" href="../styles/hamburger.css">
+    <link rel="icon" type="png" href="../img/logo-footer.png" />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr !important;
+            grid-template-areas: "sidebar main" !important;
+            gap: 24px;
+            max-width: 1440px;
+            margin: calc(var(--header-height) + 18px) auto 40px;
+            padding: 0 18px;
+            opacity: 1 !important;
+            animation: none !important;
+        }
+
+        .sidebar-nav {
+            grid-area: sidebar;
+            opacity: 1;
+        }
+
+        .main-content {
+            grid-area: main;
+            max-width: 100%;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .container-plan {
+            background-color: #faf9f0;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            animation: fadeInUp 0.8s ease forwards;
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 0.5px 1fr !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr !important;
+                grid-template-areas: "main" !important;
+            }
+
+            .sidebar-nav {
+                display: none;
+            }
+
+            .container-plan {
+                background: none !important;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="overlay"></div>
+        <div id="hamburger-container"></div>
+
+        <div class="app-header-1" style="display:flex; align-items:center;">
+            <div class="header-brand">
+                <img src="../img/logo.png" alt="SkillRad Logo" class="logo">
+            </div>
+            <p class="brand-name">
+                <b>SkillRad</b>
+            </p>
+        </div>
+        <div class="app-header-2" style="display:flex; align-items:center;">
+            <div style="display:flex; gap:20px; align-items:center;">
+                <form role="search">
+                    <input type="search" class="search-input" placeholder="Cari kelas..." aria-label="Cari kelas">
+                </form>
+            </div>
+            <div class="header-profile">
+                <img src="../img/blank-profile.webp" alt="header-profile" class="profile-img" id="user-info">
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-grid">
+
+        <nav class="sidebar-nav" aria-label="Menu Utama">
+            <ul class="nav-list">
+                <li>
+                    <a href="dashboard.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">📊</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="rencana-belajar.html" class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">📅</span> Rencana Belajar
+                    </a>
+                </li>
+                <li>
+                    <a href="aktivitas-belajar.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">🧮</span> Aktivitas Belajar
+                    </a>
+                </li>
+                <li>
+                    <a href="progress.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">📈</span> Progress Belajar
+                    </a>
+                </li>
+                <br />
+                <h3 style="font-size:0.9rem; margin-bottom:10px;">Program Aktif</h3>
+                <article class="program-article-1">
+                    <h4>CodingCamp 2026
+                        <a href="https://www.dbs.com/spark/index/id_id/site/codingcamp/index.html"
+                            style="text-decoration: none; color: red;" target="_blank"><br />
+                            Lihat Detail
+                        </a>
+                    </h4>
+                </article>
+                <article class="program-article-2">
+                    <h4>IDCamp 2026
+                        <a href="https://idcamp.ioh.co.id/" target="_blank"
+                            style="text-decoration: none; color: orange;"><br />
+                            Lihat Detail
+                        </a>
+                    </h4>
+                </article>
+            </ul>
+            <blockquote class="sidebar-quote">
+                <span style="font-style: italic">"Asah kemampuanmu dan temukan arah belajar yang sesuai dengan
+                    tujuanmu bersama
+                    SkillRad."</span>
+                <br />
+                <span style="font-size: 1.5rem; color: #4A90E2" aria-hidden="true">💙</span>
+            </blockquote>
+        </nav>
+
+        <main class="main-content">
+            <div class="container-plan">
+                <h1 style="margin-top: 0;">📅 Rencana Belajar Saya</h1>
+                <br />
+                <div class="section">
+                    <h2 class="active-classes">Kelas yang Sedang Aktif</h2><br />
+                    <div id="active-classes-container" class="grid-container"></div>
+                </div>
+
+                <div class="section reveal">
+                    <h2 class="recommendation-classes">Rekomendasi Kelas Berikutnya</h2><br />
+                    <div id="recommendation-container" class="grid-container">
+                    </div>
+                </div>
+            </div>
+            <footer style="margin-top:40px; text-align:center;">
+                <div style="font-size:0.7rem; color: blue;">© 2025 SkillRad - Learn. Improve. Achieve.</div>
+            </footer>
+        </main>
+    </div>
+
+    <button id="backToTopBtn" title="Kembali ke atas">
+        <i class="ph ph-arrow-up"></i>
+    </button>
+
+    <script type="module" src="../modules/auth/auth.js"></script>
+    <script type="module" src="../modules/study-plan/rb-presenter.js"></script>
+    <script type="module" src="../modules/profile/profile-dropdown.js"></script>
+    <script type="module" src="../modules/search/search.js"></script>
+    <script type="module">
+        import { initHamburger } from "../modules/hamburger/hamburger.js";
+        fetch("../components/hamburger.html")
+            .then(res => res.text())
+            .then(html => {
+                document.querySelector("#hamburger-container").innerHTML = html;
+                initHamburger();
+            });
+    </script>
+</body>
+
+</html>

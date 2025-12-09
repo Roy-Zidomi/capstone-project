@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard - SkillRad</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../styles/dashboard.css" />
+    <link rel="stylesheet" href="../styles/profile-dropdown.css" />
+    <link rel="stylesheet" href="../styles/search.css" />
+    <link rel="stylesheet" href="../styles/notification.css" />
+    <link rel="stylesheet" href="../styles/hamburger.css" />
+    <link rel="icon" type="png" href="../img/logo-footer.png" />
+  </head>
+
+  <body>
+    <header>
+      <div class="overlay"></div>
+      <div id="hamburger-container"></div>
+
+      <div class="app-header-1" style="display: flex; align-items: center">
+        <div class="header-brand">
+          <img src="../img/logo.png" alt="SkillRad Logo" class="logo" />
+        </div>
+        <p class="brand-name">
+          <b>SkillRad</b>
+        </p>
+      </div>
+      <div class="app-header-2" style="display: flex; align-items: center">
+        <div style="display: flex; gap: 20px; align-items: center">
+          <form role="search">
+            <input
+              type="search"
+              class="search-input"
+              placeholder="Cari kelas..."
+              aria-label="Cari kelas"
+            />
+          </form>
+        </div>
+        <div class="header-profile">
+          <img
+            src="../img/blank-profile.webp"
+            alt="header-profile"
+            class="profile-img"
+            id="user-info"
+          />
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <nav class="sidebar-nav" aria-label="Menu Utama">
+        <ul class="nav-list">
+          <li>
+            <a href="dashboard.html" class="nav-link">
+              <span class="nav-icon" aria-hidden="true">📊</span> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="rencana-belajar.html" class="nav-link">
+              <span class="nav-icon" aria-hidden="true">📅</span> Rencana Belajar
+            </a>
+          </li>
+          <li>
+            <a href="aktivitas-belajar.html" class="nav-link">
+              <span class="nav-icon" aria-hidden="true">🧮</span> Aktivitas Belajar
+            </a>
+          </li>
+          <li>
+            <a href="progress.html" class="nav-link">
+              <span class="nav-icon" aria-hidden="true">📈</span> Progress Belajar
+            </a>
+          </li>
+          <br />
+          <h3 style="font-size: 0.9rem; margin-bottom: 10px">Program Aktif</h3>
+          <article class="program-article-1">
+            <h4>
+              CodingCamp 2026
+              <a
+                href="https://www.dbs.com/spark/index/id_id/site/codingcamp/index.html"
+                style="text-decoration: none; color: red"
+                target="_blank"
+                ><br />
+                Lihat Detail
+              </a>
+            </h4>
+          </article>
+          <article class="program-article-2">
+            <h4>
+              IDCamp 2026
+              <a
+                href="https://idcamp.ioh.co.id/"
+                target="_blank"
+                style="text-decoration: none; color: orange"
+                ><br />
+                Lihat Detail
+              </a>
+            </h4>
+          </article>
+        </ul>
+        <blockquote class="sidebar-quote">
+          <span style="font-style: italic"
+            >"Asah kemampuanmu dan temukan arah belajar yang sesuai dengan tujuanmu bersama
+            SkillRad."</span
+          >
+          <br />
+          <span style="font-size: 1.5rem; color: #4A90E2" aria-hidden="true">💙</span>
+        </blockquote>
+      </nav>
+
+      <main class="main-content">
+        <section class="chart-section" aria-labelledby="chart-heading">
+          <h2 id="chart-heading" style="font-size: 1.1rem; margin-bottom: 20px">
+            Data Statistik Skill
+          </h2>
+
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 15px;
+            "
+          >
+            <button
+              onclick="downloadChart()"
+              class="btn-download"
+              aria-label="Unduh Grafik"
+            >
+              <i class="ph ph-download-simple"></i> Unduh
+            </button>
+
+            <div class="custom-dropdown-container">
+              <div class="dropdown-trigger" id="customTrigger">
+                <span id="selectedText">Pilih Learning Path</span>
+                <i class="ph ph-caret-down"></i>
+              </div>
+
+              <ul class="dropdown-options" id="customOptions">
+                <li data-value="deep">
+                  <i class="ph ph-open-ai-logo" style="color: #5f1696"></i> AI Engineer
+                </li>
+                <li data-value="data">
+                  <i class="ph ph-hard-drives" style="color: #000"></i> Data Scientist
+                </li>
+                <li data-value="android">
+                  <i class="ph ph-android-logo" style="color: #3ddc84"></i> Android Developer
+                </li>
+                <li data-value="back-end">
+                  <i class="ph ph-file-js" style="color: #dde24a"></i> Back-End Developer JavaScript
+                </li>
+                <li data-value="back-end">
+                  <i class="ph ph-file-py" style="color: #4a90e2"></i> Back-End Developer Python
+                </li>
+                <li data-value="devops">
+                  <i class="ph ph-dev-to-logo" style="color: #ff9900"></i> DevOps Engineer
+                </li>
+                <li data-value="front-end">
+                  <i class="ph ph-file-code" style="color: #4ae2d8"></i> Front-End Web Developer
+                </li>
+                <li data-value="gen">
+                  <i class="ph ph-head-circuit" style="color: #dc3db2"></i> Gen AI Engineer
+                </li>
+                <li data-value="google">
+                  <i class="ph ph-google-logo" style="color: #dc3d6f"></i> Google Cloud Professional
+                </li>
+                <li data-value="ios">
+                  <i class="ph ph-apple-logo" style="color: #67716e"></i> iOS Developer
+                </li>
+                <li data-value="mlops">
+                  <i class="ph ph-gear" style="color: #5a554d"></i> MLOps Engineer
+                </li>
+                <li data-value="multi">
+                  <i class="ph ph-squares-four" style="color: #ff0000"></i> Multi-Platform Developer
+                </li>
+                <li data-value="react">
+                  <i class="ph ph-atom" style="color: #005eff"></i> React Developer
+                </li>
+              </ul>
+
+              <select id="roleDropdown" style="display: none">
+                <option value="deep">AI Engineer</option>
+                <option value="data">Data Scientist</option>
+                <option value="android">Android Developer</option>
+                <option value="back-end">Back-End Developer JavaScript</option>
+                <option value="back-end">Back-End Developer Python</option>
+                <option value="devops">DevOps Engineer</option>
+                <option value="front-end">Front-End Web Developer</option>
+                <option value="gen">Gen AI Engineer</option>
+                <option value="google">Google Cloud Professional</option>
+                <option value="ios">iOS Developer</option>
+                <option value="mlops">MLOps Engineer</option>
+                <option value="multi">Multi-Platform App Developer</option>
+                <option value="react">React Developer</option>
+              </select>
+            </div>
+          </div>
+
+          <figure class="chart-figure">
+            <canvas
+              id="skillChart"
+              aria-label="Grafik Radar Skill Anda"
+              role="img"
+            ></canvas>
+          </figure>
+
+          <span class="section-rekomendasi">
+            <h3 style="font-size: 1rem; margin-top: 20px">Rekomendasi Belajar</h3>
+            <br />
+            <ul style="color: #888; font-size: 0.9rem">
+              Daftar runtutan belajar anda :
+              <li>Belajar Kotlin Dasar</li>
+              <li>Membuat Aplikasi Sederhana dengan Kotlin</li>
+              <li>Menguasai Konsep Pemrograman dengan Kotlin</li>
+            </ul>
+          </span>
+        </section>
+
+        <section class="history-section" aria-labelledby="history-heading">
+          <h2 id="history-heading">Riwayat Perkembangan</h2>
+
+          <ul class="cards-list">
+            <li>
+              <article class="stat-card bg-black reveal reveal-delay-1">
+                <h3 style="margin: 0 0 5px 0; font-size: 1rem">Teori</h3>
+                <br />
+                <div style="font-size: 2rem; opacity: 0.5" aria-hidden="true">◯◯◯</div>
+                <br />
+                <div>
+                  <p style="font-size: 0.8rem; opacity: 0.8">
+                    Memulai Pemograman dengan Kotlin.
+                  </p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="stat-card bg-red reveal reveal-delay-2">
+                <h3 style="margin: 0 0 5px 0; font-size: 1rem">Submission</h3>
+                <br />
+                <div style="font-size: 2rem; opacity: 0.5" aria-hidden="true">◇◯□</div>
+                <br />
+                <div>
+                  <p style="font-size: 0.8rem; opacity: 0.8">
+                    Buat Screen Sederhana dengan Kotlin.
+                  </p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="stat-card bg-green reveal reveal-delay-3">
+                <h3 style="margin: 0 0 5px 0; font-size: 1rem">Assesment</h3>
+                <br />
+                <div style="font-size: 2rem; opacity: 0.5" aria-hidden="true">/_</div>
+                <br />
+                <div>
+                  <p style="font-size: 0.8rem; opacity: 0.8">
+                    Memulai Pemrograman dengan Kotlin.
+                  </p>
+                </div>
+              </article>
+            </li>
+          </ul>
+
+          <article class="feedback-article reveal">
+            <h3>Feedback</h3>
+            <br />
+            <p>
+              Bagus! Kamu meningkat pada tiga keterampilan. Teruskan ritme belajarmu.
+            </p>
+          </article>
+
+          <footer style="margin-top: 40px; text-align: center">
+            <div style="font-size: 0.7rem; color: blue">
+              © 2025 SkillRad - Learn. Improve. Achieve.
+            </div>
+          </footer>
+        </section>
+      </main>
+
+      <aside class="sidebar-schedule" aria-label="Jadwal Belajar">
+        <section class="schedule-container">
+          <h3 style="margin-bottom: 20px">Atur Jadwal Belajar</h3>
+
+          <ul class="schedule-list">
+            <li class="schedule-item">
+              <span style="font-weight: 600">📚 Senin</span>
+              <label class="switch" aria-label="Toggle Senin">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </li>
+            <li class="schedule-item">
+              <span style="font-weight: 600">🌳 Selasa</span>
+              <label class="switch" aria-label="Toggle Selasa">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </li>
+            <li class="schedule-item">
+              <span style="font-weight: 600">🏔️ Rabu</span>
+              <label class="switch" aria-label="Toggle Rabu">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </li>
+            <li class="schedule-item">
+              <span style="font-weight: 600">📁 Kamis</span>
+              <label class="switch" aria-label="Toggle Kamis">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </li>
+            <li class="schedule-item">
+              <span style="font-weight: 600">🏆 Jumat</span>
+              <label class="switch" aria-label="Toggle Jumat">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </li>
+            <li class="schedule-item">
+              <span style="font-weight: 600">📐 Sabtu</span>
+              <label class="switch" aria-label="Toggle Sabtu">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </li>
+            <li class="schedule-item">
+              <span style="font-weight: 600">🧮 Minggu</span>
+              <label class="switch" aria-label="Toggle Minggu">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </li>
+          </ul>
+
+          <div style="margin-top: 30px">
+            <h4>Progress Belajar</h4>
+            <div
+              class="progress-container"
+              role="progressbar"
+              aria-label="Progress Belajar Dart"
+              aria-valuenow="75"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div class="progress-fill" data-width="75%"></div>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.8rem;
+                color: #888;
+              "
+            >
+              <span>Start</span>
+              <span>Finish</span>
+            </div>
+          </div>
+          <br />
+          <a href="#" target="_blank" style="font-size: x-small"
+            >Pelajari cara mengatur ritme belajarmu</a
+          >
+        </section>
+      </aside>
+    </div>
+
+    <button id="backToTopBtn" title="Kembali ke atas">
+      <i class="ph ph-arrow-up"></i>
+    </button>
+
+    <script type="module" src="../modules/auth/auth.js"></script>
+    <script type="module" src="../modules/dashboard/dashboard-view.js"></script>
+    <script type="module" src="../modules/profile/profile-dropdown.js"></script>
+    <script type="module" src="../modules/search/search.js"></script>
+    <script type="module">
+      import { initHamburger } from "../modules/hamburger/hamburger.js";
+      fetch("../components/hamburger.html")
+        .then((res) => res.text())
+        .then((html) => {
+          document.querySelector("#hamburger-container").innerHTML = html;
+          initHamburger();
+        });
+    </script>
+  </body>
+</html>
