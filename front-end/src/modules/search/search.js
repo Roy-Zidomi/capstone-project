@@ -1,4 +1,5 @@
-const API_BASE = 'http://localhost:3000/api';
+import CONFIG from '../config.js';
+const API_BASE = CONFIG.API_BASE;
 
 class CourseSearch {
     constructor(inputElement) {
@@ -135,10 +136,129 @@ class CourseSearch {
         this.dropdown.style.display = 'none';
     }
 
-    handleCourseSelect(courseId, courseName) {
-        alert(`Course selected: ${courseName} (ID: ${courseId})\n\nNote: Course detail page not yet implemented.`);
+    async handleCourseSelect(courseId, courseName) {
         this.input.value = '';
         this.hideDropdown();
+
+        // Show loading modal
+        this.showModal(`
+            <div class="course-modal-loading">
+                <div class="modal-spinner"></div>
+                <p>Memuat detail kursus...</p>
+            </div>
+        `);
+
+        try {
+            const response = await fetch(`${API_BASE}/courses/${courseId}`);
+            const result = await response.json();
+
+            if (result.success) {
+                this.renderCourseModal(result.data);
+            } else {
+                this.showModal(`
+                    <div class="course-modal-error">
+                        <span class="error-icon">❌</span>
+                        <p>Gagal memuat detail kursus</p>
+                        <button class="modal-close-btn" onclick="this.closest('.course-modal-overlay').remove()">Tutup</button>
+                    </div>
+                `);
+            }
+        } catch (error) {
+            console.error('Error fetching course details:', error);
+            this.showModal(`
+                <div class="course-modal-error">
+                    <span class="error-icon">❌</span>
+                    <p>Terjadi kesalahan jaringan</p>
+                    <button class="modal-close-btn" onclick="this.closest('.course-modal-overlay').remove()">Tutup</button>
+                </div>
+            `);
+        }
+    }
+
+    showModal(content) {
+        // Remove existing modal if any
+        const existingModal = document.querySelector('.course-modal-overlay');
+        if (existingModal) {
+            existingModal.remove();
+        }
+
+        const modalOverlay = document.createElement('div');
+        modalOverlay.className = 'course-modal-overlay';
+        modalOverlay.innerHTML = `
+            <div class="course-modal">
+                ${content}
+            </div>
+        `;
+
+        // Close on overlay click
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.remove();
+            }
+        });
+
+        // Close on Escape key
+        const handleEscape = (e) => {
+            if (e.key === 'Escape') {
+                modalOverlay.remove();
+                document.removeEventListener('keydown', handleEscape);
+            }
+        };
+        document.addEventListener('keydown', handleEscape);
+
+        document.body.appendChild(modalOverlay);
+    }
+
+    renderCourseModal(course) {
+        const levelLabels = {
+            '1': 'Dasar',
+            '2': 'Pemula',
+            '3': 'Menengah',
+            '4': 'Mahir',
+            '5': 'Profesional'
+        };
+
+        const levelLabel = levelLabels[course.course_level_str] || course.course_level_str;
+
+        const tutorialListHTML = course.tutorials && course.tutorials.length > 0
+            ? course.tutorials.map((t, index) => `
+                <li class="tutorial-item">
+                    <span class="tutorial-number">${index + 1}</span>
+                    <span class="tutorial-title">${t.tutorial_title}</span>
+                </li>
+            `).join('')
+            : '<li class="tutorial-empty">Belum ada tutorial tersedia</li>';
+
+        const modalContent = `
+            <button class="modal-close-x" onclick="this.closest('.course-modal-overlay').remove()">&times;</button>
+            
+            <div class="course-modal-header">
+                <h2 class="course-modal-title">${course.course_name}</h2>
+                <div class="course-modal-meta">
+                    <span class="meta-badge path-badge">${course.learning_path_name}</span>
+                    <span class="meta-badge level-badge level-${course.course_level_str}">${levelLabel}</span>
+                    <span class="meta-badge hours-badge">⏱ ${course.hours_to_study} jam</span>
+                </div>
+            </div>
+            
+            <div class="course-modal-body">
+                <div class="tutorials-section">
+                    <h3 class="tutorials-header">
+                        📚 Daftar Materi 
+                        <span class="tutorial-count">(${course.total_tutorials} Tutorial)</span>
+                    </h3>
+                    <ul class="tutorials-list">
+                        ${tutorialListHTML}
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="course-modal-footer">
+                <button class="modal-close-btn" onclick="this.closest('.course-modal-overlay').remove()">Tutup</button>
+            </div>
+        `;
+
+        this.showModal(modalContent);
     }
 }
 
@@ -151,3 +271,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 export default CourseSearch;
+

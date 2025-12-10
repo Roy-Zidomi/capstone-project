@@ -1,7 +1,8 @@
 // Activity Presenter
 // Logic untuk halaman Aktivitas Belajar
 
-const API_BASE_URL = "http://localhost:3000/api";
+import CONFIG from '../config.js';
+const API_BASE_URL = CONFIG.API_BASE;
 
 function getToken() {
   return localStorage.getItem("token");
@@ -179,35 +180,35 @@ function renderHistory(activities) {
   return `
     <ul class="cards-list" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
       ${recentActivities.map((activity, index) => {
-        const progressPercent = calculateProgress(
-          activity.completed_tutorials,
-          activity.active_tutorials
-        );
-        
-        let cardClass = "bg-black";
-        let cardTitle = "Teori";
-        let cardIcon = "◯◯◯";
-        let cardDesc = `${activity.course_name || "Course"}`;
+    const progressPercent = calculateProgress(
+      activity.completed_tutorials,
+      activity.active_tutorials
+    );
 
-        if (index === 0) {
-          cardClass = "bg-black";
-          cardTitle = "Teori";
-          cardIcon = progressPercent >= 80 ? "◯◯◯" : progressPercent >= 50 ? "◯◯" : "◯";
-        } else if (index === 1) {
-          cardClass = "bg-red";
-          cardTitle = "Submission";
-          cardIcon = activity.submission_rating 
-            ? "⭐".repeat(activity.submission_rating) + "◯".repeat(5 - activity.submission_rating)
-            : "◇◯□";
-        } else {
-          cardClass = "bg-green";
-          cardTitle = "Assessment";
-          cardIcon = activity.exam_score 
-            ? activity.exam_score >= 80 ? "/_" : activity.exam_score >= 60 ? "/" : "_"
-            : "/_";
-        }
+    let cardClass = "bg-black";
+    let cardTitle = "Teori";
+    let cardIcon = "◯◯◯";
+    let cardDesc = `${activity.course_name || "Course"}`;
 
-        return `
+    if (index === 0) {
+      cardClass = "bg-black";
+      cardTitle = "Teori";
+      cardIcon = progressPercent >= 80 ? "◯◯◯" : progressPercent >= 50 ? "◯◯" : "◯";
+    } else if (index === 1) {
+      cardClass = "bg-red";
+      cardTitle = "Submission";
+      cardIcon = activity.submission_rating
+        ? "⭐".repeat(activity.submission_rating) + "◯".repeat(5 - activity.submission_rating)
+        : "◇◯□";
+    } else {
+      cardClass = "bg-green";
+      cardTitle = "Assessment";
+      cardIcon = activity.exam_score
+        ? activity.exam_score >= 80 ? "/_" : activity.exam_score >= 60 ? "/" : "_"
+        : "/_";
+    }
+
+    return `
           <li>
             <article class="stat-card ${cardClass} reveal reveal-delay-${index + 1}">
               <h3 style="margin:0 0 5px 0; font-size:1rem;">${cardTitle}</h3><br />
@@ -219,7 +220,7 @@ function renderHistory(activities) {
             </article>
           </li>
         `;
-      }).join("")}
+  }).join("")}
     </ul>
   `;
 }
@@ -356,9 +357,9 @@ function setupAutoRefresh() {
   refreshIntervalId = setInterval(() => {
     if (!document.hidden) {
       isRefreshing = true;
-      loadActivities(false); 
+      loadActivities(false);
     }
-  }, 30000); 
+  }, 30000);
 
   console.log("Auto-refresh diaktifkan (setiap 30 detik)");
 }

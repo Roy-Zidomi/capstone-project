@@ -1,7 +1,8 @@
 // Progress Presenter
 // Fetch and display student progress data
 
-const API_BASE_URL = "http://localhost:3000/api";
+import CONFIG from '../config.js';
+const API_BASE_URL = CONFIG.API_BASE;
 
 function getToken() {
     return localStorage.getItem("token");

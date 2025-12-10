@@ -1,7 +1,8 @@
 // Dashboard Presenter
 // Seluruh logic dashboard (integrasi backend + manipulasi UI) dikerjakan di file ini
 
-const API_BASE_URL = "http://localhost:3000/api";
+import CONFIG from '../config.js';
+const API_BASE_URL = CONFIG.API_BASE;
 
 function getToken() {
   return localStorage.getItem("token");

@@ -1,7 +1,8 @@
 import { getToken, clearAuth } from '../../utils/storage.js';
 import { showConfirm, showToast } from '../../utils/notification.js';
 
-const API_BASE = 'http://localhost:3000/api';
+import CONFIG from '../config.js';
+const API_BASE = CONFIG.API_BASE;
 
 class ProfileDropdown {
   constructor() {

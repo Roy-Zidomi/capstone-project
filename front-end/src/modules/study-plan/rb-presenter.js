@@ -1,3 +1,5 @@
+import CONFIG from '../config.js';
+
 document.addEventListener('DOMContentLoaded', async function () {
     const activeClassesContainer = document.getElementById('active-classes-container');
     const recommendationContainer = document.getElementById('recommendation-container');
@@ -10,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     try {
-        const response = await fetch('http://localhost:3000/api/user/learning-plan', {
+        const response = await fetch(`${CONFIG.API_BASE}/user/learning-plan`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',

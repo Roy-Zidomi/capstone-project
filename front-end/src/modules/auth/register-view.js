@@ -1,4 +1,5 @@
 import { showToast } from "../../utils/notification.js";
+import CONFIG from '../config.js';
 
 // PASSWORD & CONFIRM PASSWORD TOGGLE
 function setupPasswordToggle(toggleId, inputId, iconId) {
@@ -49,7 +50,7 @@ registerForm.addEventListener("submit", async function (e) {
 
     try {
         const response = await fetch(
-            "http://localhost:3000/api/auth/register",
+            `${CONFIG.API_BASE}/auth/register`,
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

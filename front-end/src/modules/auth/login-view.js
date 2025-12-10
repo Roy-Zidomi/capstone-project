@@ -1,5 +1,6 @@
 // Import notification utility
 import { showToast } from '../../utils/notification.js';
+import CONFIG from '../config.js';
 
 // Visibilitas Password
 const togglePassword = document.getElementById("togglePassword");
@@ -46,7 +47,7 @@ loginForm.addEventListener("submit", async function (e) {
 
   try {
     // Menyesuaikan URL ini dengan backend
-    const response = await fetch("http://localhost:3000/api/auth/login", {
+    const response = await fetch(`${CONFIG.API_BASE}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
