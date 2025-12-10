@@ -13,7 +13,7 @@ const CONFIG = {
     // Development: local backend
     // Production: Railway backend URL
     API_BASE: isProduction
-        ? 'https://YOUR-BACKEND.up.railway.app/api'  // <-- GANTI dengan URL Railway Anda
+        ? 'https://capstone-a25-cs172-production.up.railway.app/api'
         : 'http://localhost:3000/api',
 
     // App info
